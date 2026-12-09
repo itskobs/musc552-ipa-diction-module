@@ -1610,19 +1610,18 @@
             </table>
           </details>
           <div class="activity-box">
-            <div class="muted" style="font-size:0.84rem; margin-bottom:0.35rem;">
-              <strong>Quick IPA Vowel Helper</strong> (click a box below, then tap any symbol to insert it — vowels only, no consonants needed):
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
+              <strong style="font-size:0.92rem; color:var(--navy);">1. Click Each Vowel Blank, Then Tap Its IPA Symbol:</strong>
+              <button type="button" class="btn btn-outline btn-sm" id="mk-clear-slots-btn">Clear Vowel Blanks</button>
             </div>
-            <div class="ipa-keys" id="mk-vowel-keys" style="margin-top:0;">
-              ${SEVEN_VOWELS.map((sym) => `<button type="button" class="ipa-key" data-sym="${sym}" style="padding:0.32rem 0.65rem; font-size:1rem;">${sym}</button>`).join("")}
+            <div class="ipa-keys" id="mk-vowel-keys" style="margin-top:0.25rem; margin-bottom:0.75rem;">
+              ${SEVEN_VOWELS.map((sym) => `<button type="button" class="ipa-key" data-sym="${sym}">${sym}</button>`).join("")}
             </div>
-            <label for="mk-ipa1"><strong>1. Vowel IPA Only — Phrase 1 (<em>Caro mio ben, credimi almen</em>):</strong></label>
-            <input type="text" id="mk-ipa1" value="${escapeHtml(mk.ipa1 || "")}" placeholder="List the IPA vowel symbols for each word in order (vowels only)..." />
-            <label for="mk-ipa2" style="display:block; margin-top:0.65rem;"><strong>2. Vowel IPA Only — Phrase 2 (<em>senza di te languisce il cor</em>):</strong></label>
-            <input type="text" id="mk-ipa2" value="${escapeHtml(mk.ipa2 || "")}" placeholder="List the IPA vowel symbols for each word in order (vowels only)..." />
-            <label for="mk-breaths" style="display:block; margin-top:0.65rem;"><strong>3. Breath Marks &amp; Elision Decisions (Where do you breathe, and where do vowels elide?):</strong></label>
+            <div id="mk-slots-container"></div>
+
+            <label for="mk-breaths" style="display:block; margin-top:0.95rem;"><strong>2. Breath Marks &amp; Elision Decisions (Where do you breathe, and where do vowels elide?):</strong></label>
             <input type="text" id="mk-breaths" value="${escapeHtml(mk.breaths || "")}" placeholder="State where you place phrase breaths and how connected vowels elide..." />
-            <label for="mk-notes" style="display:block; margin-top:0.65rem;"><strong>4. Vocal Pedagogy Annotations (Jaw release, open/closed vowels, legato phrasing):</strong></label>
+            <label for="mk-notes" style="display:block; margin-top:0.65rem;"><strong>3. Vocal Pedagogy Annotations (Jaw release, open/closed vowels, legato phrasing):</strong></label>
             <textarea id="mk-notes" rows="4" placeholder="Explain your vowel and vocal-technique cues using standard vocal pedagogy terminology...">${escapeHtml(mk.notes || "")}</textarea>
           </div>
           <div id="step-fb" class="feedback"></div>
@@ -2102,34 +2101,143 @@
         if (doneSet.has(step.id)) {
           renderCertificateWidget(certMount);
         }
-        let activeMkInput = document.getElementById("mk-ipa1");
-        ["mk-ipa1", "mk-ipa2"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.addEventListener("focus", () => (activeMkInput = el));
-            el.addEventListener("click", () => (activeMkInput = el));
+
+        const PHRASE_GROUPS = [
+          {
+            phraseTitle: "Phrase 1: Caro mio ben, credimi almen",
+            words: [
+              { word: "Caro", vowels: ["a", "o"] },
+              { word: "mio", vowels: ["i", "o"] },
+              { word: "ben,", vowels: ["e"] },
+              { word: "credimi", vowels: ["e", "i", "i"] },
+              { word: "almen,", vowels: ["a", "e"] }
+            ]
+          },
+          {
+            phraseTitle: "Phrase 2: senza di te languisce il cor",
+            words: [
+              { word: "senza", vowels: ["e", "a"] },
+              { word: "di", vowels: ["i"] },
+              { word: "te", vowels: ["e"] },
+              { word: "languisce", vowels: ["a", "u", "i", "e"] },
+              { word: "il", vowels: ["i"] },
+              { word: "cor.", vowels: ["o"] }
+            ]
           }
-        });
+        ];
+
+        const savedMk = loadPortfolio().d3_markup || {};
+        const totalSlots = PHRASE_GROUPS.reduce(
+          (sum, g) => sum + g.words.reduce((wSum, w) => wSum + w.vowels.length, 0),
+          0
+        );
+
+        let slotValues = new Array(totalSlots).fill(null);
+        if (Array.isArray(savedMk.slots) && savedMk.slots.length === totalSlots) {
+          slotValues = savedMk.slots.slice();
+        } else {
+          const combinedSaved = `${savedMk.ipa1 || ""} ${savedMk.ipa2 || ""}`.match(/\[[^\]]+\]/g);
+          if (combinedSaved && combinedSaved.length === totalSlots) {
+            slotValues = combinedSaved.slice();
+          }
+        }
+
+        let activeSlot = 0;
+        const slotsContainer = document.getElementById("mk-slots-container");
+
+        function renderVowelBlanks() {
+          let runningIdx = 0;
+          slotsContainer.innerHTML = PHRASE_GROUPS.map((grp) => {
+            const wordClusters = grp.words
+              .map((wObj) => {
+                const slotBtns = wObj.vowels
+                  .map((vLetter) => {
+                    const sIdx = runningIdx++;
+                    const val = slotValues[sIdx];
+                    const isAct = sIdx === activeSlot;
+                    const cls =
+                      "vowel-blank-slot" +
+                      (val ? " is-filled" : "") +
+                      (isAct ? " is-active" : "");
+                    return `<button type="button" class="${cls}" data-sidx="${sIdx}" title="Click to select vowel '${vLetter}' in '${wObj.word}'">
+                      <span>${val || "___"}</span>
+                      <span class="vowel-slot-sub">${vLetter}</span>
+                    </button>`;
+                  })
+                  .join("");
+                return `<span class="vowel-word-cluster"><span class="vowel-word-text">${wObj.word}</span>${slotBtns}</span>`;
+              })
+              .join("");
+
+            return `<div class="vowel-phrase-group">
+              <div class="vowel-phrase-title">${grp.phraseTitle}</div>
+              <div class="vowel-slots-flow">${wordClusters}</div>
+            </div>`;
+          }).join("");
+
+          slotsContainer.querySelectorAll(".vowel-blank-slot").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              activeSlot = Number(btn.getAttribute("data-sidx"));
+              renderVowelBlanks();
+            });
+          });
+        }
+
         document.querySelectorAll("#mk-vowel-keys .ipa-key").forEach((btn) => {
           btn.addEventListener("click", () => {
-            if (!activeMkInput) return;
             const sym = btn.getAttribute("data-sym");
-            const cur = activeMkInput.value;
-            activeMkInput.value = cur && !cur.endsWith(" ") ? `${cur} ${sym}` : `${cur}${sym}`;
-            activeMkInput.focus();
+            slotValues[activeSlot] = sym;
+            const nextEmpty = slotValues.findIndex((v, idx) => !v && idx > activeSlot);
+            const anyEmpty = nextEmpty !== -1 ? nextEmpty : slotValues.findIndex((v) => !v);
+            if (anyEmpty !== -1) activeSlot = anyEmpty;
+            renderVowelBlanks();
           });
         });
+
+        document.getElementById("mk-clear-slots-btn").addEventListener("click", () => {
+          slotValues = new Array(totalSlots).fill(null);
+          activeSlot = 0;
+          renderVowelBlanks();
+        });
+
+        renderVowelBlanks();
+
         document.getElementById("submit-mk-btn").addEventListener("click", () => {
-          const ipa1 = document.getElementById("mk-ipa1").value.trim();
-          const ipa2 = document.getElementById("mk-ipa2").value.trim();
+          const missingCount = slotValues.filter((v) => !v).length;
           const breaths = document.getElementById("mk-breaths").value.trim();
           const notes = document.getElementById("mk-notes").value.trim();
-          if (ipa1.length < 8 || ipa2.length < 8 || breaths.length < 10 || notes.length < 20) {
+
+          if (missingCount > 0) {
             fb.className = "feedback warn";
-            fb.textContent = "Fill in both IPA transcription lines, your breath/elision decisions, and your vocal pedagogy annotations.";
+            fb.textContent = `Fill in all ${totalSlots} vowel blanks first (${missingCount} left).`;
+          } else if (breaths.length < 10 || notes.length < 20) {
+            fb.className = "feedback warn";
+            fb.textContent = "Complete your breath/elision decisions and vocal pedagogy annotations below the vowel blanks.";
           } else {
+            // Format readable per-word vowel IPA summaries for the grading packet
+            let cursor = 0;
+            const formatGroup = (grp) =>
+              grp.words
+                .map((wObj) => {
+                  const chosen = [];
+                  for (let k = 0; k < wObj.vowels.length; k++) {
+                    chosen.push(slotValues[cursor++]);
+                  }
+                  return `${wObj.word}: ${chosen.join(" ")}`;
+                })
+                .join(" | ");
+
+            const ipa1Summary = formatGroup(PHRASE_GROUPS[0]);
+            const ipa2Summary = formatGroup(PHRASE_GROUPS[1]);
+
             savePortfolioPatch({
-              d3_markup: { ipa1, ipa2, breaths, notes },
+              d3_markup: {
+                slots: slotValues.slice(),
+                ipa1: ipa1Summary,
+                ipa2: ipa2Summary,
+                breaths,
+                notes
+              },
               completedAt: new Date().toLocaleString()
             });
             completeCurrent(false);

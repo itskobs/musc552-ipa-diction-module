@@ -1009,3 +1009,97 @@ details.rubric-drawer summary {
   padding: 0.28rem 0.7rem;
   border-radius: 999px;
 }
+
+/* v11 Inline Per-Vowel Blank Slots for Assessment 3 */
+.vowel-phrase-group {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-top: 0.65rem;
+}
+
+.vowel-phrase-title {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.94rem;
+  margin-bottom: 0.65rem;
+}
+
+.vowel-slots-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+}
+
+.vowel-word-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+}
+
+.vowel-word-text {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-right: 0.15rem;
+}
+
+.vowel-blank-slot {
+  font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  min-width: 58px;
+  height: 36px;
+  padding: 0 0.5rem;
+  border-radius: 7px;
+  border: 2px dashed var(--navy-light);
+  background: #ffffff;
+  color: var(--navy-light);
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s ease;
+}
+
+.vowel-blank-slot:hover {
+  border-style: solid;
+  background: #f1f5f9;
+}
+
+.vowel-blank-slot.is-active {
+  border-style: solid;
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.16);
+}
+
+.vowel-blank-slot.is-filled {
+  border-style: solid;
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.vowel-blank-slot.is-filled.is-active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #ffffff;
+}
+
+.vowel-slot-sub {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.85;
+  margin-top: 1px;
+}
