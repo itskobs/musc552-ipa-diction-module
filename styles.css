@@ -577,3 +577,181 @@ footer {
   font-size: 0.86rem;
   margin-top: auto;
 }
+
+/* 7-Button IPA Drill & Step-by-Step Quiz */
+.drill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.drill-pill {
+  background: var(--surface-alt);
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.22rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.drill-prompt-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.35rem 1.25rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.drill-word {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.35rem;
+}
+
+.drill-word .hl {
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 0.05rem 0.28rem;
+  border-radius: 6px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.drill-question {
+  font-size: 1rem;
+  color: var(--text);
+  margin: 0;
+}
+
+.ipa-deck-7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.85rem 0;
+}
+
+@media (max-width: 600px) {
+  .ipa-deck-7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ipa-deck-btn {
+  font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0.7rem 0.4rem;
+  border-radius: 10px;
+  border: 2px solid var(--navy);
+  background: #ffffff;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ipa-deck-btn:hover:not(:disabled) {
+  background: var(--navy);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ipa-deck-btn:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.ipa-deck-btn.is-correct {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+  opacity: 1;
+}
+
+.ipa-deck-btn.is-wrong {
+  background: #fee2e2;
+  border-color: #b91c1c;
+  color: #b91c1c;
+  opacity: 1;
+}
+
+.feedback-banner {
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+  border: 1.5px solid transparent;
+}
+
+.feedback-banner.ok {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: #14532d;
+}
+
+.feedback-banner.wrong {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: #78350f;
+}
+
+.quiz-opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.55rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: var(--surface-alt);
+}
+
+.quiz-opt-btn:disabled {
+  cursor: default;
+}
+
+.quiz-opt-btn.is-correct {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: #14532d;
+  font-weight: 600;
+}
+
+.quiz-opt-btn.is-wrong {
+  background: #fee2e2;
+  border-color: #b91c1c;
+  color: #7f1d1d;
+}
+
+.lesson-figure {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem;
+  margin: 0.9rem 0;
+}
+
+.lesson-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0.5rem 0;
+}
