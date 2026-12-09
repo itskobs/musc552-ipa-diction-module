@@ -3,54 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173a35" />
   <title>IPA Lyric Diction &amp; Pure Vowels | MUSC 552</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>IPA Lyric Diction &amp; Pure Vowels</h1>
-      <p>One-Week Supplemental Module for Upper-High-School Singers &bull; MUSC 552</p>
-      <nav aria-label="Primary Navigation">
-        <a href="index.html" class="active">Home</a>
-        <a href="lessons.html">Lessons</a>
-        <a href="assessments.html">Assessments</a>
-        <a href="resources.html">Resources</a>
-        <a href="about.html">About Me</a>
-      </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♪</span><span>IPA <span class="brand-light">Lyric Diction</span></span></a>
+      <nav aria-label="Primary navigation"><a class="active" href="index.html" aria-current="page">Home</a><a href="lessons.html">Lessons</a><a href="assessments.html" data-gated-link>Quiz</a><a href="resources.html" data-gated-link>Resources</a><a href="about.html">About Me</a></nav>
     </div>
   </header>
-
-  <main class="container">
-    <section class="card">
-      <h2>Module Snapshot</h2>
-      <p>
-        Designed for three 60-minute sessions (or two 90-minute block sessions) to connect Italian
-        pure vowels (<span class="ipa">[i]</span>, <span class="ipa">[e]</span>, <span class="ipa">[ɛ]</span>,
-        <span class="ipa">[a]</span>, <span class="ipa">[ɔ]</span>, <span class="ipa">[o]</span>, <span class="ipa">[u]</span>),
-        clean consonants, and legato phrasing.
-      </p>
-      <div class="rule-of-2-bar">
-        <a class="btn" href="lessons.html">Go to Interactive Chart &amp; Videos</a>
-        <a class="btn btn-outline" href="assessments.html">View Assessments</a>
-        <a class="btn btn-outline" href="resources.html">View Resources &amp; Citations</a>
-      </div>
+  <main class="container page-main">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">MUSC 552 · TOWSON UNIVERSITY</p><h1>Sing Italian vowels<br /><em>with clarity and ease.</em></h1><p class="hero-lede">A guided, one-week journey through the sounds, symbols, and expressive details of Italian lyric diction—made for the developing singer.</p><a class="btn" href="lessons.html">Begin the learning path <span aria-hidden="true">→</span></a><p class="small-note">Four short videos first. Then your knowledge check unlocks.</p></div>
+      <div class="hero-art" aria-label="Italian vowel sounds: i, e, ɛ, a, ɔ, o, u"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="vowel vowel-i">i</span><span class="vowel vowel-e">e</span><span class="vowel vowel-a">a</span><span class="vowel vowel-o">o</span><span class="vowel vowel-u">u</span><span class="art-caption">7 pure vowels · 1 clear voice</span></div>
     </section>
-
-    <section class="card">
-      <h2>Session Flow</h2>
-      <ul>
-        <li><strong>Session 1:</strong> IPA symbols, jaw/tongue ease, and pure Italian vowels vs. English glides.</li>
-        <li><strong>Session 2:</strong> Consonant clarity, clean onsets, and uninterrupted legato line.</li>
-        <li><strong>Session 3:</strong> Applied IPA transcription, score markup, and short Italian phrase performance.</li>
-      </ul>
-    </section>
+    <section class="section-block"><div class="section-heading"><p class="eyebrow">YOUR LEARNING PATH</p><h2>One step at a time</h2></div><div class="path-grid"><article class="path-card"><span class="step-number">01</span><h3>Watch &amp; listen</h3><p>Work through each short lesson video and its vowel examples at your own pace.</p></article><article class="path-card"><span class="step-number">02</span><h3>Check your learning</h3><p>After all four videos are complete, take the ten-question IPA and diction quiz.</p></article><article class="path-card"><span class="step-number">03</span><h3>Save &amp; send</h3><p>Capture your completed quiz results and email the screenshot to your instructor.</p></article></div></section>
+    <section class="card session-card"><div><p class="eyebrow">THE MODULE</p><h2>From symbol to song</h2><p>Across three sessions, connect Italian pure vowels (<span class="ipa">[i e ɛ a ɔ o u]</span>), clear consonants, and a legato vocal line.</p></div><ul class="session-list"><li><strong>Session 1</strong><span>IPA, jaw ease &amp; pure vowels</span></li><li><strong>Session 2</strong><span>Consonants, onsets &amp; legato</span></li><li><strong>Session 3</strong><span>Transcription, score markup &amp; singing</span></li></ul></section>
   </main>
-
-  <footer>
-    <div class="container">
-      Kobe B. Stephens &bull; MUSC 552 &bull; Towson University
-    </div>
-  </footer>
+  <footer><div class="container">Kobe B. Stephens <span>·</span> MUSC 552 <span>·</span> Towson University</div></footer>
 </body>
 </html>

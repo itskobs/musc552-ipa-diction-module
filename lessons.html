@@ -1,45 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lessons | IPA Lyric Diction Module</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <header>
-    <div class="container">
-      <h1>IPA Lyric Diction &amp; Pure Vowels</h1>
-      <p>Upper-High-School Vocal Module &bull; MUSC 552</p>
-      <nav aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="lessons.html" class="active">Lessons</a>
-        <a href="assessments.html">Assessments</a>
-        <a href="resources.html">Resources</a>
-        <a href="about.html">About Me</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="ipa-chart-panel">
-      <h2>Interactive IPA Vowel Chart &amp; Sound Bytes</h2>
-      <div id="ipa-chart-buttons" class="ipa-chart-buttons"></div>
-      <div id="ipa-active-card" class="ipa-active-card"></div>
-    </section>
-
-    <section>
-      <h2>Lesson Videos (Insert Slots)</h2>
-      <div id="video-slots-grid" class="video-slots-grid"></div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      Kobe B. Stephens &bull; MUSC 552 &bull; Towson University
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
-</body>
-</html>
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Lessons | IPA Lyric Diction Module</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="styles.css" /></head>
+<body><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♪</span><span>IPA <span class="brand-light">Lyric Diction</span></span></a><nav aria-label="Primary navigation"><a href="index.html">Home</a><a class="active" href="lessons.html" aria-current="page">Lessons</a><a href="assessments.html" data-gated-link>Quiz</a><a href="resources.html" data-gated-link>Resources</a><a href="about.html">About Me</a></nav></div></header>
+<main class="container page-main"><div class="page-intro"><p class="eyebrow">STEP 1 · WATCH ALL FOUR VIDEOS</p><h1>Your lesson room</h1><p>Watch each video all the way to the end. Your progress saves on this device, and the quiz unlocks when every lesson is complete.</p></div>
+<section class="progress-panel" aria-live="polite"><div class="progress-copy"><strong id="progress-label">0 of 4 videos complete</strong><span id="progress-hint">Your quiz is waiting until you finish all the videos.</span></div><div class="progress-track" role="progressbar" aria-label="Video lesson completion" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="progress-fill"></span></div></section>
+<section class="ipa-chart-panel"><div class="section-heading"><p class="eyebrow">LISTEN CLOSELY</p><h2>Seven Italian pure vowels</h2><p>Choose a symbol to review its sound, example, and singing tip.</p></div><div id="ipa-chart-buttons" class="ipa-chart-buttons" aria-label="Choose an Italian vowel"></div><div id="ipa-active-card" class="ipa-active-card" aria-live="polite"></div></section>
+<section class="section-block"><div class="section-heading"><p class="eyebrow">LESSON VIDEOS</p><h2>Complete each lesson in order</h2></div><div id="video-slots-grid" class="video-slots-grid"></div></section><div id="lesson-next" class="next-step" hidden><div><p class="eyebrow">NICE WORK</p><h2>All four lessons complete</h2><p>Your knowledge check is now unlocked.</p></div><a class="btn" href="assessments.html">Continue to the quiz →</a></div></main>
+<footer><div class="container">Kobe B. Stephens <span>·</span> MUSC 552 <span>·</span> Towson University</div></footer><script src="app.js"></script></body></html>
