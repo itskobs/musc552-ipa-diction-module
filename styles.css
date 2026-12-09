@@ -755,3 +755,98 @@ footer {
   display: block;
   margin: 0.5rem 0;
 }
+
+/* 7-Part Audio-to-IPA Matching Quiz (Assessment 1) */
+.match-bank-wrap {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.ipa-deck-btn.is-used {
+  background: var(--surface-alt);
+  color: var(--muted);
+  border-color: #94a3b8;
+  border-style: dashed;
+}
+
+.match-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.match-card {
+  background: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.match-card:hover {
+  border-color: var(--navy-light);
+}
+
+.match-card.is-selected {
+  border-color: var(--gold);
+  background: #fffbeb;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+}
+
+.match-card.is-correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.match-card.is-wrong {
+  border-color: #b91c1c;
+  background: #fef2f2;
+}
+
+.match-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.match-clip-label {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+.match-slot-badge {
+  font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  min-width: 52px;
+  text-align: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+}
+
+.match-slot-badge.filled {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.match-card-fb {
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: var(--text);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 0.45rem;
+}

@@ -165,61 +165,13 @@
     {
       id: "d1-s5",
       day: 1,
-      shortLabel: "Quiz",
+      shortLabel: "Audio Quiz",
       kicker: "Day 1 • Step 5 of 5 (~20 min) • Assessment 1",
-      kind: "quiz",
-      title: "Assessment 1: IPA & Vowel Discrimination Check (≥85%)",
+      kind: "audioMatch",
+      title: "Assessment 1: 7-Part Audio-to-IPA Matching Quiz (≥85%)",
       instructions:
-        "Answer one question at a time and review your feedback after each item. Score at least 5 out of 6 (≥85%) to unlock Day 2.",
-      minCorrect: 5,
-      items: [
-        {
-          q: "In 'Caro mio ben', which vowel symbol belongs on the stressed syllable of 'ben'?",
-          options: ["[e] (close-mid front)", "[ɛ] (open-mid front)", "[i] (high front)"],
-          correct: 1,
-          okFeedback: "Correct! 'ben' takes open-mid front unrounded [ɛ].",
-          wrongFeedback: "Not quite—'ben' uses open-mid [ɛ] (like 'eh' in 'bet')."
-        },
-        {
-          q: "Which vowel symbol belongs on the final unstressed syllable of 'caro' and 'mio'?",
-          options: ["[o] (pure closed)", "[oʊ] (English diphthong)", "[u] (high back)"],
-          correct: 0,
-          okFeedback: "Correct! Unstressed Italian 'o' is always pure closed [o] with zero off-glide.",
-          wrongFeedback: "Remember: Italian avoids English diphthongs like [oʊ]; unstressed 'o' is pure closed [o]."
-        },
-        {
-          q: "Which vowel symbol belongs on 'cor' (heart)?",
-          options: ["[a] (low central)", "[ɔ] (open-mid back rounded)", "[ɛ] (open-mid front)"],
-          correct: 1,
-          okFeedback: "Correct! 'cor' uses open-mid back rounded [ɔ].",
-          wrongFeedback: "In 'cor', the stressed 'o' is open-mid back rounded [ɔ]."
-        },
-        {
-          q: "Which English habit most commonly corrupts Italian [e] in 'credimi' or 'te'?",
-          options: ["Gliding upward into [eɪ]", "Keeping the jaw released", "Using a forward tongue tip"],
-          correct: 0,
-          okFeedback: "Correct! English speakers habitually add an [ɪ] off-glide onto [e] (sounding like 'say').",
-          wrongFeedback: "The classic English trap on [e] is adding an upward diphthong glide [eɪ]."
-        },
-        {
-          q: "Which three Italian vowels require gentle forward lip rounding?",
-          options: ["[i], [e], [ɛ]", "[ɔ], [o], [u]", "[a], [e], [i]"],
-          correct: 1,
-          okFeedback: "Correct! The three back vowels [ɔ], [o], and [u] are rounded; front/low vowels stay unrounded.",
-          wrongFeedback: "Only the three back vowels—[ɔ], [o], and [u]—use lip rounding in Italian."
-        },
-        {
-          q: "What supports a free, resonant Italian [a] in 'caro'?",
-          options: [
-            "Easy vertical jaw drop with a forward-resting tongue",
-            "Clenched teeth and pulled-back tongue root",
-            "Tight horizontal smile"
-          ],
-          correct: 0,
-          okFeedback: "Correct! An easy vertical jaw release and forward tongue tip keep the throat open and free.",
-          wrongFeedback: "A healthy Italian [a] relies on an easy vertical jaw release and a forward-resting tongue."
-        }
-      ]
+        "Listen to each of the 7 shuffled sound clips, then match each clip to its pure Italian IPA symbol using the 7 buttons below. (Score at least 6 of 7 — ≥85% — to unlock Day 2.)",
+      minCorrect: 6
     },
 
     // ================= DAY 2 =================
@@ -464,17 +416,18 @@
     return doneSet.has(STEPS[idx - 1].id);
   }
 
-  function playVowel(sym, statusEl) {
+  function playVowel(sym, statusEl, customLabel) {
     const info = VOWELS[sym];
     if (!info) return;
-    if (statusEl) statusEl.textContent = `Playing pure vowel ${sym} (${info.name})...`;
+    const msg = customLabel || `Playing pure vowel ${sym} (${info.name})...`;
+    if (statusEl) statusEl.textContent = msg;
     audioPlayer.onerror = null;
     audioPlayer.src = info.localAudio;
     audioPlayer.play().catch(() => {
       // Automatically fall back to Wikimedia Commons MP3 transcode if local file is not uploaded yet
       audioPlayer.src = info.fallbackAudio;
       audioPlayer.play().catch(() => {
-        if (statusEl) statusEl.textContent = `Audio ready for ${sym} — tap again to play.`;
+        if (statusEl) statusEl.textContent = customLabel ? "Tap Play again if audio was blocked." : `Audio ready for ${sym} — tap again to play.`;
       });
     });
   }
@@ -538,7 +491,7 @@
         stepId: "d1-s5",
         title: "Assessment 1: IPA & Vowel Discrimination Quiz",
         modality: "Knowledge Modality • Day 1",
-        desc: "6-item discrimination check with immediate per-question feedback (≥85% required)."
+        desc: "7-part audio-to-IPA matching quiz pairing each pure Italian vowel sound clip with its IPA symbol (≥85% required)."
       },
       {
         stepId: "d2-s5",
@@ -818,17 +771,28 @@
             <div id="drill-controls" style="margin-top:0.85rem; display:none;"></div>
           </div>
         `;
-      } else if (step.kind === "quiz") {
+      } else if (step.kind === "audioMatch") {
         bodyHtml = `
           <p>${step.instructions}</p>
-          <div id="quiz-workspace">
-            <div class="drill-header">
-              <span class="drill-pill" id="quiz-counter">Question 1 of ${step.items.length}</span>
-              <span class="drill-pill" id="quiz-score">Score: 0 / ${step.items.length}</span>
+          <div class="drill-header">
+            <span class="drill-pill" id="match-progress">Matched: 0 / 7</span>
+            <span class="drill-pill" id="match-status">Select a Sound Clip below to listen</span>
+          </div>
+          <div class="match-bank-wrap">
+            <div class="muted" style="font-size:0.85rem; margin-bottom:0.35rem;">
+              <strong>IPA Symbol Bank</strong> (click a Sound Clip first, then click its matching symbol — buttons are silent during the quiz):
             </div>
-            <div class="activity-box" id="quiz-question-box"></div>
-            <div id="quiz-feedback" style="display:none;"></div>
-            <div id="quiz-controls" style="margin-top:0.85rem; display:none;"></div>
+            <div class="ipa-deck-7" id="match-bank">
+              ${SEVEN_VOWELS
+                .map((sym) => `<button type="button" class="ipa-deck-btn" data-sym="${sym}">${sym}</button>`)
+                .join("")}
+            </div>
+          </div>
+          <div class="match-list" id="match-list"></div>
+          <div id="match-summary" style="display:none;"></div>
+          <div id="match-actions" style="margin-top:0.9rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="submit-match-btn">Submit 7-Part Matching Quiz</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clear-match-btn">Clear Selections</button>
           </div>
         `;
       } else if (step.kind === "vocalCoach") {
@@ -1109,100 +1073,166 @@
         });
 
         loadDrillQuestion();
-      } else if (step.kind === "quiz") {
-        // One-question-at-a-time Assessment 1 with immediate feedback before advancing
-        let qIdx = 0;
-        let score = 0;
-        const total = step.items.length;
+      } else if (step.kind === "audioMatch") {
+        // 7-Part Audio-to-IPA Matching Quiz (shuffled clips, 1-to-1 symbol bank, per-clip feedback)
+        function shuffle(arr) {
+          const copy = arr.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
 
-        const counterEl = document.getElementById("quiz-counter");
-        const scoreEl = document.getElementById("quiz-score");
-        const qBox = document.getElementById("quiz-question-box");
-        const fbBox = document.getElementById("quiz-feedback");
-        const ctrlBox = document.getElementById("quiz-controls");
+        let clips = shuffle(SEVEN_VOWELS);
+        let assignments = new Array(7).fill(null);
+        let selectedClipIdx = 0;
+        let graded = false;
 
-        function loadQuizQuestion() {
-          const item = step.items[qIdx];
-          counterEl.textContent = `Question ${qIdx + 1} of ${total}`;
-          scoreEl.textContent = `Score: ${score} / ${total}`;
-          fbBox.style.display = "none";
-          ctrlBox.style.display = "none";
+        const progEl = document.getElementById("match-progress");
+        const statusEl = document.getElementById("match-status");
+        const bankBtns = Array.from(document.querySelectorAll("#match-bank .ipa-deck-btn"));
+        const listEl = document.getElementById("match-list");
+        const summaryEl = document.getElementById("match-summary");
+        const submitBtn = document.getElementById("submit-match-btn");
+        const clearBtn = document.getElementById("clear-match-btn");
 
-          qBox.innerHTML = `
-            <p style="margin:0 0 0.75rem; font-size:1.02rem;"><strong>${qIdx + 1}. ${item.q}</strong></p>
-            <div id="quiz-opts">
-              ${item.options
-                .map(
-                  (opt, oIdx) =>
-                    `<button type="button" class="quiz-opt-btn" data-oidx="${oIdx}">${opt}</button>`
-                )
-                .join("")}
-            </div>
-          `;
+        function renderMatchUI() {
+          const filledCount = assignments.filter(Boolean).length;
+          progEl.textContent = graded
+            ? `Graded: ${clips.filter((sym, i) => assignments[i] === sym).length} / 7 Correct`
+            : `Matched: ${filledCount} / 7`;
 
-          const optBtns = Array.from(qBox.querySelectorAll(".quiz-opt-btn"));
-          optBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const chosen = Number(btn.getAttribute("data-oidx"));
-              optBtns.forEach((b, idx) => {
-                b.disabled = true;
-                if (idx === item.correct) b.classList.add("is-correct");
-              });
+          bankBtns.forEach((btn) => {
+            const sym = btn.getAttribute("data-sym");
+            const used = assignments.includes(sym);
+            btn.classList.toggle("is-used", used && !graded);
+            btn.disabled = graded;
+          });
 
-              if (chosen === item.correct) {
-                score++;
-                scoreEl.textContent = `Score: ${score} / ${total}`;
-                fbBox.className = "feedback-banner ok";
-                fbBox.innerHTML = `<strong>✓ Correct!</strong> ${item.okFeedback}`;
-              } else {
-                btn.classList.add("is-wrong");
-                fbBox.className = "feedback-banner wrong";
-                fbBox.innerHTML = `<strong>Not quite.</strong> ${item.wrongFeedback}`;
+          listEl.innerHTML = clips
+            .map((expectedSym, i) => {
+              const picked = assignments[i];
+              const isSel = !graded && i === selectedClipIdx;
+              let stateCls = isSel ? " is-selected" : "";
+              let fbHtml = "";
+
+              if (graded) {
+                const ok = picked === expectedSym;
+                const info = VOWELS[expectedSym];
+                stateCls = ok ? " is-correct" : " is-wrong";
+                fbHtml = ok
+                  ? `<div class="match-card-fb"><strong>✓ Correct (${expectedSym}):</strong> ${info.name}. ${info.tip}</div>`
+                  : `<div class="match-card-fb"><strong>✗ You picked ${picked} — Actual: ${expectedSym}</strong> (${info.name}). ${info.tip}</div>`;
               }
-              fbBox.style.display = "block";
 
-              const isLast = qIdx === total - 1;
-              ctrlBox.style.display = "block";
-              ctrlBox.innerHTML = `<button type="button" class="btn btn-gold" id="quiz-next-btn">${
-                isLast ? "Finish Assessment 1 &rarr;" : "Next Question &rarr;"
-              }</button>`;
-              document.getElementById("quiz-next-btn").addEventListener("click", () => {
-                if (isLast) {
-                  finishQuiz();
-                } else {
-                  qIdx++;
-                  loadQuizQuestion();
-                }
-              });
+              return `
+                <div class="match-card${stateCls}" data-cidx="${i}">
+                  <div class="match-card-top">
+                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                      <button type="button" class="btn btn-sm ${isSel ? "btn-gold" : ""}" data-play-cidx="${i}">&#9654; Play</button>
+                      <span class="match-clip-label">Sound Clip ${i + 1}</span>
+                    </div>
+                    <span class="match-slot-badge ${picked ? "filled" : ""}">${picked || "?"}</span>
+                  </div>
+                  ${fbHtml}
+                </div>
+              `;
+            })
+            .join("");
+
+          listEl.querySelectorAll(".match-card").forEach((card) => {
+            card.addEventListener("click", (e) => {
+              const idx = Number(card.getAttribute("data-cidx"));
+              const isPlayClick = e.target.closest("[data-play-cidx]");
+              if (!graded) {
+                selectedClipIdx = idx;
+                renderMatchUI();
+              }
+              playVowel(clips[idx], statusEl, `Playing Sound Clip ${idx + 1}...`);
+              if (isPlayClick) e.stopPropagation();
             });
           });
         }
 
-        function finishQuiz() {
-          const passed = score >= step.minCorrect;
-          const pct = Math.round((score / total) * 100);
-          fbBox.style.display = "none";
-          qBox.innerHTML = `
-            <h3 style="margin:0 0 0.35rem;">${passed ? "Assessment 1 Passed ✓" : "Try Assessment 1 Again"}</h3>
-            <p style="margin:0;">Final Score: <strong>${score} / ${total} (${pct}%)</strong>. ${
-            passed
-              ? "You met the ≥85% mastery target—Day 2 is now unlocked!"
-              : `You need at least ${step.minCorrect}/${total} (≥85%) to unlock Day 2.`
-          }</p>
-          `;
-          ctrlBox.style.display = "block";
-          ctrlBox.innerHTML = `<button type="button" class="btn btn-outline btn-sm" id="quiz-retry-btn">Retake Assessment 1</button>`;
-          document.getElementById("quiz-retry-btn").addEventListener("click", () => {
-            qIdx = 0;
-            score = 0;
-            loadQuizQuestion();
+        bankBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (graded) return;
+            const sym = btn.getAttribute("data-sym");
+            // Enforce 1-to-1 matching: if symbol was on another clip, move it cleanly
+            const prevIdx = assignments.indexOf(sym);
+            if (prevIdx !== -1 && prevIdx !== selectedClipIdx) {
+              assignments[prevIdx] = null;
+            }
+            assignments[selectedClipIdx] = sym;
+            statusEl.textContent = `Assigned ${sym} to Sound Clip ${selectedClipIdx + 1}`;
+
+            // Auto-advance highlight to next unassigned clip
+            const nextEmpty = assignments.findIndex((val, idx) => !val && idx > selectedClipIdx);
+            const anyEmpty = nextEmpty !== -1 ? nextEmpty : assignments.findIndex((val) => !val);
+            if (anyEmpty !== -1) {
+              selectedClipIdx = anyEmpty;
+            }
+            renderMatchUI();
           });
+        });
+
+        submitBtn.addEventListener("click", () => {
+          if (graded) {
+            // Retake & reshuffle
+            clips = shuffle(SEVEN_VOWELS);
+            assignments = new Array(7).fill(null);
+            selectedClipIdx = 0;
+            graded = false;
+            summaryEl.style.display = "none";
+            submitBtn.textContent = "Submit 7-Part Matching Quiz";
+            clearBtn.style.display = "inline-flex";
+            statusEl.textContent = "Clips reshuffled — select a Sound Clip to listen";
+            renderMatchUI();
+            return;
+          }
+
+          const missing = assignments.filter((v) => !v).length;
+          if (missing > 0) {
+            summaryEl.style.display = "block";
+            summaryEl.className = "feedback-banner wrong";
+            summaryEl.innerHTML = `<strong>Almost there!</strong> Match all 7 sound clips before submitting (${missing} left).`;
+            return;
+          }
+
+          graded = true;
+          const score = clips.filter((sym, i) => assignments[i] === sym).length;
+          const pct = Math.round((score / 7) * 100);
+          const passed = score >= step.minCorrect;
+
+          summaryEl.style.display = "block";
+          summaryEl.className = passed ? "feedback-banner ok" : "feedback-banner wrong";
+          summaryEl.innerHTML = passed
+            ? `<strong>Assessment 1 Passed ✓ — Score: ${score} / 7 (${pct}%)!</strong> You met the ≥85% mastery target. Review any clip below or click <strong>Next Step &rarr;</strong> to begin Day 2.`
+            : `<strong>Score: ${score} / 7 (${pct}%).</strong> You need at least ${step.minCorrect} / 7 (≥85%) to unlock Day 2. Replay the missed clips below, then click <strong>Retake Quiz</strong> to try again!`;
+
+          submitBtn.textContent = "Retake Quiz (Reshuffle Clips)";
+          clearBtn.style.display = "none";
+          statusEl.textContent = "Tap Play on any clip to review its pure vowel sound";
+          renderMatchUI();
+
           if (passed) {
             completeCurrent(false);
           }
-        }
+        });
 
-        loadQuizQuestion();
+        clearBtn.addEventListener("click", () => {
+          if (graded) return;
+          assignments = new Array(7).fill(null);
+          selectedClipIdx = 0;
+          summaryEl.style.display = "none";
+          statusEl.textContent = "Selections cleared — select a Sound Clip to listen";
+          renderMatchUI();
+        });
+
+        renderMatchUI();
       } else if (step.kind === "vocalCoach") {
         document.getElementById("submit-vc-btn").addEventListener("click", () => {
           let missing = false;
