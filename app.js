@@ -434,9 +434,9 @@
       shortLabel: "Assessment 3",
       kicker: "Day 3 • Step 5 of 5 (~25 min) • Final Markup & Master Grading Packet",
       kind: "markup",
-      title: "Assessment 3: Annotated Score Markup & Module Completion Certificate",
+      title: "Assessment 3: Vowel IPA Markup & Module Completion Certificate",
       instructions:
-        "Complete your final IPA transcription and vocal pedagogy annotations for 'Caro mio ben' (mm. 5–13). Once submitted, your Master Completion Certificate & Instructor Grading Packet—compiling every score and written response across all 3 days—will unlock below for download."
+        "Transcribe the IPA vowels only for each word in 'Caro mio ben' (mm. 5–13)—no consonant IPA required—and add your breath, elision, and vocal pedagogy annotations. Once submitted, your Master Completion Certificate & Instructor Grading Packet will unlock below."
     }
   ];
 
@@ -569,7 +569,7 @@
     lines.push(
       "",
       "----------------------------------------------------------------------",
-      "SECTION 2: INSTRUCTOR-GRADED WRITTEN & AUDIO SUBMISSIONS (53 PTS)",
+      "SECTION 2: INSTRUCTOR-GRADED WRITTEN & AUDIO SUBMISSIONS (56 PTS)",
       "----------------------------------------------------------------------",
       "",
       "1) DAY 1, STEP 2B — MIRROR SELF-AUDIT REFLECTION  [Instructor Score: ___ / 9]",
@@ -592,13 +592,13 @@
         : "   Student Self-Ratings: (not recorded)",
       `   Revision Goal:           ${p.d2_performance ? p.d2_performance.goal : "(not recorded)"}`,
       "",
-      "5) DAY 3, STEP 4 — 3-STAGE SPEAK-TO-SING REFLECTION  [Completion Check]",
+      "5) DAY 3, STEP 4 — 3-STAGE SPEAK-TO-SING REFLECTION  [Instructor Score: ___ / 3]",
       `   Most Improved Measure/Syllable: ${p.d3_runThroughNote || "(not recorded)"}`,
       "",
       "6) DAY 3, STEP 5 — ASSESSMENT 3: ANNOTATED IPA & SCORE MARKUP  [Instructor Score: ___ / 16]",
-      `   Phrase 1 IPA (Caro mio ben, credimi almen):`,
+      `   Phrase 1 Vowel IPA (Caro mio ben, credimi almen):`,
       `     ${p.d3_markup ? p.d3_markup.ipa1 : "(not recorded)"}`,
-      `   Phrase 2 IPA (senza di te languisce il cor):`,
+      `   Phrase 2 Vowel IPA (senza di te languisce il cor):`,
       `     ${p.d3_markup ? p.d3_markup.ipa2 : "(not recorded)"}`,
       `   Breath Marks & Elision Decisions:`,
       `     ${p.d3_markup ? p.d3_markup.breaths : "(not recorded)"}`,
@@ -608,8 +608,8 @@
       "======================================================================",
       `INSTRUCTOR FINAL TALLY:`,
       `  Auto-Graded Section:        ${auto.earned} / ${auto.possible}`,
-      `  Instructor-Graded Rubrics:  ___ / 53`,
-      `  FINAL MODULE GRADE:         ___ / ${auto.possible + 53}`,
+      `  Instructor-Graded Rubrics:  ___ / 56`,
+      `  FINAL MODULE GRADE:         ___ / ${auto.possible + 56}`,
       "======================================================================"
     );
 
@@ -682,7 +682,7 @@
     <tbody>${autoRows}</tbody>
   </table>
 
-  <h2>Section 2: Instructor-Graded Written &amp; Audio Submissions (53 Rubric Pts)</h2>
+  <h2>Section 2: Instructor-Graded Written &amp; Audio Submissions (56 Rubric Pts)</h2>
 
   <div class="item">
     <div class="item-head">
@@ -729,7 +729,7 @@
   <div class="item">
     <div class="item-head">
       <strong>5. Day 3, Step 4 &mdash; 3-Stage Speak-to-Sing Rehearsal Reflection</strong>
-      <span class="grade-box">Check: [ &nbsp; ]</span>
+      <span class="grade-box">Score: ___ / 3</span>
     </div>
     <div class="ans">${escapeHtml(p.d3_runThroughNote || "Not recorded")}</div>
   </div>
@@ -739,8 +739,8 @@
       <strong>6. Day 3, Step 5 &mdash; Assessment 3: Annotated IPA &amp; Score Markup</strong>
       <span class="grade-box">Score: ___ / 16</span>
     </div>
-    <div class="ans"><strong>Phrase 1 IPA (Caro mio ben, credimi almen):</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.ipa1 : "Not recorded")}
-<strong>Phrase 2 IPA (senza di te languisce il cor):</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.ipa2 : "Not recorded")}
+    <div class="ans"><strong>Phrase 1 Vowel IPA (Caro mio ben, credimi almen):</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.ipa1 : "Not recorded")}
+<strong>Phrase 2 Vowel IPA (senza di te languisce il cor):</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.ipa2 : "Not recorded")}
 <strong>Breath Marks &amp; Elisions:</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.breaths : "Not recorded")}
 <strong>Vocal Pedagogy Annotations:</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.notes : "Not recorded")}</div>
   </div>
@@ -749,8 +749,8 @@
   <table>
     <tbody>
       <tr><td><strong>Auto-Graded Activities &amp; Quizzes</strong></td><td><strong>${auto.earned} / ${auto.possible}</strong></td></tr>
-      <tr><td><strong>Instructor-Graded Written &amp; Performance Rubrics</strong></td><td><strong>_____ / 53</strong></td></tr>
-      <tr><td><strong>FINAL MODULE SCORE</strong></td><td><strong>_____ / ${auto.possible + 53}</strong></td></tr>
+      <tr><td><strong>Instructor-Graded Written &amp; Performance Rubrics</strong></td><td><strong>_____ / 56</strong></td></tr>
+      <tr><td><strong>FINAL MODULE SCORE</strong></td><td><strong>_____ / ${auto.possible + 56}</strong></td></tr>
     </tbody>
   </table>
 </body>
@@ -1012,7 +1012,7 @@
         stepId: "d3-s5",
         title: "Assessment 3: Annotated Diction & IPA Score Markup",
         modality: "Analytical Modality • Day 3",
-        desc: "Submit complete IPA transcription, breath/elision notes, and pedagogy commentary to unlock your final grading packet."
+        desc: "Submit vowel-only IPA for each word, breath/elision notes, and pedagogy commentary to unlock your final grading packet."
       }
     ];
 
@@ -1268,8 +1268,8 @@
           </div>
           <div class="part-section">
             <span class="part-badge">Part B — Instructor-Graded: Mirror Self-Audit Reflection</span>
-            <details class="rubric-drawer">
-              <summary>View Grading Rubric (Mirror Self-Audit — 9 Points)</summary>
+            <details class="rubric-drawer" open>
+              <summary>Grading Rubric: Mirror Self-Audit Reflection (9 Points)</summary>
               <table class="rubric-table">
                 <thead><tr><th>Criterion</th><th>3 — Exemplary</th><th>2 — Proficient</th><th>1 — Needs Work</th></tr></thead>
                 <tbody>
@@ -1352,24 +1352,25 @@
 
           <div class="part-section">
             <span class="part-badge">Part B — Instructor-Graded: Diphthong-Fix Short Explanations</span>
-            <details class="rubric-drawer">
-              <summary>View Assessment 1 Grading Rubric</summary>
+            <details class="rubric-drawer" open>
+              <summary>Grading Rubric: Diphthong-Fix Explanations (3 Points — 1 pt per word)</summary>
               <table class="rubric-table">
-                <thead><tr><th>Component</th><th>3 — Mastery</th><th>2 — Developing</th><th>1 — Beginning</th></tr></thead>
+                <thead><tr><th>Score</th><th>Criteria (Applied Across All 3 Words)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>7-Part Audio Match</strong></td><td>6–7 / 7 (≥85%) accurate</td><td>4–5 / 7 accurate</td><td>0–3 / 7 accurate</td></tr>
-                  <tr><td><strong>Diphthong Fixes (3 Words)</strong></td><td>Names English glide trap &amp; exact pure vowel fix for all 3</td><td>Accurate on 2 words or partial cues</td><td>Confuses spelling with IPA</td></tr>
+                  <tr><td><strong>3 — Mastery</strong></td><td>Accurately identifies the English glide habit to avoid and states a clear physical/articulatory fix for all 3 words.</td></tr>
+                  <tr><td><strong>2 — Developing</strong></td><td>Accurately explains 2 of the 3 words, or gives incomplete physical cues.</td></tr>
+                  <tr><td><strong>1 — Beginning</strong></td><td>Confuses English spelling with IPA or omits clear physical adjustments.</td></tr>
                 </tbody>
               </table>
             </details>
             <div class="activity-box">
               <p style="margin:0 0 0.6rem; font-size:0.9rem;">For each word below, explain in 1 sentence what English glide trap to avoid and how to keep the Italian vowel pure (saved for your instructor):</p>
               <label for="df-1"><strong>1. <em>caro</em> (final 'o'):</strong></label>
-              <input type="text" id="df-1" value="${escapeHtml(savedDf.caro || "")}" placeholder="e.g., Avoid gliding into English [oʊ]; keep lips pre-rounded on pure [o]..." />
+              <input type="text" id="df-1" value="${escapeHtml(savedDf.caro || "")}" placeholder="Describe the English glide habit to avoid and your physical fix..." />
               <label for="df-2" style="display:block; margin-top:0.55rem;"><strong>2. <em>credimi</em> (stressed 'e'):</strong></label>
-              <input type="text" id="df-2" value="${escapeHtml(savedDf.credimi || "")}" placeholder="e.g., Avoid sliding upward into [eɪ]; hold pure close-mid [e] steady..." />
+              <input type="text" id="df-2" value="${escapeHtml(savedDf.credimi || "")}" placeholder="Describe the English glide habit to avoid and your physical fix..." />
               <label for="df-3" style="display:block; margin-top:0.55rem;"><strong>3. <em>tu</em> (vowel 'u'):</strong></label>
-              <input type="text" id="df-3" value="${escapeHtml(savedDf.tu || "")}" placeholder="e.g., Avoid English [ju] ('tyoo'); round lips forward immediately into pure [u]..." />
+              <input type="text" id="df-3" value="${escapeHtml(savedDf.tu || "")}" placeholder="Describe the English glide habit to avoid and your physical fix..." />
             </div>
             ${savedDf.caro ? `<div class="saved-tag">Part B saved to your Final Grading Packet ✓</div>` : ""}
             <div id="a1-fb" class="feedback"></div>
@@ -1405,20 +1406,20 @@
           </div>
           <div class="part-section">
             <span class="part-badge">Part B — Instructor-Graded: Choir Cue &amp; 30-Second Spoken-Rhythm Audio</span>
-            <details class="rubric-drawer">
-              <summary>View Spoken-Rhythm Audio Rubric (9 Points)</summary>
+            <details class="rubric-drawer" open>
+              <summary>Grading Rubric: Coaching Cue &amp; 30-Second Spoken-Rhythm Audio (9 Points)</summary>
               <table class="rubric-table">
                 <thead><tr><th>Criterion</th><th>3 — Exemplary</th><th>2 — Proficient</th><th>1 — Needs Work</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Balanced Onsets</strong></td><td>Clean breath-coordinated onset on <em>almen</em> &amp; <em>il</em>; zero glottal slams</td><td>Mostly clean; 1 slight glottal</td><td>Repeated hard glottal attacks</td></tr>
-                  <tr><td><strong>Dental &amp; Double Consonants</strong></td><td>Crisp tongue-tip [t, d, n, l] &amp; clear doubled [ʃː] in <em>languisce</em></td><td>Clear consonants with minor tension</td><td>Rushed or jaw-locked consonants</td></tr>
-                  <tr><td><strong>Rhythmic Flow</strong></td><td>Accurate score rhythm (mm. 5–13) with steady pulse</td><td>Minor rhythmic hesitations</td><td>Unsteady rhythm or stops</td></tr>
+                  <tr><td><strong>Balanced Onsets</strong></td><td>Clean, breath-coordinated onsets on vowel-initial words; zero hard glottal attacks.</td><td>Mostly clean onsets; 1 minor glottal.</td><td>Repeated hard glottal attacks.</td></tr>
+                  <tr><td><strong>Consonant Agility</strong></td><td>Crisp, tension-free consonants and clear double consonants without jaw-locking.</td><td>Clear consonants with minor tension.</td><td>Rushed, unclear, or jaw-locked consonants.</td></tr>
+                  <tr><td><strong>Rhythm &amp; Coaching Cue</strong></td><td>Steady score rhythm (mm. 5–13) plus a specific, actionable 1-sentence coaching cue.</td><td>Minor rhythmic hesitations or general cue.</td><td>Unsteady rhythm or vague cue.</td></tr>
                 </tbody>
               </table>
             </details>
             <div class="activity-box">
               <label for="vc-cue"><strong>1. Your 1-Sentence Choir Coaching Cue:</strong></label>
-              <input type="text" id="vc-cue" value="${escapeHtml(savedVc.cue || "")}" placeholder="e.g., Let your tongue tip tap lightly behind your top teeth on 'credimi' while your jaw stays completely loose..." />
+              <input type="text" id="vc-cue" value="${escapeHtml(savedVc.cue || "")}" placeholder="Write one clear, actionable diction or vocal-technique cue for a choir..." />
               <label style="display:block; margin-top:0.65rem; font-size:0.92rem;">
                 <input type="checkbox" id="vc-audio-chk" ${savedVc.link ? "checked" : ""} /> I recorded a 30-second spoken-rhythm clip of <em>Caro mio ben</em> (mm. 5–13) checking for crisp dentals and balanced onsets.
               </label>
@@ -1572,8 +1573,19 @@
             <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-1" ${rtNote ? "checked" : ""} /> <strong>Stage 1 (Speak IPA):</strong> Spoke mm. 5–13 in rhythm with agile dental consonants and elisions.</label>
             <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-2" ${rtNote ? "checked" : ""} /> <strong>Stage 2 (Vowels Only):</strong> Sang the melody on pure vowels only to lock in jaw release and legato.</label>
             <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-3" ${rtNote ? "checked" : ""} /> <strong>Stage 3 (Full Text + Piano):</strong> Sang with full Italian text, planned comma breaths, and accompaniment.</label>
+            <details class="rubric-drawer" open style="margin-top:0.75rem;">
+              <summary>Grading Rubric: Rehearsal Reflection (3 Points)</summary>
+              <table class="rubric-table">
+                <thead><tr><th>Score</th><th>Criteria</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>3 — Exemplary</strong></td><td>Pinpoints a specific measure or syllable and clearly explains how singing on pure vowels improved tone or legato.</td></tr>
+                  <tr><td><strong>2 — Proficient</strong></td><td>Identifies a general improvement without naming a specific measure/syllable or vocal cause.</td></tr>
+                  <tr><td><strong>1 — Beginning</strong></td><td>Minimal, off-topic, or incomplete reflection.</td></tr>
+                </tbody>
+              </table>
+            </details>
             <label for="rt-note" style="display:block; margin-top:0.65rem;"><strong>Which specific measure or syllable improved the most after Stage 2 (Vowels-Only)?</strong></label>
-            <input type="text" id="rt-note" value="${escapeHtml(rtNote)}" placeholder="e.g., Measure 8 ('languisce il') felt much smoother once I connected the vowels first..." />
+            <input type="text" id="rt-note" value="${escapeHtml(rtNote)}" placeholder="Name a specific measure or syllable and explain what changed..." />
           </div>
           ${rtNote ? `<div class="saved-tag">Saved to your Final Grading Packet ✓</div>` : ""}
           <div id="step-fb" class="feedback"></div>
@@ -1584,28 +1596,34 @@
         bodyHtml = `
           <p>${step.instructions}</p>
           <details class="rubric-drawer" open>
-            <summary>Assessment 3 — 4-Level Annotated Diction &amp; Score Markup Rubric (Instructor Graded)</summary>
+            <summary>Grading Rubric: Assessment 3 — Vowel IPA &amp; Score Markup (16 Points)</summary>
             <table class="rubric-table">
               <thead>
                 <tr><th>Criterion</th><th>4 — Exemplary</th><th>3 — Proficient</th><th>2 — Developing</th><th>1 — Beginning</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>IPA Accuracy</strong></td><td>≥95% accurate IPA across mm. 5–13</td><td>85–94% accurate (1–2 slips)</td><td>70–84% accurate</td><td>&lt;70% or incomplete</td></tr>
-                <tr><td><strong>Open/Closed &amp; Unstressed</strong></td><td>All [e]/[ɛ] &amp; [o]/[ɔ] + unstressed rule accurate</td><td>1 open/closed error</td><td>Inconsistent mid vowels</td><td>No open/closed distinction</td></tr>
-                <tr><td><strong>Breaths &amp; Elisions</strong></td><td>Marks both phrase breaths &amp; both elisions</td><td>Valid breaths; misses 1 elision</td><td>Incomplete markup</td><td>Breaths break syntax</td></tr>
-                <tr><td><strong>Pedagogy Terms</strong></td><td>Specific terms (monophthong, jaw release, dental, legato)</td><td>Accurate with minor vagueness</td><td>Mostly informal wording</td><td>No pedagogy terms</td></tr>
+                <tr><td><strong>Vowel IPA Accuracy</strong></td><td>≥95% accurate IPA vowel symbols for every word across mm. 5–13</td><td>85–94% accurate (1–2 minor vowel slips)</td><td>70–84% accurate</td><td>&lt;70% or incomplete</td></tr>
+                <tr><td><strong>Mid-Vowel &amp; Unstressed Rules</strong></td><td>Accurately distinguishes open vs. closed mid vowels and unstressed vowels</td><td>1 mid-vowel error</td><td>Inconsistent mid-vowel accuracy</td><td>Does not distinguish open vs. closed vowels</td></tr>
+                <tr><td><strong>Breaths &amp; Elisions</strong></td><td>Identifies musical phrase breaths and vowel elisions accurately</td><td>Valid breaths; misses 1 elision detail</td><td>Incomplete breath or elision markup</td><td>Breaths break syntax or are omitted</td></tr>
+                <tr><td><strong>Vocal Pedagogy Terms</strong></td><td>Uses specific, accurate vocal pedagogy terminology throughout</td><td>Mostly accurate terms with minor vagueness</td><td>Mostly informal wording</td><td>No clear pedagogical explanation</td></tr>
               </tbody>
             </table>
           </details>
           <div class="activity-box">
-            <label for="mk-ipa1"><strong>1. IPA Transcription — Phrase 1 (<em>Caro mio ben, credimi almen</em>):</strong></label>
-            <input type="text" id="mk-ipa1" value="${escapeHtml(mk.ipa1 || "")}" placeholder="e.g., [ˈka.ro ˈmi.o ˈbɛn | ˈkre.di.mjal.ˈmɛn]" />
-            <label for="mk-ipa2" style="display:block; margin-top:0.65rem;"><strong>2. IPA Transcription — Phrase 2 (<em>senza di te languisce il cor</em>):</strong></label>
-            <input type="text" id="mk-ipa2" value="${escapeHtml(mk.ipa2 || "")}" placeholder="e.g., [ˈsɛn.tsa di ˈte lan.ˈɡwiʃ.ʃe͜il ˈkɔr]" />
+            <div class="muted" style="font-size:0.84rem; margin-bottom:0.35rem;">
+              <strong>Quick IPA Vowel Helper</strong> (click a box below, then tap any symbol to insert it — vowels only, no consonants needed):
+            </div>
+            <div class="ipa-keys" id="mk-vowel-keys" style="margin-top:0;">
+              ${SEVEN_VOWELS.map((sym) => `<button type="button" class="ipa-key" data-sym="${sym}" style="padding:0.32rem 0.65rem; font-size:1rem;">${sym}</button>`).join("")}
+            </div>
+            <label for="mk-ipa1"><strong>1. Vowel IPA Only — Phrase 1 (<em>Caro mio ben, credimi almen</em>):</strong></label>
+            <input type="text" id="mk-ipa1" value="${escapeHtml(mk.ipa1 || "")}" placeholder="List the IPA vowel symbols for each word in order (vowels only)..." />
+            <label for="mk-ipa2" style="display:block; margin-top:0.65rem;"><strong>2. Vowel IPA Only — Phrase 2 (<em>senza di te languisce il cor</em>):</strong></label>
+            <input type="text" id="mk-ipa2" value="${escapeHtml(mk.ipa2 || "")}" placeholder="List the IPA vowel symbols for each word in order (vowels only)..." />
             <label for="mk-breaths" style="display:block; margin-top:0.65rem;"><strong>3. Breath Marks &amp; Elision Decisions (Where do you breathe, and where do vowels elide?):</strong></label>
-            <input type="text" id="mk-breaths" value="${escapeHtml(mk.breaths || "")}" placeholder="e.g., Comma breaths after 'ben,' and 'almen,'; smooth elisions on 'mi_al' [mjal] and 'sce_il' [ʃːe͜il]..." />
-            <label for="mk-notes" style="display:block; margin-top:0.65rem;"><strong>4. Vocal Pedagogy Annotations (Jaw release, open/closed vowels, consonant agility, legato):</strong></label>
-            <textarea id="mk-notes" rows="4" placeholder="Explain your diction and vocal technique cues using standard vocal pedagogy terminology...">${escapeHtml(mk.notes || "")}</textarea>
+            <input type="text" id="mk-breaths" value="${escapeHtml(mk.breaths || "")}" placeholder="State where you place phrase breaths and how connected vowels elide..." />
+            <label for="mk-notes" style="display:block; margin-top:0.65rem;"><strong>4. Vocal Pedagogy Annotations (Jaw release, open/closed vowels, legato phrasing):</strong></label>
+            <textarea id="mk-notes" rows="4" placeholder="Explain your vowel and vocal-technique cues using standard vocal pedagogy terminology...">${escapeHtml(mk.notes || "")}</textarea>
           </div>
           <div id="step-fb" class="feedback"></div>
           <button type="button" class="btn btn-gold" id="submit-mk-btn" style="margin-top:0.75rem;">Submit Final Markup &amp; Unlock Completion Certificate</button>
@@ -2084,6 +2102,23 @@
         if (doneSet.has(step.id)) {
           renderCertificateWidget(certMount);
         }
+        let activeMkInput = document.getElementById("mk-ipa1");
+        ["mk-ipa1", "mk-ipa2"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("focus", () => (activeMkInput = el));
+            el.addEventListener("click", () => (activeMkInput = el));
+          }
+        });
+        document.querySelectorAll("#mk-vowel-keys .ipa-key").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!activeMkInput) return;
+            const sym = btn.getAttribute("data-sym");
+            const cur = activeMkInput.value;
+            activeMkInput.value = cur && !cur.endsWith(" ") ? `${cur} ${sym}` : `${cur}${sym}`;
+            activeMkInput.focus();
+          });
+        });
         document.getElementById("submit-mk-btn").addEventListener("click", () => {
           const ipa1 = document.getElementById("mk-ipa1").value.trim();
           const ipa2 = document.getElementById("mk-ipa2").value.trim();
