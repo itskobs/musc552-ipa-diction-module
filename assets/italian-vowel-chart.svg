@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="title desc">
+  <title id="title">Approximate IPA vowel chart for Italian vowels</title>
+  <desc id="desc">The chart places [i] at close front, [e] and [ɛ] at mid front, [a] at open center, [ɔ] and [o] at mid back, and [u] at close back. Horizontal position indicates front to back; vertical position indicates close to open.</desc>
+  <rect width="760" height="470" rx="8" fill="#edf4f1"/>
+  <g stroke="#b6c9c1" stroke-width="2" fill="none"><path d="M160 75 L600 75 L490 390 L270 390 Z"/><path d="M188 155 L572 155"/><path d="M216 235 L544 235"/><path d="M244 315 L516 315"/><path d="M270 390 L490 75"/></g>
+  <g fill="#52666e" font-family="Arial,sans-serif" font-size="17" font-weight="700"><text x="110" y="82">CLOSE</text><text x="106" y="397">OPEN</text><text x="238" y="445">FRONT</text><text x="469" y="445">BACK</text></g>
+  <g fill="#126b66" font-family="Georgia,serif" font-weight="700" font-size="31"><text x="245" y="105">[i]</text><text x="315" y="193">[e]</text><text x="324" y="273">[ɛ]</text><text x="365" y="365">[a]</text><text x="477" y="273">[ɔ]</text><text x="487" y="193">[o]</text><text x="500" y="105">[u]</text></g>
+  <g fill="#172b35" font-family="Arial,sans-serif" font-size="14"><text x="28" y="32">TONGUE HEIGHT</text><text x="275" y="32">APPROXIMATE VOWEL POSITIONS</text></g>
+</svg>
