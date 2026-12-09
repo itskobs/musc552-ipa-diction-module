@@ -8,43 +8,50 @@
       name: "High Front Unrounded",
       inSong: "mio, credimi, di, languisce, il",
       tip: "Bright and forward with relaxed, unrounded lips—never let it slacken into English 'sit' [ɪ].",
-      audio: "https://upload.wikimedia.org/wikipedia/commons/2/2c/Close_front_unrounded_vowel.ogg"
+      localAudio: "./assets/audio/vowel-i.mp3",
+      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/91/Close_front_unrounded_vowel.ogg/Close_front_unrounded_vowel.ogg.mp3"
     },
     "[e]": {
       name: "Close-Mid Front Unrounded",
       inSong: "credimi, te",
       tip: "Pure, steady closed 'e'—do NOT slide upward into English 'say' [eɪ].",
-      audio: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Close-mid_front_unrounded_vowel.ogg"
+      localAudio: "./assets/audio/vowel-e.mp3",
+      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Close-mid_front_unrounded_vowel.ogg/Close-mid_front_unrounded_vowel.ogg.mp3"
     },
     "[ɛ]": {
       name: "Open-Mid Front Unrounded",
       inSong: "ben, almen, senza",
       tip: "Open 'eh' (like 'bet') with an easy jaw drop and forward tongue tip.",
-      audio: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Open-mid_front_unrounded_vowel.ogg"
+      localAudio: "./assets/audio/vowel-epsilon.mp3",
+      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/Open-mid_front_unrounded_vowel.ogg/Open-mid_front_unrounded_vowel.ogg.mp3"
     },
     "[a]": {
       name: "Low Central/Front Unrounded",
       inSong: "caro, almen, senza, languisce",
       tip: "Drop the jaw vertically without pulling the tongue root back into the throat.",
-      audio: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Open_front_unrounded_vowel.ogg"
+      localAudio: "./assets/audio/vowel-a.mp3",
+      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Open_front_unrounded_vowel.ogg/Open_front_unrounded_vowel.ogg.mp3"
     },
     "[ɔ]": {
       name: "Open-Mid Back Rounded",
       inSong: "cor",
       tip: "Gentle forward lip rounding with open throat space—sounds like an open 'aw'.",
-      audio: "https://upload.wikimedia.org/wikipedia/commons/8/87/Open-mid_back_rounded_vowel.ogg"
+      localAudio: "./assets/audio/vowel-open-o.mp3",
+      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Open-mid_back_rounded_vowel.ogg/Open-mid_back_rounded_vowel.ogg.mp3"
     },
     "[o]": {
       name: "Close-Mid Back Rounded",
       inSong: "caro, mio",
       tip: "Pre-shape rounded lips and hold completely steady—no English 'no' [oʊ] glide.",
-      audio: "https://upload.wikimedia.org/wikipedia/commons/1/14/Close-mid_back_rounded_vowel.ogg"
+      localAudio: "./assets/audio/vowel-o.mp3",
+      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/84/Close-mid_back_rounded_vowel.ogg/Close-mid_back_rounded_vowel.ogg.mp3"
     },
     "[u]": {
       name: "High Back Rounded",
       inSong: "(reference vowel: tu, luce)",
       tip: "Forward lip rounding and buoyant airflow—avoid swallowing the tone.",
-      audio: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Close_back_rounded_vowel.ogg"
+      localAudio: "./assets/audio/vowel-u.mp3",
+      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Close_back_rounded_vowel.ogg/Close_back_rounded_vowel.ogg.mp3"
     }
   };
 
@@ -461,9 +468,14 @@
     const info = VOWELS[sym];
     if (!info) return;
     if (statusEl) statusEl.textContent = `Playing pure vowel ${sym} (${info.name})...`;
-    audioPlayer.src = info.audio;
+    audioPlayer.onerror = null;
+    audioPlayer.src = info.localAudio;
     audioPlayer.play().catch(() => {
-      if (statusEl) statusEl.textContent = `Audio ready for ${sym} — tap again if browser blocked autoplay.`;
+      // Automatically fall back to Wikimedia Commons MP3 transcode if local file is not uploaded yet
+      audioPlayer.src = info.fallbackAudio;
+      audioPlayer.play().catch(() => {
+        if (statusEl) statusEl.textContent = `Audio ready for ${sym} — tap again to play.`;
+      });
     });
   }
 
