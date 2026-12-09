@@ -1,203 +1,156 @@
 (function () {
-  const VOWEL_DATA = {
+  const VOWELS = {
     "[i]": {
-      label: "[i] — High Front Unrounded",
-      examples: "mio, sì, vita",
-      posture: "Tongue arched high and forward near the hard palate; lips unrounded without pulling into a wide smile.",
-      trap: "Avoid lax English [ɪ] (as in 'sit') or stiff tongue-root tension.",
-      cue: "Start with a gentle lip-trill or straw glide into [i] while keeping the jaw easy."
+      name: "Close Front Unrounded",
+      example: "sì, mio",
+      tip: "Forward tongue, relaxed lips—avoid English 'sit' [ɪ].",
+      audioSrc: "assets/audio/i.mp3"
     },
     "[e]": {
-      label: "[e] — Close-Mid Front Unrounded",
-      examples: "sera, per, bene (closed e)",
-      posture: "Tongue slightly lower than [i] but still forward; unrounded lips; steady single vowel quality.",
-      trap: "Avoid adding an English off-glide toward [ɪ] / [eɪ] (like 'say').",
-      cue: "Keep the vowel steady through the entire note value without tightening the throat."
+      name: "Close-Mid Front Unrounded",
+      example: "sera, per",
+      tip: "Steady vowel—don't glide into English 'say' [eɪ].",
+      audioSrc: "assets/audio/e.mp3"
     },
     "[ɛ]": {
-      label: "[ɛ] — Open-Mid Front Unrounded",
-      examples: "bello, cielo, terra",
-      posture: "More vertical jaw release and slightly lower tongue than [e]; unrounded, relaxed lips.",
-      trap: "Avoid spreading the mouth laterally or over-brightening into a twangy sound.",
-      cue: "Drop the jaw slightly and keep the tongue tip lightly behind the lower front teeth."
+      name: "Open-Mid Front Unrounded",
+      example: "bello, cielo",
+      tip: "Easy jaw drop; keep tongue forward and unspread.",
+      audioSrc: "assets/audio/epsilon.mp3"
     },
     "[a]": {
-      label: "[a] — Low Central-Front Unrounded",
-      examples: "amare, caro, anima",
-      posture: "Open vertical space with a released jaw and forward-leaning tongue body.",
-      trap: "Avoid pulling the tongue back into a dark, hollow [ɑ] or nasalizing.",
-      cue: "Think of a relaxed, unhurried vertical drop with clear forward resonance."
+      name: "Open Front/Central Unrounded",
+      example: "caro, amare",
+      tip: "Open, unhurried jaw release—avoid pulling back/dark.",
+      audioSrc: "assets/audio/a.mp3"
     },
     "[ɔ]": {
-      label: "[ɔ] — Open-Mid Back Rounded",
-      examples: "core, notte, sole",
-      posture: "Open vowel space paired with gentle, natural lip rounding and lifted soft palate.",
-      trap: "Avoid unrounding into [ɑ] or over-darkening down the throat.",
-      cue: "Pair an easy 'yawn/surprise' lift with gentle rounding—never push the larynx down."
+      name: "Open-Mid Back Rounded",
+      example: "core, notte",
+      tip: "Gentle lip rounding with open throat space.",
+      audioSrc: "assets/audio/open-o.mp3"
     },
     "[o]": {
-      label: "[o] — Close-Mid Back Rounded",
-      examples: "ora, amore, voce",
-      posture: "Higher back tongue posture than [ɔ] with clear, consistent lip rounding.",
-      trap: "Avoid gliding into an English [oʊ] diphthong (like 'go').",
-      cue: "Lock in the rounded lip shape before phonating so the vowel stays pure."
+      name: "Close-Mid Back Rounded",
+      example: "ora, amore",
+      tip: "Rounded lips held steady—no 'go' [oʊ] off-glide.",
+      audioSrc: "assets/audio/o.mp3"
     },
     "[u]": {
-      label: "[u] — High Back Rounded",
-      examples: "tu, luce, luna",
-      posture: "High back tongue arch with focused forward lip rounding and open throat space.",
-      trap: "Avoid sliding from [ju] or collapsing into a tight 'hoot.'",
-      cue: "Keep airflow steady and balanced so high/low notes stay connected and resonant."
+      name: "Close Back Rounded",
+      example: "tu, luce",
+      tip: "Forward lip rounding and steady airflow.",
+      audioSrc: "assets/audio/u.mp3"
     }
   };
 
-  const QUIZ_ITEMS = [
+  const VIDEO_SLOTS = [
     {
-      question: "1. What is the most common English habit to avoid when singing Italian [e] and [o]?",
-      options: [
-        "Adding a diphthongal glide (like [eɪ] or [oʊ]) near the end of the note",
-        "Using dental consonants before vowels",
-        "Rounding the lips on [u]"
-      ],
-      correct: 0,
-      explanation: "Italian [e] and [o] are pure monophthongs—hold one steady vowel quality rather than gliding into [eɪ] or [oʊ]."
+      id: "vid-1",
+      title: "Video 1: Why IPA & Pure Vowels (~1 min)",
+      src: "assets/video/video1-ipa-intro.mp4",
+      transcript: "assets/video/video1-transcript.txt"
     },
     {
-      question: "2. Which vowel pair shows the contrast between close-mid and open-mid front vowels?",
-      options: [
-        "[i] and [u]",
-        "[e] and [ɛ]",
-        "[a] and [ɔ]"
-      ],
-      correct: 1,
-      explanation: "[e] is close-mid front and [ɛ] is open-mid front; [o] and [ɔ] are the matching close-mid and open-mid back pair."
+      id: "vid-2",
+      title: "Video 2: Jaw Release & 7 Vowels (~1 min)",
+      src: "assets/video/video2-pure-vowels.mp4",
+      transcript: "assets/video/video2-transcript.txt"
     },
     {
-      question: "3. Which vocal posture helps keep Italian [a] pure rather than pulled back and dark?",
-      options: [
-        "Clenching the jaw and pulling the tongue root back",
-        "Dropping the jaw easily with a forward, unhurried vowel space",
-        "Raising the shoulders on every inhale"
-      ],
-      correct: 1,
-      explanation: "An easy jaw release and forward vowel space prevent throat constriction and keep tone vibrant."
+      id: "vid-3",
+      title: "Video 3: Consonants & Legato (~1 min)",
+      src: "assets/video/video3-consonants-legato.mp4",
+      transcript: "assets/video/video3-transcript.txt"
+    },
+    {
+      id: "vid-4",
+      title: "Video 4: Singing an Italian Phrase (~1 min)",
+      src: "assets/video/video4-phrase-demo.mp4",
+      transcript: "assets/video/video4-transcript.txt"
     }
   ];
 
-  function initVowelCoach() {
-    const selector = document.getElementById("vowel-selector");
-    const display = document.getElementById("vowel-coach-display");
-    if (!selector || !display) return;
+  const player = new Audio();
+  let activeSymbol = "[a]";
 
-    const keys = Object.keys(VOWEL_DATA);
-    selector.innerHTML = "";
+  function playSoundByte(symbol) {
+    const info = VOWELS[symbol];
+    const statusEl = document.getElementById("audio-byte-status");
+    if (!info) return;
 
-    keys.forEach((symbol, index) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "vowel-btn" + (index === 0 ? " active" : "");
-      btn.textContent = symbol;
-      btn.addEventListener("click", () => {
-        selector.querySelectorAll(".vowel-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderVowel(symbol);
-      });
-      selector.appendChild(btn);
-    });
-
-    function renderVowel(symbol) {
-      const item = VOWEL_DATA[symbol];
-      display.innerHTML = `
-        <h3>${item.label}</h3>
-        <p><strong>Italian Examples:</strong> <em>${item.examples}</em></p>
-        <p><strong>Articulatory Posture:</strong> ${item.posture}</p>
-        <p><strong>English Habit to Avoid:</strong> ${item.trap}</p>
-        <p><strong>Studio Cue:</strong> ${item.cue}</p>
-      `;
-    }
-
-    renderVowel(keys[0]);
-  }
-
-  function initMiniQuiz() {
-    const container = document.getElementById("ipa-mini-quiz");
-    if (!container) return;
-
-    let currentIndex = 0;
-
-    function renderQuestion() {
-      const q = QUIZ_ITEMS[currentIndex];
-      container.innerHTML = `
-        <p><strong>${q.question}</strong></p>
-        <div id="quiz-options"></div>
-        <div id="quiz-feedback" class="feedback-msg"></div>
-        <div style="margin-top: 0.75rem;">
-          <button type="button" class="btn btn-outline" id="next-quiz-btn">Next Practice Question</button>
-        </div>
-      `;
-
-      const optionsDiv = container.querySelector("#quiz-options");
-      const feedbackDiv = container.querySelector("#quiz-feedback");
-
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "quiz-option";
-        btn.textContent = optText;
-        btn.addEventListener("click", () => {
-          if (idx === q.correct) {
-            feedbackDiv.style.color = "var(--success)";
-            feedbackDiv.textContent = "Correct — " + q.explanation;
-          } else {
-            feedbackDiv.style.color = "var(--accent)";
-            feedbackDiv.textContent = "Not quite — " + q.explanation;
-          }
-        });
-        optionsDiv.appendChild(btn);
-      });
-
-      container.querySelector("#next-quiz-btn").addEventListener("click", () => {
-        currentIndex = (currentIndex + 1) % QUIZ_ITEMS.length;
-        renderQuestion();
-      });
-    }
-
-    renderQuestion();
-  }
-
-  function initSlotTracker() {
-    const summaryEl = document.getElementById("media-slot-summary");
-    const slots = document.querySelectorAll(".media-slot");
-    if (!summaryEl || slots.length === 0) return;
-
-    let readyCount = 0;
-    let pendingCount = 0;
-
-    slots.forEach((slot) => {
-      const status = slot.getAttribute("data-status");
-      const badge = slot.querySelector(".slot-badge");
-      if (status === "ready") {
-        readyCount += 1;
-        if (badge) {
-          badge.className = "slot-badge badge-ready";
-          badge.textContent = "Ready";
-        }
-      } else {
-        pendingCount += 1;
-        if (badge) {
-          badge.className = "slot-badge badge-pending";
-          badge.textContent = "Video / Audio Slot — Insert Media";
-        }
+    player.src = info.audioSrc;
+    player.play().then(() => {
+      if (statusEl) statusEl.textContent = `Playing sound byte for ${symbol} (${info.example})`;
+    }).catch(() => {
+      if (statusEl) {
+        statusEl.textContent = `Sound byte slot ready for ${symbol} (${info.audioSrc}) — add audio file or link open-source clip.`;
       }
     });
+  }
 
-    summaryEl.textContent =
-      `Media Slot Status: ${readyCount} completed / ${pendingCount} pending insertion (Total slots: ${slots.length}).`;
+  function renderVowelChart() {
+    const buttonsEl = document.getElementById("ipa-chart-buttons");
+    const cardEl = document.getElementById("ipa-active-card");
+    if (!buttonsEl || !cardEl) return;
+
+    buttonsEl.innerHTML = "";
+    Object.keys(VOWELS).forEach((sym) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ipa-pill" + (sym === activeSymbol ? " active" : "");
+      btn.textContent = sym;
+      btn.addEventListener("click", () => {
+        activeSymbol = sym;
+        renderVowelChart();
+        playSoundByte(sym);
+      });
+      buttonsEl.appendChild(btn);
+    });
+
+    const v = VOWELS[activeSymbol];
+    cardEl.innerHTML = `
+      <div class="ipa-card-top">
+        <span class="ipa-big">${activeSymbol}</span>
+        <div>
+          <strong>${v.name}</strong><br />
+          <span>Examples: <em>${v.example}</em></span>
+        </div>
+        <button type="button" id="replay-byte-btn" class="mini-btn">Play Sound Byte</button>
+      </div>
+      <p class="ipa-tip">${v.tip}</p>
+      <p id="audio-byte-status" class="muted-note">Click a vowel or "Play Sound Byte" to audition.</p>
+    `;
+
+    const replayBtn = document.getElementById("replay-byte-btn");
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => playSoundByte(activeSymbol));
+    }
+  }
+
+  function renderVideoSlots() {
+    const container = document.getElementById("video-slots-grid");
+    if (!container) return;
+
+    container.innerHTML = VIDEO_SLOTS.map((vid) => `
+      <div class="video-slot-card">
+        <div class="video-slot-title">${vid.title}</div>
+        <div class="video-placeholder">
+          <span>Insert Video: <code>${vid.src}</code></span>
+        </div>
+        <video controls preload="none" class="lesson-video">
+          <source src="${vid.src}" type="video/mp4" />
+        </video>
+        <div class="slot-actions">
+          <a href="${vid.src}" download>Download MP4</a>
+          <a href="${vid.transcript}">Transcript</a>
+        </div>
+      </div>
+    `).join("");
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initVowelCoach();
-    initMiniQuiz();
-    initSlotTracker();
+    renderVowelChart();
+    renderVideoSlots();
   });
 })();
