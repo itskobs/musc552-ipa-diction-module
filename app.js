@@ -1,130 +1,364 @@
 (function () {
-  "use strict";
-  const PROGRESS_KEY = "musc552-ipa-completed-videos-v1";
-  const PASS_MARK = 8;
-  const VOWELS = {
-    "[i]": { name: "Close front unrounded", example: "sì, mio", tip: "Keep the tongue forward and the lips relaxed; avoid the English [ɪ] in ‘sit’." },
-    "[e]": { name: "Close-mid front unrounded", example: "sera, per", tip: "Hold a steady vowel—do not glide toward the [eɪ] sound in English ‘say’." },
-    "[ɛ]": { name: "Open-mid front unrounded", example: "bello, cielo", tip: "Allow an easy jaw drop while keeping the tongue forward." },
-    "[a]": { name: "Open front/central unrounded", example: "caro, amare", tip: "Release the jaw easily; avoid pulling the vowel back or darkening it." },
-    "[ɔ]": { name: "Open-mid back rounded", example: "core, notte", tip: "Use gentle lip rounding and an open, unforced throat space." },
-    "[o]": { name: "Close-mid back rounded", example: "ora, amore", tip: "Keep the rounded lips steady; avoid the off-glide in English ‘go’." },
-    "[u]": { name: "Close back rounded", example: "tu, luce", tip: "Keep the lips rounded and airflow steady." }
-  };
-  const VIDEO_SLOTS = [
-    { id: "vid-1", title: "1. Why IPA & pure vowels", src: "assets/video/video1-ipa-intro.mp4", transcript: "assets/video/video1-transcript.txt" },
-    { id: "vid-2", title: "2. Jaw release & the seven vowels", src: "assets/video/video2-pure-vowels.mp4", transcript: "assets/video/video2-transcript.txt" },
-    { id: "vid-3", title: "3. Consonants & legato", src: "assets/video/video3-consonants-legato.mp4", transcript: "assets/video/video3-transcript.txt" },
-    { id: "vid-4", title: "4. Singing an Italian phrase", src: "assets/video/video4-phrase-demo.mp4", transcript: "assets/video/video4-transcript.txt" }
-  ];
-  const QUESTIONS = [
-    { prompt: "Which IPA symbol represents the close front unrounded vowel in Italian sì?", options: ["[i]", "[ɪ]", "[e]", "[u]"], answer: 0, explain: "Italian sì uses the pure close-front vowel [i], not English [ɪ]." },
-    { prompt: "Which pair contains the two open-mid vowels in this Italian vowel set?", options: ["[i] and [u]", "[e] and [o]", "[ɛ] and [ɔ]", "[a] and [i]"], answer: 2, explain: "[ɛ] is open-mid front and [ɔ] is open-mid back." },
-    { prompt: "What should a singer avoid when sustaining Italian [e]?", options: ["A steady tongue position", "Gliding toward [eɪ]", "Relaxed jaw movement", "Consistent airflow"], answer: 1, explain: "Italian [e] stays steady; avoid the English-style [eɪ] off-glide." },
-    { prompt: "Which word is an example of the open-mid front vowel [ɛ]?", options: ["bello", "tu", "ora", "sì"], answer: 0, explain: "The lesson examples include bello and cielo for [ɛ]." },
-    { prompt: "For Italian [a], which physical cue best supports a clear, free sound?", options: ["Pull the tongue far back", "Tighten the jaw", "Allow an easy jaw release", "Round the lips strongly"], answer: 2, explain: "An easy jaw release helps keep [a] open without pulling it back or darkening it." },
-    { prompt: "How should the lips shape the back vowels [ɔ], [o], and [u]?", options: ["Keep them rounded, without forcing tension", "Spread them wide", "Alternate between rounded and spread", "Hold the jaw completely still"], answer: 0, explain: "These are back rounded vowels; use gentle, comfortable rounding." },
-    { prompt: "Which description best distinguishes Italian [o] from the vowel in English ‘go’?", options: ["Italian [o] is always unvoiced", "Italian [o] stays steady rather than adding an [ʊ] glide", "Italian [o] is a diphthong", "Italian [o] uses a spread smile"], answer: 1, explain: "Keep Italian [o] steady and avoid the off-glide often heard in English ‘go’." },
-    { prompt: "Which sequence lists the seven pure Italian vowels studied in this module?", options: ["[i, e, ɛ, a, ɔ, o, u]", "[i, ɪ, e, a, ə, o, u]", "[a, e, i, o, u]", "[i, eɪ, ɛ, aʊ, ɔ, o, u]"], answer: 0, explain: "The seven-vowel set is [i, e, ɛ, a, ɔ, o, u]." },
-    { prompt: "What does ‘legato’ ask a singer to maintain across a phrase?", options: ["An uninterrupted, connected vocal line", "A separate breath after every syllable", "A diphthong on each long vowel", "Maximum jaw tension"], answer: 0, explain: "Legato means sustaining a connected line while articulating clearly." },
-    { prompt: "You finish the lesson videos and submit the knowledge check. What is the next step for sharing your result?", options: ["Assume it was automatically emailed", "Take a screenshot of the visible score and review, then email it to your instructor", "Delete the browser history", "Send only an audio recording"], answer: 1, explain: "The site does not send results automatically. Screenshot the completed result and email it as instructed." }
+  const STORAGE_KEY = "musc552_linear_progress_v1";
+
+  const STEPS = [
+    // LESSON 1
+    {
+      id: "l1-v1",
+      lesson: "Lesson 1",
+      type: "Video",
+      title: "Lesson 1 — Video 1: Why IPA & Pure Vowels Beat English Spelling",
+      videoFile: "assets/video/lesson1-video1.mp4",
+      transcriptFile: "assets/transcripts/lesson1-video1.txt",
+      duration: "~55s",
+      script: "English spelling is unpredictable when you're singing—the same letters can sound completely different from word to word. In Italian, pure vowels stay on one steady vowel shape from start to finish instead of sliding like English diphthongs. In this module, we use International Phonetic Alphabet symbols as a clear map so you know the exact vowel before you sing. Watch out for adding an English glide onto [e] or [o]—keep the sound pure and steady."
+    },
+    {
+      id: "l1-a1",
+      lesson: "Lesson 1",
+      type: "Assignment",
+      title: "Lesson 1 — Assignment 1: Spot the English Diphthong Trap",
+      prompt: "Which Italian vowels must stay pure monophthongs without gliding into English off-glides like [eɪ] or [oʊ]?",
+      options: [
+        "[e] and [o] (e.g., sera, ora)",
+        "Only consonants [t] and [n]",
+        "Breath marks at the end of a phrase"
+      ],
+      correctIndex: 0,
+      feedbackOk: "Correct! Italian [e] and [o] should stay pure rather than gliding into [eɪ] or [oʊ]."
+    },
+    {
+      id: "l1-v2",
+      lesson: "Lesson 1",
+      type: "Video",
+      title: "Lesson 1 — Video 2: Jaw Release, Tongue Posture & Vowel Shapes",
+      videoFile: "assets/video/lesson1-video2.mp4",
+      transcriptFile: "assets/transcripts/lesson1-video2.txt",
+      duration: "~65s",
+      script: "To sing pure Italian vowels without strain, start with an easy, unforced jaw release and a forward-resting tongue. Front vowels [i], [e], and [ɛ] stay forward with unrounded lips, while [a] opens with an easy vertical drop without pulling back into the throat. When you move to [ɔ], [o], and [u], use gentle lip rounding and open space so each vowel stays clear and balanced."
+    },
+    {
+      id: "l1-a2",
+      lesson: "Lesson 1",
+      type: "Assignment",
+      title: "Lesson 1 — Assignment 2: Jaw & Tongue Alignment Check",
+      prompt: "What supports a healthy, pure Italian [a] rather than a tense, pulled-back sound?",
+      options: [
+        "Clenching the jaw and pulling the tongue root back",
+        "An easy vertical jaw release with a forward-resting tongue",
+        "Tightening the lips into a narrow line"
+      ],
+      correctIndex: 1,
+      feedbackOk: "Correct! An easy vertical jaw release and forward tongue posture prevent constriction."
+    },
+    {
+      id: "l1-assess",
+      lesson: "Lesson 1",
+      type: "Assessment",
+      title: "Lesson 1 — Assessment 1: IPA Symbol & Vowel Discrimination Quiz",
+      prompt: "Which pair correctly contrasts a close-mid and open-mid vowel in Italian?",
+      options: [
+        "[e] (close-mid front) vs. [ɛ] (open-mid front)",
+        "[i] (vowel) vs. [l] (consonant)",
+        "[a] (low) vs. a breath mark"
+      ],
+      correctIndex: 0,
+      feedbackOk: "Correct! [e]/[ɛ] and [o]/[ɔ] are key open/closed vowel contrasts to transcribe accurately."
+    },
+
+    // LESSON 2
+    {
+      id: "l2-v1",
+      lesson: "Lesson 2",
+      type: "Video",
+      title: "Lesson 2 — Video 1: Clean Onsets & Crisp Consonants Without Breaking Legato",
+      videoFile: "assets/video/lesson2-video1.mp4",
+      transcriptFile: "assets/transcripts/lesson2-video1.txt",
+      duration: "~60s",
+      script: "Consonants give Italian text crisp clarity, but they shouldn't chop up your vocal line. Think of consonants as quick, efficient stops and releases right on the edge of the vowel so your airflow and legato stay connected. Speak the rhythm cleanly first, then let the vowel carry the sustained line."
+    },
+    {
+      id: "l2-a1",
+      lesson: "Lesson 2",
+      type: "Assignment",
+      title: "Lesson 2 — Assignment 1: Consonant Clarity Check",
+      prompt: "How should singers treat consonants in Italian vocal repertoire?",
+      options: [
+        "As quick, clean articulations on the edge of the vowel without stopping airflow/legato",
+        "As long, heavy stops that break every phrase",
+        "By skipping consonants on high notes"
+      ],
+      correctIndex: 0,
+      feedbackOk: "Correct! Crisp, efficient consonants preserve intelligibility without breaking legato."
+    },
+    {
+      id: "l2-v2",
+      lesson: "Lesson 2",
+      type: "Video",
+      title: "Lesson 2 — Video 2: Connecting Vowels Through Legato Phrasing",
+      videoFile: "assets/video/lesson2-video2.mp4",
+      transcriptFile: "assets/transcripts/lesson2-video2.txt",
+      duration: "~60s",
+      script: "Legato singing means connecting vowel to vowel smoothly while keeping your consonants nimble. Don't pause or collapse your vowel shape between syllables—keep the resonance continuous right up to your planned breath. Try speaking the line in rhythm, then singing it smoothly on one connected breath."
+    },
+    {
+      id: "l2-a2",
+      lesson: "Lesson 2",
+      type: "Assignment",
+      title: "Lesson 2 — Assignment 2: Legato Line Check",
+      prompt: "What keeps a legato phrase connected between syllables?",
+      options: [
+        "Sustaining steady vowel resonance and airflow up to planned breath points",
+        "Dropping breath support before every consonant",
+        "Changing vowel shape randomly mid-note"
+      ],
+      correctIndex: 0,
+      feedbackOk: "Correct! Steady airflow and consistent vowel resonance sustain the legato line."
+    },
+    {
+      id: "l2-assess",
+      lesson: "Lesson 2",
+      type: "Assessment",
+      title: "Lesson 2 — Assessment 2: Short Vocal Phrase Performance Checkpoint",
+      prompt: "In Assessment 2 (Short Vocal Phrase Performance), which rubric dimensions are evaluated?",
+      options: [
+        "Vowel purity, intonation, consonant clarity, and legato phrasing",
+        "Memorizing only English translations",
+        "Speaking without pitch or rhythm"
+      ],
+      correctIndex: 0,
+      feedbackOk: "Correct! Assessment 2 evaluates applied performance across vowel purity, intonation, and legato."
+    },
+
+    // LESSON 3
+    {
+      id: "l3-v1",
+      lesson: "Lesson 3",
+      type: "Video",
+      title: "Lesson 3 — Video 1: Transcribing Italian Text into IPA & Marking the Score",
+      videoFile: "assets/video/lesson3-video1.mp4",
+      transcriptFile: "assets/transcripts/lesson3-video1.txt",
+      duration: "~65s",
+      script: "Before you sing an Italian phrase, write out the IPA transcription above the text and pay close attention to open versus closed vowels—[e] versus [ɛ] and [o] versus [ɔ]. Next, mark your breath spots and phrase direction on the score using clear vocal pedagogy terms. Doing this prep work first makes your singing much more accurate and confident."
+    },
+    {
+      id: "l3-a1",
+      lesson: "Lesson 3",
+      type: "Assignment",
+      title: "Lesson 3 — Assignment 1: Score & IPA Prep Check",
+      prompt: "What should a singer mark on a score before singing an assigned Italian excerpt?",
+      options: [
+        "IPA vowel/consonant symbols plus breath, phrasing, and diction cues",
+        "Nothing—only read lyrics silently after performing",
+        "Random dynamic markings unrelated to the phrase"
+      ],
+      correctIndex: 0,
+      feedbackOk: "Correct! Marking IPA symbols alongside breath and phrasing cues prepares accurate execution."
+    },
+    {
+      id: "l3-v2",
+      lesson: "Lesson 3",
+      type: "Video",
+      title: "Lesson 3 — Video 2: Performing the Italian Phrase with Pure Diction & Legato",
+      videoFile: "assets/video/lesson3-video2.mp4",
+      transcriptFile: "assets/transcripts/lesson3-video2.txt",
+      duration: "~55s",
+      script: "Now let's put everything together in a short Italian phrase. First speak the IPA clearly so every vowel shape and consonant release is locked in. Then sing the phrase with steady vowel purity, clean articulation, and connected legato phrasing from start to finish."
+    },
+    {
+      id: "l3-a2",
+      lesson: "Lesson 3",
+      type: "Assignment",
+      title: "Lesson 3 — Assignment 2: Speak-to-Sing Workflow Check",
+      prompt: "What is the recommended practice order before singing the final phrase?",
+      options: [
+        "Speak the IPA/text cleanly first, then sing with pure vowels and legato",
+        "Sing at maximum volume before checking vowel shapes",
+        "Skip consonant articulation on every phrase"
+      ],
+      correctIndex: 0,
+      feedbackOk: "Correct! Speaking the IPA cleanly first sets up pure vowels and smooth legato when singing."
+    },
+    {
+      id: "l3-assess",
+      lesson: "Lesson 3",
+      type: "Assessment",
+      title: "Lesson 3 — Assessment 3: Annotated Diction & IPA Score Markup",
+      prompt: "What does Assessment 3 require students to complete on a short Italian vocal text/score?",
+      options: [
+        "IPA transcription of pure/open/closed vowels and score markup of breath, phrasing, and diction",
+        "A 10-page history essay on Italian opera houses",
+        "Replacing all Italian words with English slang"
+      ],
+      correctIndex: 0,
+      feedbackOk: "Correct! Assessment 3 combines accurate IPA transcription with score annotation of breath, phrasing, and diction."
+    }
   ];
 
-  function readProgress() {
-    try { const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]"); return Array.isArray(saved) ? saved : []; }
-    catch (_) { return []; }
-  }
-  function isUnlocked() { return VIDEO_SLOTS.every((video) => readProgress().includes(video.id)); }
-  function gateRestrictedPages() {
-    const path = location.pathname.split("/").pop();
-    if ((path === "assessments.html" || path === "resources.html") && !isUnlocked()) {
-      const lock = document.getElementById("quiz-lock");
-      const area = document.getElementById("quiz-area");
-      if (lock) lock.hidden = false;
-      if (area) area.hidden = true;
-      document.querySelectorAll("[data-gated-link]").forEach((link) => {
-        if (link.getAttribute("href") === path) link.setAttribute("aria-disabled", "true");
-      });
+  function loadCompleted() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
     }
   }
-  function playSoundByte(symbol) {
-    const status = document.getElementById("audio-byte-status");
-    if (status) status.textContent = `Audio sample for ${symbol} will be available when the sound recordings are added.`;
-  }
-  function renderVowelChart() {
-    const buttons = document.getElementById("ipa-chart-buttons");
-    const card = document.getElementById("ipa-active-card");
-    if (!buttons || !card) return;
-    let active = "[a]";
-    function select(symbol) {
-      active = symbol;
-      buttons.replaceChildren();
-      Object.keys(VOWELS).forEach((key) => {
-        const button = document.createElement("button"); button.type = "button"; button.className = `ipa-pill${key === active ? " active" : ""}`; button.setAttribute("aria-pressed", String(key === active)); button.textContent = key;
-        button.addEventListener("click", () => select(key)); buttons.appendChild(button);
-      });
-      const vowel = VOWELS[active];
-      card.innerHTML = `<div class="ipa-card-top"><span class="ipa-big">${active}</span><div><strong>${vowel.name}</strong><br><span>Examples: <em>${vowel.example}</em></span></div><button type="button" id="replay-byte-btn" class="mini-btn">Hear the cue</button></div><p class="ipa-tip">${vowel.tip}</p><p id="audio-byte-status" class="muted-note" aria-live="polite">Select a symbol to review its sound guidance.</p>`;
-      document.getElementById("replay-byte-btn").addEventListener("click", () => playSoundByte(active));
+
+  function saveCompleted(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch {
+      // ignore storage quota issues
     }
-    select(active);
   }
-  function renderProgress() {
-    const completed = readProgress();
-    const count = VIDEO_SLOTS.filter((video) => completed.includes(video.id)).length;
-    const label = document.getElementById("progress-label");
-    const hint = document.getElementById("progress-hint");
-    const fill = document.getElementById("progress-fill");
-    const bar = document.querySelector("[role='progressbar']");
-    if (label) label.textContent = `${count} of ${VIDEO_SLOTS.length} videos complete`;
-    if (hint) hint.textContent = count === VIDEO_SLOTS.length ? "All lessons are complete—your quiz is unlocked." : "Watch each video all the way through to unlock the quiz.";
-    if (fill) fill.style.width = `${count / VIDEO_SLOTS.length * 100}%`;
-    if (bar) bar.setAttribute("aria-valuenow", String(count));
-    const next = document.getElementById("lesson-next"); if (next) next.hidden = count !== VIDEO_SLOTS.length;
+
+  function isUnlocked(index, completedSet) {
+    if (index === 0) return true;
+    const prevId = STEPS[index - 1].id;
+    return completedSet.has(prevId);
   }
-  function renderVideoSlots() {
-    const container = document.getElementById("video-slots-grid"); if (!container) return;
-    const completed = readProgress();
-    container.innerHTML = VIDEO_SLOTS.map((video, index) => {
-      const isComplete = completed.includes(video.id);
-      const canPlay = index === 0 || completed.includes(VIDEO_SLOTS[index - 1].id);
-      return `<article class="video-slot-card${isComplete ? " is-complete" : ""}"><div class="video-title-row"><span class="video-index">${String(index + 1).padStart(2, "0")}</span><h3>${video.title}</h3><span class="video-status">${isComplete ? "Complete ✓" : canPlay ? "Ready" : "Locked"}</span></div><video controls preload="metadata" playsinline class="lesson-video" data-video-id="${video.id}" ${canPlay ? "" : "controlslist=nodownload"}><source src="${video.src}" type="video/mp4" /><track kind="captions" label="English captions" srclang="en" src="${video.transcript}" default /><p>Your browser does not support video. <a href="${video.src}">Open the video file</a> or use the transcript.</p></video><p class="video-help">Watch to the end to record completion. Add the MP4 at <code>${video.src}</code>.</p><div class="slot-actions"><a href="${video.transcript}">Open transcript</a></div></article>`;
-    }).join("");
-    container.querySelectorAll("video[data-video-id]").forEach((player) => {
-      player.addEventListener("ended", () => {
-        const id = player.dataset.videoId;
-        if (!readProgress().includes(id)) {
-          const updated = [...readProgress(), id];
-          try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(updated)); } catch (_) { /* Keep this page usable when storage is disabled. */ }
+
+  function completeStep(stepId) {
+    const completed = new Set(loadCompleted());
+    completed.add(stepId);
+    saveCompleted(Array.from(completed));
+    renderLinearCourse();
+  }
+
+  function renderLinearCourse() {
+    const container = document.getElementById("linear-course-container");
+    const progressText = document.getElementById("progress-summary");
+    const progressFill = document.getElementById("progress-fill");
+    const assessmentGateBanner = document.getElementById("assessment-gate-status");
+
+    if (!container) return;
+
+    const completed = new Set(loadCompleted());
+    const total = STEPS.length;
+    const doneCount = STEPS.filter((s) => completed.has(s.id)).length;
+    const pct = Math.round((doneCount / total) * 100);
+
+    if (progressText) {
+      progressText.textContent = `Linear Progress: ${doneCount} of ${total} steps completed (${pct}%)`;
+    }
+    if (progressFill) {
+      progressFill.style.width = `${pct}%`;
+    }
+    if (assessmentGateBanner) {
+      const unlockedAssessments = STEPS.filter(
+        (s, idx) => s.type === "Assessment" && isUnlocked(idx, completed)
+      ).length;
+      assessmentGateBanner.textContent =
+        `Unlocked Assessments: ${unlockedAssessments} of 3 (complete each lesson's videos and assignments in order to unlock).`;
+    }
+
+    container.innerHTML = "";
+
+    STEPS.forEach((step, idx) => {
+      const unlocked = isUnlocked(idx, completed);
+      const isDone = completed.has(step.id);
+
+      const card = document.createElement("div");
+      card.className = "step-card" + (!unlocked ? " locked" : "") + (isDone ? " completed" : "");
+
+      let badgeHtml = `<span class="badge badge-locked">Locked — Complete Previous Step</span>`;
+      if (isDone) {
+        badgeHtml = `<span class="badge badge-done">Completed</span>`;
+      } else if (unlocked) {
+        badgeHtml = `<span class="badge badge-open">Current Step (${step.type})</span>`;
+      }
+
+      let bodyHtml = "";
+
+      if (!unlocked) {
+        bodyHtml = `<p class="muted">Complete <strong>${STEPS[idx - 1].title}</strong> first to unlock this step.</p>`;
+      } else if (step.type === "Video") {
+        bodyHtml = `
+          <div class="media-placeholder">
+            <strong>Video Slot (${step.duration}):</strong> Insert <code>${step.videoFile}</code> (and captions/transcript <code>${step.transcriptFile}</code>)
+            <video controls preload="none">
+              <source src="./${step.videoFile}" type="video/mp4" />
+              <track kind="captions" src="./${step.transcriptFile}" srclang="en" label="English" />
+            </video>
+            <div class="rule-2-links">
+              <a class="btn btn-outline" href="./${step.videoFile}" download>Download Video</a>
+              <a class="btn btn-outline" href="./${step.transcriptFile}">Transcript</a>
+            </div>
+          </div>
+          <div class="script-box">
+            <strong>Recording Script:</strong> "${step.script}"
+          </div>
+          <button type="button" class="btn" data-complete="${step.id}">${isDone ? "Completed ✓" : "Mark Video Watched & Continue"}</button>
+        `;
+      } else {
+        const optionsHtml = step.options
+          .map(
+            (opt, oIdx) => `
+            <label style="display:block; margin: 0.35rem 0; cursor:pointer;">
+              <input type="radio" name="q-${step.id}" value="${oIdx}" /> ${opt}
+            </label>`
+          )
+          .join("");
+
+        bodyHtml = `
+          <p><strong>${step.prompt}</strong></p>
+          <div>${optionsHtml}</div>
+          <div id="fb-${step.id}" style="margin: 0.5rem 0; font-weight: 600;"></div>
+          <button type="button" class="btn" id="submit-${step.id}">Submit ${step.type}</button>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="step-header">
+          <div>
+            <span class="muted">${step.lesson} &bull; ${step.type}</span>
+            <h3 style="margin: 0.15rem 0 0;">${step.title}</h3>
+          </div>
+          ${badgeHtml}
+        </div>
+        ${bodyHtml}
+      `;
+
+      container.appendChild(card);
+
+      if (unlocked && step.type === "Video") {
+        const btn = card.querySelector(`[data-complete="${step.id}"]`);
+        if (btn) {
+          btn.addEventListener("click", () => completeStep(step.id));
         }
-        renderProgress(); renderVideoSlots();
-      });
-      player.addEventListener("error", () => {
-        const help = player.parentElement.querySelector(".video-help");
-        if (help) help.textContent = `This video file is not uploaded yet. Add the MP4 at ${VIDEO_SLOTS.find((item) => item.id === player.dataset.videoId).src}.`;
-      });
+      } else if (unlocked && step.type !== "Video") {
+        const submitBtn = card.querySelector(`#submit-${step.id}`);
+        const fbEl = card.querySelector(`#fb-${step.id}`);
+        if (submitBtn && fbEl) {
+          submitBtn.addEventListener("click", () => {
+            const chosen = card.querySelector(`input[name="q-${step.id}"]:checked`);
+            if (!chosen) {
+              fbEl.style.color = "var(--gold)";
+              fbEl.textContent = "Please select an answer before continuing.";
+              return;
+            }
+            if (Number(chosen.value) === step.correctIndex) {
+              fbEl.style.color = "var(--success)";
+              fbEl.textContent = step.feedbackOk;
+              completeStep(step.id);
+            } else {
+              fbEl.style.color = "var(--gold)";
+              fbEl.textContent = "Not quite—review the lesson prompt and try again.";
+            }
+          });
+        }
+      }
     });
   }
-  function renderQuiz() {
-    const form = document.getElementById("ipa-quiz-form"); const questionsEl = document.getElementById("quiz-questions"); const area = document.getElementById("quiz-area");
-    if (!form || !questionsEl || !area || !isUnlocked()) return;
-    area.hidden = false;
-    questionsEl.innerHTML = QUESTIONS.map((question, i) => `<fieldset class="question-card" data-question="${i}"><legend><span class="question-number">${String(i + 1).padStart(2, "0")}</span>${question.prompt}</legend><div class="answer-options">${question.options.map((option, j) => `<label><input type="radio" name="q${i}" value="${j}" required><span>${option}</span></label>`).join("")}</div></fieldset>`).join("");
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form); let score = 0;
-      const review = QUESTIONS.map((question, i) => {
-        const selected = Number(data.get(`q${i}`)); const correct = selected === question.answer; if (correct) score++;
-        const fieldset = questionsEl.querySelector(`[data-question="${i}"]`); fieldset.classList.toggle("answer-correct", correct); fieldset.classList.toggle("answer-incorrect", !correct);
-        fieldset.querySelectorAll("input").forEach((input) => { input.disabled = true; });
-        return `<li class="${correct ? "review-correct" : "review-incorrect"}"><strong>${i + 1}. ${correct ? "Correct" : `Review: ${question.options[question.answer]}`}</strong><span>${question.explain}</span></li>`;
-      }).join("");
-      const results = document.getElementById("quiz-results"); results.hidden = false;
-      results.innerHTML = `<p class="eyebrow">YOUR RESULT</p><h2>${score} / ${QUESTIONS.length} correct</h2><p>${score >= PASS_MARK ? "Great work—you met the 80% target." : "Review the explanations below and try again to strengthen your understanding."}</p><h3>Answer review</h3><ol class="answer-review">${review}</ol><button type="button" class="btn btn-outline" id="retake-quiz">Try again</button>`;
-      results.scrollIntoView({ behavior: "smooth", block: "start" });
-      document.getElementById("retake-quiz").addEventListener("click", () => { form.reset(); questionsEl.querySelectorAll("input").forEach((input) => { input.disabled = false; }); questionsEl.querySelectorAll(".question-card").forEach((card) => card.classList.remove("answer-correct", "answer-incorrect")); results.hidden = true; form.scrollIntoView({ behavior: "smooth", block: "start" }); });
-    });
-  }
-  document.addEventListener("DOMContentLoaded", () => { gateRestrictedPages(); renderVowelChart(); renderVideoSlots(); renderProgress(); renderQuiz(); });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderLinearCourse();
+    const resetBtn = document.getElementById("reset-progress-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderLinearCourse();
+      });
+    }
+  });
 })();
