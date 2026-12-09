@@ -4,14 +4,6 @@
   const PORTFOLIO_KEY = "musc552_portfolio_v8";
   const SEVEN_VOWELS = ["[i]", "[e]", "[ɛ]", "[a]", "[ɔ]", "[o]", "[u]"];
 
-  const SCRIPTS = {
-  "lesson1-video1": "[0:00–0:40 | Hook: The English Spelling Trap]\nWelcome to Day 1 of IPA Lyric Diction and Pure Vowels. If you've ever learned an Italian art song or choir piece by writing English \"sound-alikes\" above the notes—like writing \"kah-roh\" or \"bayn\"—you already know how fast that breaks down. English spelling is notoriously unpredictable. Look at the letters O-U-G-H in \"though,\" \"through,\" \"cough,\" and \"tough\"—four completely different vowel sounds from the exact same letters! When you're singing in Italian, guessing from English spelling guarantees inconsistent tone across a choir and awkward vowel shifts in a solo audition.\n\n[0:40–1:30 | What IPA Actually Does for Singers]\nThat's why singers use the International Phonetic Alphabet, or IPA. Think of IPA as a GPS map for your voice: every single symbol inside square brackets represents one exact sound—every time, in every language. This week, we're anchoring everything we do to one classic Italian piece: Giuseppe Giordani's \"Caro mio ben,\" measures 5 through 13. By Day 3, you won't just be guessing how to pronounce \"Caro mio ben, credimi almen, senza di te languisce il cor\"—you'll be able to read the IPA, mark your own score, and sing it with pure Italian tone.\n\n[1:30–2:30 | Pure Monophthongs vs. English Diphthongs]\nThe biggest difference between English and Italian singing is vowel purity. In spoken English, we love diphthongs—vowels that slide from one shape into a second sound before the syllable ends. Listen to what happens when an English speaker sings the word \"say\" or \"no\": \"say-ee\" [eɪ], \"no-oo\" [oʊ]. Now listen to what happens if you carry that habit into \"Caro mio ben\": \"Ca-ro-oo mi-o-oo\" or \"cre-ee-di-mi.\" That extra off-glide instantly breaks the classical Italian line and pulls your pitch slightly out of focus. In Italian, pure vowels are monophthongs: one steady, unchanging vowel shape from the moment you start the note until the moment you release it.\n\n[2:30–3:00 | Live Try-It-With-Me & Next Step]\nTry this with me right now. Sustain the final vowel of \"caro\"—pure [o]—for four slow counts without letting your lips close into an \"oo\" at the end: [o:::::]. Now try the first vowel of \"credimi\"—pure [e]—for four counts without sliding up into \"ee\": [e:::::]. Keep the shape frozen and steady. Next, you'll head into the Ear-Test and Mirror Lab to train your ear on these pure vowels and log your first self-audit.",
-  "lesson1-video2": "[0:00–0:45 | Healthy Posture: Jaw & Tongue Release]\nNow that your ear knows the difference between a pure Italian vowel and an English glide, let's look at what's happening inside your mouth and throat. Take a look at the Italian Vowel Trapezoid and our Vocal Tract diagram. Great diction never comes from forcing or over-working your jaw. When high-school singers try to make a \"big, classical sound,\" they often either clench their jaw tightly or pull the back of their tongue down into their throat—which makes the sound muffled and strained. Instead, think of an easy, vertical jaw release—as if you're taking a relaxed bite of an apple—while your tongue tip rests gently right behind your lower front teeth.\n\n[0:45–1:40 | The Front Unrounded Vowels: [i], [e], [ɛ] & Low [a]]\nItalian has seven core pure vowels, and we can map all seven by tongue height and lip shape. Start on the front side of the trapezoid with unrounded, natural lips. Highest and most forward is [i], as in \"mio\" and \"di\"—bright and focused, never slack like English \"sit.\" Drop the tongue slightly for close-mid [e], as in \"credimi\" and \"te\"—steady and pure with no off-glide. Open the jaw a little more for open-mid [ɛ], as in \"ben,\" \"almen,\" and \"senza\"—like the \"eh\" in \"bet,\" without spreading your lips into a wide grin. At the bottom center sits [a], as in \"caro\"—open vertically with a relaxed throat and forward tongue.\n\n[1:40–2:30 | The Back Rounded Vowels: [ɔ], [o], [u]]\nNow move up the back side of the trapezoid, where all three vowels use gentle, forward lip rounding. First is open-mid [ɔ], as in \"cor\" (heart)—open space inside with gently rounded lips, like an open \"aw.\" Next is close-mid [o], as in the end of \"caro\" and \"mio\"—pre-shaped round lips held completely still. At the top back is [u], as in \"luce\" or \"tu\"—forward lip rounding and steady airflow without swallowing the sound back.\n\n[2:30–3:00 | 20-Second Mirror Warm-Up & Next Step]\nWatch yourself in a mirror and chant all seven vowels smoothly on one comfortable pitch: [i] – [e] – [ɛ] – [a] – [ɔ] – [o] – [u]. Notice how your jaw drops smoothly down to [a] and your lips round gently on [ɔ], [o], and [u] while your throat stays completely free. Next, put your eyes and ears to work in the 10-word 7-Button IPA Vowel Drill.",
-  "lesson2-video1": "[0:00–0:45 | Why Consonants Make or Break Legato]\nWelcome to Day 2! Yesterday you locked in the seven pure Italian vowels. Today we add consonants and phrasing—because vowels carry your tone, but consonants carry your text. The trick for high-school singers is learning how to make consonants crisp and intelligible in a large hall without letting them stiffen your jaw or chop up your vocal line. Think of Italian consonants as quick, athletic touches right on the front edge of the vowel.\n\n[0:45–1:30 | Balanced Onsets vs. Hard Glottal Attacks]\nFirst, watch words that begin with a vowel—like \"almen\" or \"il\" in \"Caro mio ben.\" In English, we often start vowel words with a hard glottal stroke, slamming the vocal folds together: \"uh-almen.\" Over a whole song, hard glottal attacks cause vocal fatigue and create bumpy breaks in the phrase. Instead, coordinate your breath and vocal folds together for a clean, balanced onset: let the air start smoothly right as the vowel begins, with zero throat thump.\n\n[1:30–2:20 | Dental Consonants [t, d, n, l] & Double Consonants]\nSecond, notice Italian dental consonants: [t], [d], [n], and [l], as in \"credimi,\" \"senza di te,\" and \"languisce.\" Unlike American English, where the tongue pulls further back on the roof of the mouth, Italian dentals are articulated right behind the upper front teeth with a quick, agile tongue tip—leaving your jaw completely relaxed. Even better, Italian has double consonants—written with two letters like \"bello\" or \"notte,\" or built into the \"sc\" sound [ʃː] in \"languisce.\" On a double consonant, you briefly linger on the consonant sound before releasing cleanly into the next vowel. Never rush past a double consonant, and never clench your jaw to make it louder.\n\n[2:20–3:00 | Speak-in-Rhythm Demo & Next Step]\nListen to how crisp and free measures 5 through 8 sound when spoken in rhythm with agile dentals and balanced onsets: \"Ca-ro mio ben, cre-di-mi_al-men, sen-za di te lan-gui-sce_il cor.\" Notice how the tongue does the work while the jaw stays loose. Next, you'll step into the Vocal Coach chair to diagnose four real rehearsal problems and record a short 30-second spoken-rhythm check.",
-  "lesson2-video2": "[0:00–0:45 | What Legato Actually Feels Like]\nNow that your consonants are agile and tension-free, let's connect the whole musical line. \"Legato\" literally means \"bound together.\" In Italian singing, legato means spinning one continuous stream of vowel resonance and steady airflow from note to note, letting your consonants ride lightly on top of the breath rather than stopping the sound. If you drop your breath support between syllables—singing \"Ca... ro... mi... o...\"—the phrase dies before it even reaches the cadence.\n\n[0:45–1:40 | Italian Elision Right Inside Your Score]\nLook closely at measures 6 and 8 of our \"Caro mio ben\" score. Do you see those little curved tie marks connecting two words underneath the lyrics—on \"cre-di-mi_al-men\" and \"lan-gui-sce_il\"? That's Italian elision (or synalepha), where two vowels meet across a word boundary and share a single musical note! On \"cre-di-mi_al-men,\" the \"i\" glides quickly into the \"a\" as [mjal]—never break them apart with a glottal stop. On \"lan-gui-sce_il,\" the closed [e] and [i] blend smoothly on one eighth note as [ʃːe͜il]. Handling elisions smoothly is one of the fastest ways to sound like an experienced classical singer.\n\n[1:40–2:30 | Breath Architecture: Planning Intentional Breaths]\nLegato also depends on smart breath planning. Never wait until you're completely out of air and gasp in the middle of a phrase—like breathing between \"senza\" and \"di te.\" Instead, look at the Italian punctuation and musical phrasing: \"Caro mio ben,\" (comma!) \"credimi almen,\" (comma!) \"senza di te languisce il cor.\" Placing two planned, calm breaths—right after \"ben,\" and right after \"almen,\"—gives you plenty of supported air to carry the entire third clause smoothly to \"cor.\"\n\n[2:30–3:00 | Connect & Sing Demo + Next Step]\nListen to the difference when we sing measures 5 through 9 with those exact planned breaths and smooth elisions—keeping every vowel spun forward right up to the comma. Next, you'll map the breaths and elisions directly onto \"Caro mio ben,\" and then prepare your Day 2 Performance Assessment.",
-  "lesson3-video1": "[0:00–0:45 | Why Singers Mark Their Scores Before Rehearsal]\nWelcome to Day 3—putting everything together into independent musicianship! Whether you're preparing for an all-state choir audition, solo and ensemble festival, or college voice jury, you won't always have a teacher standing next to you telling you every vowel. Professional singers spend five minutes marking their score with IPA and phrasing cues before they ever sing full-voice. Today, you're going to master that exact workflow on \"Caro mio ben.\"\n\n[0:45–1:45 | The Unstressed Rule & Open vs. Closed Mid Vowels]\nThe trickiest part of Italian IPA transcription is knowing when the letter \"e\" is closed [e] versus open [ɛ], and when \"o\" is closed [o] versus open [ɔ]. Here is a golden rule that immediately solves half of Italian for you: UNSTRESSED \"e\" and \"o\" in Italian are ALWAYS closed—[e] and [o]! That's why the unstressed final \"o\" in \"caro\" and \"mio\" is automatically closed [o], and the unstressed \"e\" at the end of \"languisce\" is automatically closed [e]. You only have to check open versus closed on STRESSED syllables! In \"Caro mio ben,\" our stressed open vowels are [ɛ] in \"ben,\" \"almen,\" and \"senza,\" plus [ɔ] in \"cor.\" Our stressed closed mid vowels are [e] in \"credimi\" and \"te.\"\n\n[1:45–2:35 | How to Annotate a Score Clearly]\nWhen you mark up a score, keep it clean and readable at a glance. First, write the IPA directly above the vocal line, aligning each syllable with its notehead—and underline or highlight open [ɛ]/[ɔ] vs. closed [e]/[o] so your eye catches them early. Second, write a clear comma (,) above the staff wherever you plan to breathe. Third, jot down brief vocal pedagogy reminders—like \"vertical jaw drop on [a],\" \"no glide on [o],\" or \"elide [mjal] smoothly\"—so every rehearsal reinforces healthy technique.\n\n[2:35–3:00 | Next Step]\nBefore we reveal the fully annotated score key, let's test your transcription instincts on open vs. closed mid vowels and the unstressed rule in our 8-question 7-Button IPA Drill.",
-  "lesson3-video2": "[0:00–0:45 | Turning Preparation into Effortless Singing]\nYou've mapped the vowels, trained your ear, fixed consonant tension, planned your breaths, and practiced transcribing IPA. Now let's lock in a repeatable 3-stage rehearsal method you can use on any Italian song for the rest of your singing life. Instead of jumping straight into singing full text and hoping for the best, break your practice into three focused rounds.\n\n[0:45–1:35 | Stage 1: Rhythmic IPA Speech & Stage 2: Vowels-Only Legato]\nIn Stage 1, speak the Italian text strictly in rhythm using your marked IPA. Listen for crisp dental consonants, smooth elisions on \"credimi almen\" and \"languisce il,\" and zero glottal slams. Don't worry about pitch yet—just lock in the choreography of your tongue and lips. In Stage 2, strip away all the consonants and sing the melody of measures 5 through 13 on pure vowels alone: \"[a] – [o] – [i] – [o] – [ɛ]...\" This is a classic vocal pedagogy secret: singing on pure vowels immediately exposes any jaw clenching, English off-glides, or breath gaps, and trains your voice to spin one unbroken legato line.\n\n[1:35–2:30 | Stage 3: Full Text + Self-Evaluation]\nIn Stage 3, put the agile consonants right back onto that smooth vowel stream and sing with the piano accompaniment. Keep your planned breaths after \"ben,\" and \"almen,\" calm and unhurried. As you finish, evaluate yourself like a pro using our four rubric pillars: Did my vowels stay pure with zero glides? Were my consonants crisp without jaw tension? Did my legato stay connected? And were my pitch and rhythm steady?\n\n[2:30–3:00 | Final Run-Through & Assessment 3]\nIn the next step, you'll see the full annotated IPA and legato score key for \"Caro mio ben\" and run a timed 3-stage practice session with the piano track. Then you'll complete Assessment 3—your final Annotated Diction and IPA Score Markup submission. Let's sing!"
-};
 
   const VOWELS = {
     "[i]": {
@@ -80,9 +72,7 @@
       kicker: "Day 1 • Step 1 of 5 (~3 min video)",
       kind: "video",
       title: "Why IPA Beats English Spelling & Breaking the Diphthong Habit",
-      videoFile: "assets/video/lesson1-video1.mp4",
-      transcriptFile: "assets/transcripts/lesson1-video1.txt",
-      script: SCRIPTS["lesson1-video1"]
+      videoFile: "assets/video/lesson1-video1.mp4"
     },
     {
       id: "d1-s2",
@@ -102,10 +92,8 @@
       kind: "video",
       title: "Vocal Tract Mechanics & The 7 Italian Pure Vowels",
       videoFile: "assets/video/lesson1-video2.mp4",
-      transcriptFile: "assets/transcripts/lesson1-video2.txt",
       diagramFile: "assets/italian-vowel-trapezoid.jpeg",
-      diagramCaption: "Visual Guide: The 7 Italian Pure Vowels (Tongue Position & Lip Rounding)",
-      script: SCRIPTS["lesson1-video2"]
+      diagramCaption: "Visual Guide: The 7 Italian Pure Vowels (Tongue Position & Lip Rounding)"
     },
     {
       id: "d1-s4",
@@ -222,9 +210,7 @@
       kicker: "Day 2 • Step 1 of 5 (~3 min video)",
       kind: "video",
       title: "Clean Onsets, Dental Consonants & Double Consonants",
-      videoFile: "assets/video/lesson2-video1.mp4",
-      transcriptFile: "assets/transcripts/lesson2-video1.txt",
-      script: SCRIPTS["lesson2-video1"]
+      videoFile: "assets/video/lesson2-video1.mp4"
     },
     {
       id: "d2-s2",
@@ -289,9 +275,7 @@
       kicker: "Day 2 • Step 3 of 5 (~3 min video)",
       kind: "video",
       title: "Vowel-to-Vowel Legato, Elision & Breath Architecture",
-      videoFile: "assets/video/lesson2-video2.mp4",
-      transcriptFile: "assets/transcripts/lesson2-video2.txt",
-      script: SCRIPTS["lesson2-video2"]
+      videoFile: "assets/video/lesson2-video2.mp4"
     },
     {
       id: "d2-s4",
@@ -324,9 +308,7 @@
       kicker: "Day 3 • Step 1 of 5 (~3 min video)",
       kind: "video",
       title: "Transcribing Open vs. Closed Vowels & Annotating a Score",
-      videoFile: "assets/video/lesson3-video1.mp4",
-      transcriptFile: "assets/transcripts/lesson3-video1.txt",
-      script: SCRIPTS["lesson3-video1"]
+      videoFile: "assets/video/lesson3-video1.mp4"
     },
     {
       id: "d3-s2",
@@ -414,9 +396,7 @@
       kicker: "Day 3 • Step 3 of 5 (~3 min video)",
       kind: "video",
       title: "The 3-Stage Rehearsal Method: Speak, Vowels-Only, Perform",
-      videoFile: "assets/video/lesson3-video2.mp4",
-      transcriptFile: "assets/transcripts/lesson3-video2.txt",
-      script: SCRIPTS["lesson3-video2"]
+      videoFile: "assets/video/lesson3-video2.mp4"
     },
     {
       id: "d3-s4",
@@ -1199,19 +1179,13 @@
 
         bodyHtml = `
           <div class="media-box">
-            <strong>3-Minute Instructional Video</strong> <span class="muted">(<code>${step.videoFile}</code>)</span>
+            <strong>3-Minute Instructional Video</strong> <span class="muted">(On-screen captions included)</span>
             <video controls preload="none">
               <source src="./${step.videoFile}" type="video/mp4" />
-              <track kind="captions" src="./${step.transcriptFile}" srclang="en" label="English" />
             </video>
             <div class="rule2-row">
               <a class="btn btn-outline btn-sm" href="./${step.videoFile}" download>Download Video (MP4)</a>
-              <a class="btn btn-outline btn-sm" href="./${step.transcriptFile}" target="_blank">Open Full Transcript (.txt)</a>
             </div>
-            <details class="transcript-toggle">
-              <summary>Read Full 3-Minute Transcript / Recording Script</summary>
-              <div class="transcript-body">${step.script}</div>
-            </details>
           </div>
           ${diagHtml}
           <div style="margin-top:1rem;">
