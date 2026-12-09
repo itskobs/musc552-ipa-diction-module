@@ -1,448 +1,742 @@
 (function () {
-  const STORAGE_KEY = "musc552_differentiated_v5";
+  const STORAGE_KEY = "musc552_focus_caro_v2";
+  const STATE_KEY = "musc552_focus_view_v2";
+
+  const VOWELS = {
+    "[i]": {
+      name: "High Front Unrounded",
+      inSong: "mio, credimi, di, languisce, il",
+      tip: "Bright and forward with relaxed, unrounded lips—never let it slacken into English 'sit' [ɪ].",
+      audio: "https://upload.wikimedia.org/wikipedia/commons/2/2c/Close_front_unrounded_vowel.ogg"
+    },
+    "[e]": {
+      name: "Close-Mid Front Unrounded",
+      inSong: "credimi, te",
+      tip: "Pure, steady closed 'e'—do NOT slide upward into English 'say' [eɪ].",
+      audio: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Close-mid_front_unrounded_vowel.ogg"
+    },
+    "[ɛ]": {
+      name: "Open-Mid Front Unrounded",
+      inSong: "ben, almen, senza",
+      tip: "Open 'eh' (like 'bet') with an easy jaw drop and forward tongue tip.",
+      audio: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Open-mid_front_unrounded_vowel.ogg"
+    },
+    "[a]": {
+      name: "Low Central/Front Unrounded",
+      inSong: "caro, almen, senza, languisce",
+      tip: "Drop the jaw vertically without pulling the tongue root back into the throat.",
+      audio: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Open_front_unrounded_vowel.ogg"
+    },
+    "[ɔ]": {
+      name: "Open-Mid Back Rounded",
+      inSong: "cor",
+      tip: "Gentle forward lip rounding with open throat space—sounds like an open 'aw'.",
+      audio: "https://upload.wikimedia.org/wikipedia/commons/8/87/Open-mid_back_rounded_vowel.ogg"
+    },
+    "[o]": {
+      name: "Close-Mid Back Rounded",
+      inSong: "caro, mio",
+      tip: "Pre-shape rounded lips and hold completely steady—no English 'no' [oʊ] glide.",
+      audio: "https://upload.wikimedia.org/wikipedia/commons/1/14/Close-mid_back_rounded_vowel.ogg"
+    },
+    "[u]": {
+      name: "High Back Rounded",
+      inSong: "(reference vowel: tu, luce)",
+      tip: "Forward lip rounding and buoyant airflow—avoid swallowing the tone.",
+      audio: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Close_back_rounded_vowel.ogg"
+    }
+  };
+
+  const DAYS = [
+    { day: 1, label: "Day 1: Pure Vowels", sub: "60 min • Caro mio ben" },
+    { day: 2, label: "Day 2: Consonants & Legato", sub: "60 min • Phrasing & Breath" },
+    { day: 3, label: "Day 3: Score & Performance", sub: "60 min • IPA & Markup" }
+  ];
 
   const STEPS = [
-    // ==================== LESSON 1 (60 MIN) ====================
+    // ================= DAY 1 =================
     {
-      id: "l1-v1",
-      lesson: "Lesson 1 (Min 0–15)",
+      id: "d1-s1",
+      day: 1,
+      shortLabel: "Video 1",
+      kicker: "Day 1 • Step 1 of 5 (~5 min)",
       kind: "video",
-      title: "Video 1A: Why IPA & Pure Vowels Beat English Spelling",
+      title: "Why IPA & Pure Vowels Beat English Spelling",
       videoFile: "assets/video/lesson1-video1.mp4",
       transcriptFile: "assets/transcripts/lesson1-video1.txt",
-      duration: "~55s",
       script:
-        "English spelling is unpredictable when you're singing—the same letters can sound completely different from word to word. In Italian, pure vowels stay on one steady vowel shape from start to finish instead of sliding like English diphthongs. In this module, we use International Phonetic Alphabet symbols as a clear map so you know the exact vowel before you sing. Watch out for adding an English glide onto [e] or [o]—keep the sound pure and steady."
+        "When you sing in Italian, English spelling can trip you up fast because the same letters make completely different sounds from word to word. In Italian, pure vowels stay on one steady vowel shape from start to finish instead of sliding like English diphthongs. Think of IPA symbols as a quick GPS map so you know the exact vowel before you take a breath. This week, we'll use 'Caro mio ben' as our home base—starting by keeping vowels like [e] and [o] completely steady with zero English off-glide."
     },
     {
-      id: "l1-a1",
-      lesson: "Lesson 1 (Min 15–25)",
-      kind: "sorter",
-      title: "Assignment 1A: Diphthong-Trap Sorter (Classify 6 Italian Words)",
+      id: "d1-s2",
+      day: 1,
+      shortLabel: "Ear & Mirror",
+      kicker: "Day 1 • Step 2 of 5 (~15 min)",
+      kind: "earMirror",
+      title: "Ear-Test & Mirror Lab: Pure Vowels vs. English Glides",
       instructions:
-        "English speakers instinctively add off-glides to certain Italian vowels. Classify each word's underlined vowel: is it a High-Risk English Glide Trap ([e]→[eɪ], [o]→[oʊ], [u]→[ju]) or a Direct Pure Target ([i], [ɛ], [a])?",
-      items: [
-        { word: "s<u>e</u>ra (evening) — [e]", answer: "glide" },
-        { word: "<u>o</u>ra (now) — [o]", answer: "glide" },
-        { word: "t<u>u</u> (you) — [u]", answer: "glide" },
-        { word: "c<u>a</u>ro (dear) — [a]", answer: "pure" },
-        { word: "b<u>e</u>llo (beautiful) — [ɛ]", answer: "pure" },
-        { word: "s<u>ì</u> (yes) — [i]", answer: "pure" }
-      ],
-      choices: [
-        { value: "glide", label: "High-Risk English Glide Trap" },
-        { value: "pure", label: "Direct Pure Target (Watch Tension/Openness)" }
-      ],
-      successMsg:
-        "All 6 words classified accurately! Keeping [e], [o], and [u] free of English glides is the #1 habit shift for high-school singers."
+        "Listen to the pure vowel models below (and your instructor's contrast audio), test them in a mirror, and log one physical adjustment you noticed."
     },
     {
-      id: "l1-v2",
-      lesson: "Lesson 1 (Min 25–35)",
+      id: "d1-s3",
+      day: 1,
+      shortLabel: "Video 2",
+      kicker: "Day 1 • Step 3 of 5 (~5 min)",
       kind: "video",
-      title: "Video 1B: Jaw Release, Tongue Posture & The Seven Italian Vowels",
+      title: "Jaw Release, Tongue Posture & The 7 Italian Vowels",
       videoFile: "assets/video/lesson1-video2.mp4",
       transcriptFile: "assets/transcripts/lesson1-video2.txt",
-      duration: "~65s",
       script:
-        "To sing pure Italian vowels without strain, start with an easy, unforced jaw release and a forward-resting tongue. Front vowels [i], [e], and [ɛ] stay forward with unrounded lips, while [a] opens with an easy vertical drop without pulling back into the throat. When you move to [ɔ], [o], and [u], use gentle lip rounding and open space so each vowel stays clear and balanced."
+        "Pure Italian vowels work best when your jaw and tongue aren't fighting each other. Let your jaw drop easily downward without clenching, and keep your tongue forward and relaxed. Front vowels [i], [e], and [ɛ] stay bright and forward with unrounded lips, while [a] opens vertically without pulling back into the throat. For [ɔ], [o], and [u], add gentle forward lip rounding while keeping the throat open. Practice these seven shapes in front of a mirror so your ears and muscles match."
     },
     {
-      id: "l1-a2",
-      lesson: "Lesson 1 (Min 35–45)",
-      kind: "matrix",
-      title: "Assignment 1B: The 7-Vowel Articulatory Matrix",
+      id: "d1-s4",
+      day: 1,
+      shortLabel: "Lyric Tagger",
+      kicker: "Day 1 • Step 4 of 5 (~15 min)",
+      kind: "lyricTagger",
+      title: "Lyric Danger-Zone Tagger: Caro mio ben",
       instructions:
-        "Using your Italian Vowel Trapezoid (Resources page), match all 7 Italian pure vowels to their correct articulatory category:",
-      rows: [
-        { symbol: "[i]", example: "mio, sì", answer: "high-front-unrounded" },
-        { symbol: "[e]", example: "sera, per", answer: "closemid-front-unrounded" },
-        { symbol: "[ɛ]", example: "bello, cielo", answer: "openmid-front-unrounded" },
-        { symbol: "[a]", example: "caro, amare", answer: "low-central-unrounded" },
-        { symbol: "[ɔ]", example: "core, notte", answer: "openmid-back-rounded" },
-        { symbol: "[o]", example: "ora, amore", answer: "closemid-back-rounded" },
-        { symbol: "[u]", example: "tu, luce", answer: "high-back-rounded" }
-      ],
-      options: [
-        { value: "high-front-unrounded", label: "High Front — Unrounded" },
-        { value: "closemid-front-unrounded", label: "Close-Mid Front — Unrounded" },
-        { value: "openmid-front-unrounded", label: "Open-Mid Front — Unrounded" },
-        { value: "low-central-unrounded", label: "Low Central/Front — Unrounded" },
-        { value: "openmid-back-rounded", label: "Open-Mid Back — Rounded" },
-        { value: "closemid-back-rounded", label: "Close-Mid Back — Rounded" },
-        { value: "high-back-rounded", label: "High Back — Rounded" }
-      ],
-      successMsg:
-        "7/7 vowels mapped accurately! You can now read any Italian vowel symbol directly off the trapezoid."
+        "Click each highlighted syllable in 'Caro mio ben' and tag it with its exact pure Italian IPA vowel. Watch out for open [ɛ]/[ɔ] vs. closed [e]/[o]!",
+      targets: [
+        { id: "w0", text: "Ca-", hint: "pure open 'a'", expected: "[a]" },
+        { id: "w1", text: "-ro", hint: "closed 'o' (no glide!)", expected: "[o]" },
+        { id: "w2", text: "mi-", hint: "high front 'i'", expected: "[i]" },
+        { id: "w3", text: "ben", hint: "open 'e'", expected: "[ɛ]" },
+        { id: "w4", text: "cre-", hint: "closed 'e' (no glide!)", expected: "[e]" },
+        { id: "w5", text: "cor", hint: "open 'o'", expected: "[ɔ]" }
+      ]
     },
     {
-      id: "l1-assess",
-      lesson: "Lesson 1 (Min 45–60)",
+      id: "d1-s5",
+      day: 1,
+      shortLabel: "Quiz",
+      kicker: "Day 1 • Step 5 of 5 (~20 min) • Assessment 1",
       kind: "quiz",
-      title: "Assessment 1: IPA Symbol & Vowel Discrimination Quiz (≥85% Required)",
+      title: "Assessment 1: IPA & Vowel Discrimination Check (≥85%)",
       instructions:
-        "Knowledge Modality Assessment: Answer at least 5 of 6 items correctly (≥85%) to unlock Lesson 2.",
+        "Score at least 5 out of 6 (≥85%) to unlock Day 2.",
       minCorrect: 5,
       items: [
         {
-          q: "1. Which symbol represents the close-mid front unrounded vowel in 'sera'?",
-          options: ["[e]", "[ɛ]", "[ɪ]"],
-          correct: 0
-        },
-        {
-          q: "2. Which symbol represents the open-mid front unrounded vowel in 'bello'?",
-          options: ["[e]", "[ɛ]", "[a]"],
+          q: "1. In 'Caro mio ben', which vowel symbol belongs on the stressed syllable of 'ben'?",
+          options: ["[e] (closed)", "[ɛ] (open)", "[i] (high front)"],
           correct: 1
         },
         {
-          q: "3. Which symbol represents the open-mid back rounded vowel in 'notte'?",
-          options: ["[o]", "[u]", "[ɔ]"],
-          correct: 2
-        },
-        {
-          q: "4. Which English habit most commonly corrupts Italian [o] in 'amore'?",
-          options: ["Gliding into [oʊ]", "Using dental [t]", "Dropping the jaw"],
+          q: "2. Which vowel symbol belongs on the final syllable of 'caro' and 'mio'?",
+          options: ["[o] (pure closed)", "[oʊ] (English glide)", "[u] (high back)"],
           correct: 0
         },
         {
-          q: "5. Which three Italian vowels require forward lip rounding?",
-          options: ["[i], [e], [ɛ]", "[ɔ], [o], [u]", "[a], [ɛ], [i]"],
+          q: "3. Which vowel symbol belongs on 'cor' (heart)?",
+          options: ["[a]", "[ɔ] (open-mid back rounded)", "[ɛ]"],
           correct: 1
         },
         {
-          q: "6. For a healthy pure Italian [a], how should the jaw and tongue behave?",
+          q: "4. Which English habit most commonly corrupts Italian [e] in 'credimi' or 'te'?",
+          options: ["Gliding upward into [eɪ]", "Keeping the jaw released", "Using a forward tongue tip"],
+          correct: 0
+        },
+        {
+          q: "5. Which three Italian vowels require gentle forward lip rounding?",
+          options: ["[i], [e], [ɛ]", "[ɔ], [o], [u]", "[a], [e], [i]"],
+          correct: 1
+        },
+        {
+          q: "6. What supports a free, resonant Italian [a] in 'caro'?",
           options: [
-            "Easy vertical jaw release with forward-resting tongue",
-            "Clenched jaw and pulled-back tongue root",
+            "Easy vertical jaw drop with a forward-resting tongue",
+            "Clenched teeth and pulled-back tongue root",
             "Tight horizontal smile"
           ],
           correct: 0
         }
-      ],
-      successMsg: "Assessment 1 passed (≥85% mastery). Lesson 2 is now unlocked!"
+      ]
     },
 
-    // ==================== LESSON 2 (60 MIN) ====================
+    // ================= DAY 2 =================
     {
-      id: "l2-v1",
-      lesson: "Lesson 2 (Min 0–15)",
+      id: "d2-s1",
+      day: 2,
+      shortLabel: "Video 1",
+      kicker: "Day 2 • Step 1 of 5 (~5 min)",
       kind: "video",
-      title: "Video 2A: Clean Onsets & Crisp Consonants Without Breaking Legato",
+      title: "Clean Onsets & Consonant Agility",
       videoFile: "assets/video/lesson2-video1.mp4",
       transcriptFile: "assets/transcripts/lesson2-video1.txt",
-      duration: "~60s",
       script:
-        "Consonants give Italian text crisp clarity, but they shouldn't chop up your vocal line. Think of consonants as quick, efficient stops and releases right on the edge of the vowel so your airflow and legato stay connected. Speak the rhythm cleanly first, then let the vowel carry the sustained line."
+        "Consonants give Italian text crisp clarity so an audience understands every word, but holding them too tightly locks your jaw and chops up your sound. Treat dental consonants like [t], [d], [n], and [l] as quick, agile touches of the tongue tip right behind the upper teeth—leaving your jaw free. On words that begin with a vowel, like 'almen,' start with a clean, balanced breath onset instead of a hard glottal slam. Speak the rhythm of 'Caro mio ben' cleanly first, then let the vowels carry the tone."
     },
     {
-      id: "l2-a1",
-      lesson: "Lesson 2 (Min 15–25)",
-      kind: "sorter",
-      title: "Assignment 2A: Studio Rehearsal Fix-It Lab (3 Vocal Diagnostics)",
+      id: "d2-s2",
+      day: 2,
+      shortLabel: "Vocal Coach",
+      kicker: "Day 2 • Step 2 of 5 (~15 min)",
+      kind: "vocalCoach",
+      title: "Be the Vocal Coach: Fix 3 Rehearsal Habits",
       instructions:
-        "Read each real high-school choir/solo rehearsal problem and select the best vocal pedagogy fix:",
-      items: [
+        "Step into the director's chair. Diagnose each singer's habit on 'Caro mio ben', pick the right vocal fix, and write one brief coaching cue you would say in rehearsal.",
+      cases: [
         {
-          word: "<strong>Case 1 (Glottal Hammering):</strong> A singer slams their vocal folds together on every word starting with a vowel ('amore', 'ora').",
-          answer: "onset"
+          id: "c1",
+          title: "Case 1 — Hard Glottal on 'almen'",
+          desc: "A singer slams their vocal folds together every time they sing the opening vowel of 'almen'.",
+          expected: "onset",
+          options: [
+            { value: "onset", label: "Coordinate steady breath flow with a balanced, clean vowel onset" },
+            { value: "jaw", label: "Close the teeth tightly before every vowel" },
+            { value: "louder", label: "Sing twice as loudly to push through the throat" }
+          ]
         },
         {
-          word: "<strong>Case 2 (Double Consonants):</strong> A singer rushes through 'bello' and 'notte' so they sound like single consonants, losing Italian style.",
-          answer: "double"
+          id: "c2",
+          title: "Case 2 — Jaw-Locking on 'credimi'",
+          desc: "The singer's jaw snaps shut on [d] and [t], making the phrase sound choppy and tense.",
+          expected: "dental",
+          options: [
+            { value: "dental", label: "Let the agile tongue tip tap behind the upper teeth while the jaw stays released" },
+            { value: "skip", label: "Leave out all consonants until the final measure" },
+            { value: "stiff", label: "Hold the consonant for a full beat before opening" }
+          ]
         },
         {
-          word: "<strong>Case 3 (Jaw Locking):</strong> A singer's jaw snaps shut tightly on dental consonants [t], [d], [n], [l], chopping the phrase.",
-          answer: "dental"
+          id: "c3",
+          title: "Case 3 — Stopping Airflow Between Syllables",
+          desc: "The singer pauses and drops breath energy between 'Ca-ro' and 'mi-o'.",
+          expected: "legato",
+          options: [
+            { value: "legato", label: "Speak the phrase smoothly in rhythm, then spin continuous vowel airflow from note to note" },
+            { value: "breath", label: "Take a quick gasp after every single syllable" },
+            { value: "glide", label: "Add an English 'w' glide between every word" }
+          ]
         }
-      ],
-      choices: [
-        { value: "onset", label: "Coordinate breath flow with a balanced, clean onset—avoid hard glottal attacks" },
-        { value: "double", label: "Sustain/linger briefly on the double consonant before a crisp release into the next vowel" },
-        { value: "dental", label: "Let the agile tongue tip touch behind the upper teeth while the jaw stays released" }
-      ],
-      successMsg:
-        "All 3 studio diagnostics solved! Agile consonants and balanced onsets keep Italian text crisp without tension."
+      ]
     },
     {
-      id: "l2-v2",
-      lesson: "Lesson 2 (Min 25–35)",
+      id: "d2-s3",
+      day: 2,
+      shortLabel: "Video 2",
+      kicker: "Day 2 • Step 3 of 5 (~5 min)",
       kind: "video",
-      title: "Video 2B: Connecting Vowels Through Legato Phrasing",
+      title: "Connecting Vowels Through Legato Phrasing",
       videoFile: "assets/video/lesson2-video2.mp4",
       transcriptFile: "assets/transcripts/lesson2-video2.txt",
-      duration: "~60s",
       script:
-        "Legato singing means connecting vowel to vowel smoothly while keeping your consonants nimble. Don't pause or collapse your vowel shape between syllables—keep the resonance continuous right up to your planned breath. Try speaking the line in rhythm, then singing it smoothly on one connected breath."
+        "Legato singing means spinning a continuous stream of vowel resonance from note to note while consonants stay nimble on the surface. Don't drop your breath energy or collapse your vowel shape between syllables. Instead, plan intentional breaths at natural Italian punctuation points—like after 'ben,' and after 'almen,'—so you never have to gasp mid-phrase. Speak the full line on one smooth breath, then sing it with an unbroken legato arc."
     },
     {
-      id: "l2-a2",
-      lesson: "Lesson 2 (Min 35–45)",
+      id: "d2-s4",
+      day: 2,
+      shortLabel: "Breath Map",
+      kicker: "Day 2 • Step 4 of 5 (~15 min)",
       kind: "breath",
-      title: "Assignment 2B: Interactive Breath-Mark Placer (Legato Phrasing)",
+      title: "Breath-Mark & Legato Mapper: Caro mio ben",
       instructions:
-        "Click the dashed slots between words to place exactly TWO (2) intentional breath marks (,) at the natural Italian phrase boundaries—do NOT break inside a phrase or before a noun:",
+        "Click the dashed '+' slots between words to place exactly TWO (2) intentional breath marks (,) at the natural Italian phrase boundaries—then practice speaking and singing with the accompaniment track.",
       words: ["Caro", "mio", "ben,", "credimi", "almen,", "senza", "di", "te", "languisce", "il", "cor."],
-      validSlots: [2, 4],
-      successMsg:
-        "Exact phrase placement! Breathing after 'ben,' and 'almen,' preserves both Italian syntax and unbroken legato lines."
+      validSlots: [2, 4]
     },
     {
-      id: "l2-assess",
-      lesson: "Lesson 2 (Min 45–60)",
+      id: "d2-s5",
+      day: 2,
+      shortLabel: "Performance",
+      kicker: "Day 2 • Step 5 of 5 (~25 min) • Assessment 2",
       kind: "performance",
-      title: "Assessment 2: Short Vocal Phrase Performance (4-Level Analytic Rubric)",
+      title: "Assessment 2: Short Vocal Phrase Performance",
       instructions:
-        "Performance Modality Assessment: Record or perform your 4- to 8-measure Italian excerpt ('Caro mio ben' or assigned phrase). Review the 4-level rubric, complete your pre-submission self-check, and log your submission link or in-class date below to unlock Lesson 3.",
-      successMsg: "Assessment 2 performance log saved. Lesson 3 is now unlocked!"
+        "Rehearse and record (or prepare for class) the 4- to 8-measure opening of 'Caro mio ben'. Use the tracks below, check off your preparation steps, and log your submission to unlock Day 3."
     },
 
-    // ==================== LESSON 3 (60 MIN) ====================
+    // ================= DAY 3 =================
     {
-      id: "l3-v1",
-      lesson: "Lesson 3 (Min 0–15)",
+      id: "d3-s1",
+      day: 3,
+      shortLabel: "Video 1",
+      kicker: "Day 3 • Step 1 of 5 (~5 min)",
       kind: "video",
-      title: "Video 3A: Transcribing Italian Text into IPA & Marking the Score",
+      title: "Transcribing Italian Text & Marking the Score",
       videoFile: "assets/video/lesson3-video1.mp4",
       transcriptFile: "assets/transcripts/lesson3-video1.txt",
-      duration: "~65s",
       script:
-        "Before you sing an Italian phrase, write out the IPA transcription above the text and pay close attention to open versus closed vowels—[e] versus [ɛ] and [o] versus [ɔ]. Next, mark your breath spots and phrase direction on the score using clear vocal pedagogy terms. Doing this prep work first makes your singing much more accurate and confident."
+        "Before you sing a new Italian piece in rehearsal or an audition, write the IPA directly above the lyrics and mark your score. Pay special attention to open versus closed mid vowels—like open [ɛ] in 'ben' and 'almen' versus closed [e] in 'credimi,' or open [ɔ] in 'cor' versus closed [o] in 'caro' and 'mio.' Next, add comma breath marks and legato phrase arcs using clear vocal pedagogy terms. That five-minute prep turns guesswork into confident singing."
     },
     {
-      id: "l3-a1",
-      lesson: "Lesson 3 (Min 15–30)",
+      id: "d3-s2",
+      day: 3,
+      shortLabel: "IPA Builder",
+      kicker: "Day 3 • Step 2 of 5 (~15 min)",
       kind: "ipaBuilder",
-      title: "Assignment 3A: Interactive IPA Transcription Lab (Click-to-Build)",
+      title: "Guided Line-by-Line IPA Builder: Caro mio ben",
       instructions:
-        "Use the clickable IPA symbol keys below to transcribe the stressed vowel of each Italian word (focusing on [e] vs. [ɛ], [o] vs. [ɔ], and pure monophthongs):",
+        "Click a box below, then click the IPA keys to transcribe the stressed vowel of each word in the second half of our phrase ('credimi almen, senza di te languisce il cor'):",
       prompts: [
-        { label: "1. Caro (pure 'a')", target: "[a]" },
-        { label: "2. mio (high front 'i')", target: "[i]" },
-        { label: "3. ben (open 'e')", target: "[ɛ]" },
-        { label: "4. sera (closed 'e')", target: "[e]" },
-        { label: "5. core (open 'o')", target: "[ɔ]" },
-        { label: "6. ora (closed 'o')", target: "[o]" }
-      ],
-      keys: ["[i]", "[e]", "[ɛ]", "[a]", "[ɔ]", "[o]", "[u]"],
-      successMsg:
-        "6/6 IPA transcriptions accurate! You successfully distinguished open vs. closed mid vowels."
+        { label: "1. credimi (stressed 'e' — closed)", target: "[e]" },
+        { label: "2. almen (stressed 'e' — open)", target: "[ɛ]" },
+        { label: "3. senza (stressed 'e' — open)", target: "[ɛ]" },
+        { label: "4. te (stressed 'e' — closed)", target: "[e]" },
+        { label: "5. languisce (stressed 'i')", target: "[i]" },
+        { label: "6. cor (stressed 'o' — open)", target: "[ɔ]" }
+      ]
     },
     {
-      id: "l3-v2",
-      lesson: "Lesson 3 (Min 30–40)",
+      id: "d3-s3",
+      day: 3,
+      shortLabel: "Video 2",
+      kicker: "Day 3 • Step 3 of 5 (~5 min)",
       kind: "video",
-      title: "Video 3B: Performing the Italian Phrase with Pure Diction & Legato",
+      title: "Speak, Align, Sing — Putting It All Together",
       videoFile: "assets/video/lesson3-video2.mp4",
       transcriptFile: "assets/transcripts/lesson3-video2.txt",
-      duration: "~55s",
       script:
-        "Now let's put everything together in a short Italian phrase. First speak the IPA clearly so every vowel shape and consonant release is locked in. Then sing the phrase with steady vowel purity, clean articulation, and connected legato phrasing from start to finish."
+        "Now it's time to bring all three days together on 'Caro mio ben.' Use a simple three-step rehearsal routine every time you practice: first, speak the IPA in rhythm with crisp consonants; second, sing the melody on pure vowels alone to lock in jaw release and legato airflow; and third, sing the full phrase with text and piano accompaniment. Keep every vowel steady from onset to release, and let your planned breaths support the musical line."
     },
     {
-      id: "l3-a2",
-      lesson: "Lesson 3 (Min 40–48)",
-      kind: "sequencer",
-      title: "Assignment 3B: Rehearsal Workflow Sequencer (Order the 5 Steps)",
+      id: "d3-s4",
+      day: 3,
+      shortLabel: "Run-Through",
+      kicker: "Day 3 • Step 4 of 5 (~15 min)",
+      kind: "runThrough",
+      title: "Guided Speak-to-Sing Run-Through",
       instructions:
-        "Assign numbers 1 through 5 to put a singer's Italian repertoire preparation routine in the correct pedagogical order:",
-      steps: [
-        { text: "Transcribe the Italian text into IPA, flagging open/closed vowels ([e]/[ɛ], [o]/[ɔ]).", order: "1" },
-        { text: "Mark breath points and legato phrase arcs directly on the musical score.", order: "2" },
-        { text: "Speak the text in rhythm with pure vowels and crisp, unforced consonants.", order: "3" },
-        { text: "Sing the melody on pure vowels alone (or with piano) to lock in resonance and legato.", order: "4" },
-        { text: "Perform the full phrase with text, accompaniment, and expressive musical line.", order: "5" }
-      ],
-      successMsg:
-        "Perfect 1→5 rehearsal sequence! You are ready for the final Analytical Score Markup Assessment."
+        "Use the 60-second rehearsal timer and audio tracks to complete all three stages of the Speak → Vowels-Only → Full-Phrase routine before your final markup."
     },
     {
-      id: "l3-assess",
-      lesson: "Lesson 3 (Min 48–60)",
+      id: "d3-s5",
+      day: 3,
+      shortLabel: "Final Markup",
+      kicker: "Day 3 • Step 5 of 5 (~25 min) • Assessment 3",
       kind: "markup",
-      title: "Assessment 3: Annotated Diction & IPA Score Markup (Analytical Modality)",
+      title: "Assessment 3: Annotated Diction & IPA Score Markup",
       instructions:
-        "Analytical Modality Assessment: Enter your IPA transcription for 'Caro mio ben, credimi almen' and write your breath, phrasing, and diction annotations using vocal pedagogy terminology. Click 'Finalize Annotated Markup & Complete Module' to finish.",
-      successMsg:
-        "Congratulations! You have completed all 3 hours (15 sequential steps) of the IPA Lyric Diction module."
+        "Complete your final IPA transcription and score annotations for 'Caro mio ben, credimi almen, senza di te languisce il cor.' When finished, copy or print your summary for grading."
     }
   ];
 
-  function getDone() {
+  const audioPlayer = new Audio();
+  let timerInterval = null;
+
+  function loadDone() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
     } catch {
-      return [];
+      return new Set();
     }
   }
 
-  function setDone(arr) {
+  function saveDone(set) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
     } catch {}
   }
 
-  function markComplete(id) {
-    const set = new Set(getDone());
-    set.add(id);
-    setDone(Array.from(set));
-    render();
+  function loadCurrentIndex(doneSet) {
+    const hash = window.location.hash.replace("#", "");
+    if (hash) {
+      const idxByHash = STEPS.findIndex((s) => s.id === hash);
+      if (idxByHash >= 0 && isUnlocked(idxByHash, doneSet)) {
+        return idxByHash;
+      }
+    }
+    try {
+      const saved = Number(localStorage.getItem(STATE_KEY));
+      if (!Number.isNaN(saved) && saved >= 0 && saved < STEPS.length && isUnlocked(saved, doneSet)) {
+        return saved;
+      }
+    } catch {}
+    // Default to first uncompleted step
+    const firstOpen = STEPS.findIndex((s) => !doneSet.has(s.id));
+    return firstOpen === -1 ? STEPS.length - 1 : firstOpen;
   }
 
-  function updateGateBanner(doneSet) {
-    const gate = document.getElementById("assessment-gate-status");
-    if (!gate) return;
-    const assessIds = ["l1-assess", "l2-assess", "l3-assess"];
-    const unlockedCount = assessIds.filter((id) => {
-      const idx = STEPS.findIndex((s) => s.id === id);
-      return idx > 0 && doneSet.has(STEPS[idx - 1].id);
-    }).length;
-    gate.textContent = `Unlocked Assessments: ${unlockedCount} of 3 (complete each lesson's videos and interactive assignments in sequence).`;
+  function saveCurrentIndex(idx) {
+    try {
+      localStorage.setItem(STATE_KEY, String(idx));
+    } catch {}
   }
 
-  function render() {
-    const mount =
-      document.getElementById("linear-course-container") ||
-      document.getElementById("sequenced-module-root");
-    const statusBar =
-      document.getElementById("progress-summary") ||
-      document.getElementById("module-progress-label");
-    const progressFill = document.getElementById("progress-fill");
-    const doneSet = new Set(getDone());
-    updateGateBanner(doneSet);
-    if (!mount) return;
+  function isUnlocked(idx, doneSet) {
+    if (idx === 0) return true;
+    return doneSet.has(STEPS[idx - 1].id);
+  }
 
-    const completedCount = STEPS.filter((s) => doneSet.has(s.id)).length;
-    const pct = Math.round((completedCount / STEPS.length) * 100);
-    if (statusBar) {
-      statusBar.textContent = `Linear Progress: ${completedCount} of ${STEPS.length} steps completed (${pct}%)`;
-    }
-    if (progressFill) {
-      progressFill.style.width = `${pct}%`;
-    }
+  function playVowel(sym, statusEl) {
+    const info = VOWELS[sym];
+    if (!info) return;
+    if (statusEl) statusEl.textContent = `Playing pure vowel ${sym} (${info.name})...`;
+    audioPlayer.src = info.audio;
+    audioPlayer.play().catch(() => {
+      if (statusEl) statusEl.textContent = `Audio ready for ${sym} — tap again if browser blocked autoplay.`;
+    });
+  }
 
-    mount.innerHTML = "";
+  // ==================== RESOURCES SOUNDBOARD ====================
+  function initSoundboard() {
+    const keysEl = document.getElementById("soundboard-keys");
+    const dispEl = document.getElementById("soundboard-display");
+    if (!keysEl || !dispEl) return;
 
-    STEPS.forEach((step, idx) => {
-      const unlocked = idx === 0 || doneSet.has(STEPS[idx - 1].id);
-      const isDone = doneSet.has(step.id);
+    let active = "[a]";
+    function draw() {
+      keysEl.innerHTML = Object.keys(VOWELS)
+        .map(
+          (sym) =>
+            `<button type="button" class="ipa-key" style="${
+              sym === active ? "background:var(--navy);color:#fff;" : ""
+            }" data-sym="${sym}">${sym}</button>`
+        )
+        .join("");
 
-      const box = document.createElement("div");
-      box.className = "step-card" + (!unlocked ? " locked" : "") + (isDone ? " completed" : "");
-      const badgeClass = isDone ? "badge-done" : unlocked ? "badge-open" : "badge-locked";
-      const badgeText = isDone ? "Completed ✓" : unlocked ? "Active" : "Locked";
-
-      box.innerHTML = `
-        <div class="step-header">
+      const v = VOWELS[active];
+      dispEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <div>
-            <span class="muted">${step.lesson}</span>
-            <h3 style="margin:0.15rem 0 0;">${step.title}</h3>
+            <span class="ipa" style="font-size:1.35rem;">${active}</span>
+            <strong style="margin-left:0.5rem;">${v.name}</strong>
           </div>
-          <span class="badge ${badgeClass}">${badgeText}</span>
+          <button type="button" class="btn btn-gold btn-sm" id="sb-play-btn">&#9654; Play Pure ${active}</button>
         </div>
-        <div class="step-body"></div>
+        <p style="margin:0.55rem 0 0.25rem;"><strong>In <em>Caro mio ben</em>:</strong> <em>${v.inSong}</em></p>
+        <p style="margin:0 0 0.35rem;"><strong>Vocal Cue:</strong> ${v.tip}</p>
+        <div class="muted" id="sb-status" style="font-size:0.83rem;">Click any IPA symbol to hear the phonetic model.</div>
       `;
 
-      const body = box.querySelector(".step-body");
+      keysEl.querySelectorAll(".ipa-key").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          active = btn.getAttribute("data-sym");
+          draw();
+          playVowel(active, document.getElementById("sb-status"));
+        });
+      });
 
-      if (!unlocked) {
-        body.innerHTML = `<p class="muted">Complete <strong>${STEPS[idx - 1].title}</strong> first to unlock this step.</p>`;
-      } else if (step.kind === "video") {
-        body.innerHTML = `
-          <div class="media-placeholder">
-            <strong>Video Slot (${step.duration}):</strong> <code>${step.videoFile}</code> &bull; Transcript: <code>${step.transcriptFile}</code>
+      const playBtn = document.getElementById("sb-play-btn");
+      if (playBtn) {
+        playBtn.addEventListener("click", () => playVowel(active, document.getElementById("sb-status")));
+      }
+    }
+    draw();
+  }
+
+  // ==================== ASSESSMENTS PAGE ====================
+  function initAssessmentsPage() {
+    const statusEl = document.getElementById("assessment-gate-status");
+    const cardsEl = document.getElementById("assessment-cards");
+    if (!statusEl || !cardsEl) return;
+
+    const doneSet = loadDone();
+    const list = [
+      {
+        stepId: "d1-s5",
+        title: "Assessment 1: IPA & Vowel Discrimination Quiz",
+        modality: "Knowledge Modality • Day 1",
+        desc: "6-item discrimination check on pure Italian vowels and English diphthong traps (≥85% required)."
+      },
+      {
+        stepId: "d2-s5",
+        title: "Assessment 2: Short Vocal Phrase Performance",
+        modality: "Performance Modality • Day 2",
+        desc: "Perform or record 4–8 measures of Caro mio ben graded on the 4-level analytic rubric."
+      },
+      {
+        stepId: "d3-s5",
+        title: "Assessment 3: Annotated Diction & IPA Markup",
+        modality: "Analytical Modality • Day 3",
+        desc: "Transcribe Caro mio ben into IPA and annotate breath, phrasing, and diction choices."
+      }
+    ];
+
+    let unlockedCount = 0;
+    cardsEl.innerHTML = list
+      .map((a) => {
+        const idx = STEPS.findIndex((s) => s.id === a.stepId);
+        const unlocked = isUnlocked(idx, doneSet);
+        const completed = doneSet.has(a.stepId);
+        if (unlocked) unlockedCount++;
+
+        const badge = completed
+          ? `<span class="step-dot done" style="cursor:default;">Completed ✓</span>`
+          : unlocked
+          ? `<span class="step-dot current" style="cursor:default;">Unlocked</span>`
+          : `<span class="step-dot locked" style="cursor:default;">Locked</span>`;
+
+        const action = unlocked
+          ? `<a class="btn btn-gold btn-sm" href="lessons.html#${a.stepId}">Open in Focus Mode &rarr;</a>`
+          : `<span class="muted" style="font-size:0.83rem;">Finish earlier steps in Lessons to unlock.</span>`;
+
+        return `
+          <div class="activity-box" style="display:flex; flex-direction:column; gap:0.5rem;">
+            <div>${badge}</div>
+            <h3 style="margin:0;">${a.title}</h3>
+            <div class="muted" style="font-size:0.82rem;">${a.modality}</div>
+            <p style="margin:0; font-size:0.9rem;">${a.desc}</p>
+            <div style="margin-top:auto; padding-top:0.5rem;">${action}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    statusEl.textContent = `Unlocked Assessments: ${unlockedCount} of 3 (complete each day's videos and practice labs in order).`;
+  }
+
+  // ==================== FOCUS MODE (LESSONS PAGE) ====================
+  function initFocusMode() {
+    const stage = document.getElementById("focus-stage");
+    const dayTabsEl = document.getElementById("day-tabs");
+    const dotsEl = document.getElementById("step-dots");
+    const fillEl = document.getElementById("progress-fill");
+    const summaryEl = document.getElementById("progress-summary");
+    if (!stage || !dayTabsEl || !dotsEl) return;
+
+    let doneSet = loadDone();
+    let currentIdx = loadCurrentIndex(doneSet);
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= STEPS.length) return;
+      if (!isUnlocked(idx, doneSet)) return;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      currentIdx = idx;
+      saveCurrentIndex(idx);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function completeCurrent(autoAdvance) {
+      doneSet.add(STEPS[currentIdx].id);
+      saveDone(doneSet);
+      if (autoAdvance && currentIdx < STEPS.length - 1) {
+        goTo(currentIdx + 1);
+      } else {
+        render();
+      }
+    }
+
+    function renderTopBar() {
+      const step = STEPS[currentIdx];
+      const total = STEPS.length;
+      const doneCount = STEPS.filter((s) => doneSet.has(s.id)).length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (summaryEl) {
+        summaryEl.textContent = `Overall Progress: ${doneCount} of ${total} steps completed (${pct}%) • Currently on Day ${step.day}`;
+      }
+
+      // Day Tabs
+      dayTabsEl.innerHTML = DAYS.map((d) => {
+        const firstIdxOfDay = STEPS.findIndex((s) => s.day === d.day);
+        const dayUnlocked = isUnlocked(firstIdxOfDay, doneSet);
+        const isCurrentDay = step.day === d.day;
+        const cls = "day-tab" + (isCurrentDay ? " active" : "") + (!dayUnlocked ? " locked" : "");
+        const lockIcon = dayUnlocked ? "" : " 🔒";
+        return `
+          <button type="button" class="${cls}" data-day-idx="${firstIdxOfDay}" ${dayUnlocked ? "" : "disabled"}>
+            ${d.label}${lockIcon}
+            <small>${d.sub}</small>
+          </button>`;
+      }).join("");
+
+      dayTabsEl.querySelectorAll(".day-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetIdx = Number(btn.getAttribute("data-day-idx"));
+          goTo(targetIdx);
+        });
+      });
+
+      // 5 Step Dots for the current Day
+      const daySteps = STEPS.map((s, i) => ({ s, i })).filter((obj) => obj.s.day === step.day);
+      dotsEl.innerHTML = daySteps
+        .map(({ s, i }) => {
+          const unlocked = isUnlocked(i, doneSet);
+          const done = doneSet.has(s.id);
+          const isCur = i === currentIdx;
+          const cls =
+            "step-dot" +
+            (isCur ? " current" : done ? " done" : !unlocked ? " locked" : "");
+          return `<button type="button" class="${cls}" data-step-idx="${i}" ${unlocked ? "" : "disabled"}>${
+            done ? "✓ " : ""
+          }${s.shortLabel}</button>`;
+        })
+        .join("");
+
+      dotsEl.querySelectorAll(".step-dot").forEach((btn) => {
+        btn.addEventListener("click", () => goTo(Number(btn.getAttribute("data-step-idx"))));
+      });
+    }
+
+    function renderFooterNav(step) {
+      const isDone = doneSet.has(step.id);
+      const hasPrev = currentIdx > 0;
+      const hasNext = currentIdx < STEPS.length - 1;
+      const nextUnlocked = hasNext && isUnlocked(currentIdx + 1, doneSet);
+
+      return `
+        <div class="focus-nav">
+          <button type="button" class="btn btn-outline" id="nav-prev" ${hasPrev ? "" : "disabled"}>&larr; Previous Step</button>
+          <span class="muted" style="font-size:0.84rem;">${
+            isDone ? "Step completed ✓" : "Complete this step to unlock Next"
+          }</span>
+          ${
+            hasNext
+              ? `<button type="button" class="btn btn-gold" id="nav-next" ${
+                  nextUnlocked ? "" : "disabled"
+                }>Next Step &rarr;</button>`
+              : `<a class="btn btn-gold" href="assessments.html">View All Assessments &rarr;</a>`
+          }
+        </div>
+      `;
+    }
+
+    function bindFooterNav() {
+      const prev = document.getElementById("nav-prev");
+      const next = document.getElementById("nav-next");
+      if (prev) prev.addEventListener("click", () => goTo(currentIdx - 1));
+      if (next) next.addEventListener("click", () => goTo(currentIdx + 1));
+    }
+
+    function render() {
+      renderTopBar();
+      const step = STEPS[currentIdx];
+      const isDone = doneSet.has(step.id);
+
+      let bodyHtml = "";
+
+      if (step.kind === "video") {
+        bodyHtml = `
+          <div class="media-box">
+            <strong>Instructional Video</strong> <span class="muted">(<code>${step.videoFile}</code>)</span>
             <video controls preload="none">
               <source src="./${step.videoFile}" type="video/mp4" />
               <track kind="captions" src="./${step.transcriptFile}" srclang="en" label="English" />
             </video>
-            <div class="rule-2-links">
-              <a class="btn btn-outline" href="./${step.videoFile}" download>Download Video</a>
-              <a class="btn btn-outline" href="./${step.transcriptFile}">Transcript</a>
+            <div class="rule2-row">
+              <a class="btn btn-outline btn-sm" href="./${step.videoFile}" download>Download Video (MP4)</a>
+              <a class="btn btn-outline btn-sm" href="./${step.transcriptFile}" target="_blank">Open Transcript (.txt)</a>
+            </div>
+            <details class="transcript-toggle">
+              <summary>Read Transcript / Recording Script</summary>
+              <p>${step.script}</p>
+            </details>
+          </div>
+          <div style="margin-top:1rem;">
+            <button type="button" class="btn" id="complete-video-btn">${
+              isDone ? "Watched ✓ (Click to Advance)" : "I've Watched This Video &rarr;"
+            }</button>
+          </div>
+        `;
+      } else if (step.kind === "earMirror") {
+        bodyHtml = `
+          <p>${step.instructions}</p>
+          <div class="media-box">
+            <strong>1. Listen &amp; Compare (Pure Italian Vowels):</strong>
+            <div class="ipa-keys" id="ear-keys">
+              ${["[i]", "[e]", "[ɛ]", "[a]", "[ɔ]", "[o]", "[u]"]
+                .map((sym) => `<button type="button" class="ipa-key" data-sym="${sym}">${sym}</button>`)
+                .join("")}
+            </div>
+            <div id="ear-status" class="muted" style="font-size:0.85rem;">Tap a vowel above to hear a pure phonetic model.</div>
+            <div style="margin-top:0.75rem;">
+              <strong>Instructor Contrast Track (Pure vs. English Glide):</strong>
+              <audio controls preload="none"><source src="./assets/audio/audio1-contrast.mp3" type="audio/mpeg" /></audio>
+              <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio1-contrast.mp3" download>Download Contrast Audio</a></div>
             </div>
           </div>
-          <div class="script-box"><strong>Script:</strong> "${step.script}"</div>
-          <button type="button" class="btn" id="btn-${step.id}">${isDone ? "Completed ✓" : "Mark Video Watched & Continue"}</button>
+          <div class="grid-2">
+            <div class="activity-box">
+              <strong>2. Quick Ear Check:</strong>
+              <p style="margin:0.35rem 0; font-size:0.9rem;">When singing Italian <em>caro</em> [o] or <em>credimi</em> [e], what should you listen for?</p>
+              <select id="ear-q">
+                <option value="">-- Choose your answer --</option>
+                <option value="pure">One steady vowel color from start to finish (zero glide)</option>
+                <option value="glide">A smooth English slide into 'oo' or 'ee' at the end</option>
+              </select>
+            </div>
+            <div class="activity-box">
+              <strong>3. 3-Minute Mirror Check:</strong>
+              <label style="display:block; margin:0.35rem 0; font-size:0.9rem;">
+                <input type="checkbox" id="mirror-chk" /> I sang [i]–[e]–[ɛ]–[a]–[ɔ]–[o]–[u] in a mirror watching for jaw ease.
+              </label>
+              <input type="text" id="mirror-note" placeholder="One physical habit you noticed (e.g., jaw tightening on [a])..." />
+            </div>
+          </div>
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-ear-btn" style="margin-top:0.75rem;">Complete Ear &amp; Mirror Lab</button>
         `;
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => markComplete(step.id));
-      } else if (step.kind === "sorter") {
-        const itemsHtml = step.items
-          .map(
-            (it, i) => `
-          <div class="activity-item">
-            <div>${it.word}</div>
-            <select id="sort-${step.id}-${i}">
-              <option value="">-- Select --</option>
-              ${step.choices.map((c) => `<option value="${c.value}">${c.label}</option>`).join("")}
-            </select>
-          </div>`
-          )
-          .join("");
-        body.innerHTML = `
+      } else if (step.kind === "lyricTagger") {
+        bodyHtml = `
           <p>${step.instructions}</p>
-          <div class="activity-grid">${itemsHtml}</div>
-          <div id="msg-${step.id}" style="margin:0.5rem 0; font-weight:600;"></div>
-          <button type="button" class="btn" id="btn-${step.id}">Check Classification</button>
+          <div class="song-banner">
+            <strong>How it works:</strong> 1) Click a syllable card below &nbsp;&bull;&nbsp; 2) Click the matching IPA symbol button to tag it.
+          </div>
+          <div class="lyric-stage" id="tagger-stage">
+            ${step.targets
+              .map(
+                (t, i) => `
+              <button type="button" class="tag-word ${i === 0 ? "active-target" : ""}" data-tid="${t.id}">
+                <span><strong>${t.text}</strong></span>
+                <span class="tag-badge" id="badge-${t.id}">?</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+          <div class="ipa-keys" id="tagger-keys">
+            ${["[i]", "[e]", "[ɛ]", "[a]", "[ɔ]", "[o]", "[u]"]
+              .map((sym) => `<button type="button" class="ipa-key" data-sym="${sym}">${sym}</button>`)
+              .join("")}
+          </div>
+          <div id="tagger-hint" class="muted" style="font-size:0.86rem;">Selected: <strong>${step.targets[0].text}</strong> (${step.targets[0].hint})</div>
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-tagger-btn" style="margin-top:0.75rem;">Check My 6 Vowel Tags</button>
         `;
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => {
-          const msg = body.querySelector(`#msg-${step.id}`);
-          let allFilled = true;
-          let allRight = true;
-          step.items.forEach((it, i) => {
-            const val = body.querySelector(`#sort-${step.id}-${i}`).value;
-            if (!val) allFilled = false;
-            else if (val !== it.answer) allRight = false;
-          });
-          if (!allFilled) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = "Please classify every item before checking.";
-          } else if (!allRight) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = "Some items need adjustment—check which vowels risk English off-glides or review each studio case.";
-          } else {
-            msg.style.color = "var(--success)";
-            msg.textContent = step.successMsg;
-            markComplete(step.id);
-          }
-        });
-      } else if (step.kind === "matrix") {
-        const rowsHtml = step.rows
-          .map(
-            (r, i) => `
-          <div class="activity-item">
-            <strong><span class="ipa">${r.symbol}</span></strong> (<em>${r.example}</em>)
-            <select id="mat-${step.id}-${i}">
-              <option value="">-- Select Position & Rounding --</option>
-              ${step.options.map((o) => `<option value="${o.value}">${o.label}</option>`).join("")}
-            </select>
-          </div>`
-          )
-          .join("");
-        body.innerHTML = `
+      } else if (step.kind === "quiz") {
+        bodyHtml = `
           <p>${step.instructions}</p>
-          <div class="activity-grid">${rowsHtml}</div>
-          <div id="msg-${step.id}" style="margin:0.5rem 0; font-weight:600;"></div>
-          <button type="button" class="btn" id="btn-${step.id}">Verify 7-Vowel Matrix</button>
+          ${step.items
+            .map(
+              (item, qIdx) => `
+            <div class="activity-box" style="margin-bottom:0.75rem;">
+              <p style="margin:0 0 0.4rem;"><strong>${item.q}</strong></p>
+              ${item.options
+                .map(
+                  (opt, oIdx) => `
+                <label style="display:block; margin:0.25rem 0; cursor:pointer; font-size:0.93rem;">
+                  <input type="radio" name="qz-${qIdx}" value="${oIdx}" /> ${opt}
+                </label>`
+                )
+                .join("")}
+            </div>`
+            )
+            .join("")}
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-quiz-btn" style="margin-top:0.5rem;">Submit Assessment 1</button>
         `;
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => {
-          const msg = body.querySelector(`#msg-${step.id}`);
-          let missing = false;
-          let wrong = 0;
-          step.rows.forEach((r, i) => {
-            const val = body.querySelector(`#mat-${step.id}-${i}`).value;
-            if (!val) missing = true;
-            else if (val !== r.answer) wrong++;
-          });
-          if (missing) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = "Complete all 7 vowels before verifying.";
-          } else if (wrong > 0) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = `${wrong} vowel(s) need correction—check the Italian Vowel Trapezoid (front/unrounded vs. back/rounded).`;
-          } else {
-            msg.style.color = "var(--success)";
-            msg.textContent = step.successMsg;
-            markComplete(step.id);
-          }
-        });
+      } else if (step.kind === "vocalCoach") {
+        bodyHtml = `
+          <p>${step.instructions}</p>
+          <div class="grid-3">
+            ${step.cases
+              .map(
+                (c, i) => `
+              <div class="activity-box">
+                <h3 style="font-size:0.98rem;">${c.title}</h3>
+                <p style="font-size:0.87rem; margin:0 0 0.4rem;">${c.desc}</p>
+                <select id="vc-${i}">
+                  <option value="">-- Choose Vocal Fix --</option>
+                  ${c.options.map((o) => `<option value="${o.value}">${o.label}</option>`).join("")}
+                </select>
+              </div>`
+              )
+              .join("")}
+          </div>
+          <div class="activity-box" style="margin-top:0.75rem;">
+            <label for="vc-cue"><strong>Your Own 1-Sentence Rehearsal Cue:</strong> Write one clear cue you would give a choir section singing <em>Caro mio ben</em>:</label>
+            <input type="text" id="vc-cue" placeholder="e.g., Keep your jaw relaxed on 'credimi' and let the tip of your tongue do the work..." />
+          </div>
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-vc-btn" style="margin-top:0.75rem;">Submit Coaching Fixes</button>
+        `;
       } else if (step.kind === "breath") {
         const barHtml = step.words
           .map((w, i) => {
@@ -453,256 +747,409 @@
             return `<span>${w}</span>${slot}`;
           })
           .join("");
-        body.innerHTML = `
+        bodyHtml = `
           <p>${step.instructions}</p>
           <div class="breath-bar">${barHtml}</div>
-          <div id="msg-${step.id}" style="margin:0.5rem 0; font-weight:600;"></div>
-          <button type="button" class="btn" id="btn-${step.id}">Check Breath Placement</button>
+          <div class="media-box">
+            <strong>Listen &amp; Speak Along (Vocal Model):</strong>
+            <audio controls preload="none"><source src="./assets/audio/audio3-vocal-model.mp3" type="audio/mpeg" /></audio>
+            <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio3-vocal-model.mp3" download>Download Vocal Model</a></div>
+          </div>
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-breath-btn" style="margin-top:0.75rem;">Check Breath Placement</button>
         `;
-        body.querySelectorAll(".breath-slot").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            btn.classList.toggle("selected");
-            btn.textContent = btn.classList.contains("selected") ? "," : "+";
-          });
-        });
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => {
-          const msg = body.querySelector(`#msg-${step.id}`);
-          const chosen = Array.from(body.querySelectorAll(".breath-slot.selected")).map((b) =>
-            Number(b.getAttribute("data-slot"))
-          );
-          const match =
-            chosen.length === step.validSlots.length &&
-            step.validSlots.every((v) => chosen.includes(v));
-          if (match) {
-            msg.style.color = "var(--success)";
-            msg.textContent = step.successMsg;
-            markComplete(step.id);
-          } else {
-            msg.style.color = "var(--gold)";
-            msg.textContent =
-              "Look for the two natural punctuation/phrase boundaries (after 'ben,' and 'almen,') so you don't chop a phrase in half.";
-          }
-        });
-      } else if (step.kind === "ipaBuilder") {
-        let activeInput = null;
-        const promptsHtml = step.prompts
-          .map(
-            (p, i) => `
-          <div class="activity-item">
-            <label for="ipa-${step.id}-${i}"><strong>${p.label}</strong></label>
-            <input type="text" id="ipa-${step.id}-${i}" placeholder="Click a symbol below..." readonly />
-          </div>`
-          )
-          .join("");
-        const keysHtml = step.keys
-          .map((k) => `<button type="button" class="ipa-key" data-key="${k}">${k}</button>`)
-          .join("");
-
-        body.innerHTML = `
-          <p>${step.instructions}</p>
-          <p class="muted">1) Click an input box below, then 2) click an IPA symbol key to insert it:</p>
-          <div class="ipa-keyboard">${keysHtml}</div>
-          <div class="activity-grid">${promptsHtml}</div>
-          <div id="msg-${step.id}" style="margin:0.5rem 0; font-weight:600;"></div>
-          <button type="button" class="btn" id="btn-${step.id}">Check IPA Transcriptions</button>
-        `;
-        const inputs = body.querySelectorAll("input[type='text']");
-        if (inputs.length > 0) activeInput = inputs[0];
-        inputs.forEach((inp) => {
-          inp.addEventListener("focus", () => (activeInput = inp));
-          inp.addEventListener("click", () => (activeInput = inp));
-        });
-        body.querySelectorAll(".ipa-key").forEach((kBtn) => {
-          kBtn.addEventListener("click", () => {
-            if (activeInput) {
-              activeInput.value = kBtn.getAttribute("data-key");
-            }
-          });
-        });
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => {
-          const msg = body.querySelector(`#msg-${step.id}`);
-          let missing = false;
-          let wrong = 0;
-          step.prompts.forEach((p, i) => {
-            const val = body.querySelector(`#ipa-${step.id}-${i}`).value.trim();
-            if (!val) missing = true;
-            else if (val !== p.target) wrong++;
-          });
-          if (missing) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = "Fill in all 6 IPA boxes using the symbol keys.";
-          } else if (wrong > 0) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = `${wrong} symbol(s) need adjustment—double-check open [ɛ]/[ɔ] vs. closed [e]/[o].`;
-          } else {
-            msg.style.color = "var(--success)";
-            msg.textContent = step.successMsg;
-            markComplete(step.id);
-          }
-        });
-      } else if (step.kind === "sequencer") {
-        const shuffled = [step.steps[2], step.steps[0], step.steps[4], step.steps[1], step.steps[3]];
-        const rowsHtml = shuffled
-          .map(
-            (st, i) => `
-          <div class="activity-item" style="margin-bottom:0.5rem;">
-            <label>
-              <select id="seq-${step.id}-${i}" data-expected="${st.order}" style="width:auto; margin-right:0.5rem;">
-                <option value="">#</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-              </select>
-              ${st.text}
-            </label>
-          </div>`
-          )
-          .join("");
-        body.innerHTML = `
-          <p>${step.instructions}</p>
-          <div>${rowsHtml}</div>
-          <div id="msg-${step.id}" style="margin:0.5rem 0; font-weight:600;"></div>
-          <button type="button" class="btn" id="btn-${step.id}">Verify Sequence (1–5)</button>
-        `;
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => {
-          const msg = body.querySelector(`#msg-${step.id}`);
-          let allRight = true;
-          shuffled.forEach((_, i) => {
-            const sel = body.querySelector(`#seq-${step.id}-${i}`);
-            if (sel.value !== sel.getAttribute("data-expected")) allRight = false;
-          });
-          if (allRight) {
-            msg.style.color = "var(--success)";
-            msg.textContent = step.successMsg;
-            markComplete(step.id);
-          } else {
-            msg.style.color = "var(--gold)";
-            msg.textContent = "Check the order: IPA/Score Prep → Speak in Rhythm → Sing on Vowels → Full Performance.";
-          }
-        });
-      } else if (step.kind === "quiz") {
-        const qHtml = step.items
-          .map(
-            (item, qIdx) => `
-          <div class="activity-item" style="margin-bottom:0.65rem;">
-            <p style="margin:0 0 0.35rem;"><strong>${item.q}</strong></p>
-            ${item.options
-              .map(
-                (opt, oIdx) => `
-              <label style="display:block; margin:0.25rem 0; cursor:pointer;">
-                <input type="radio" name="qz-${step.id}-${qIdx}" value="${oIdx}" /> ${opt}
-              </label>`
-              )
-              .join("")}
-          </div>`
-          )
-          .join("");
-        body.innerHTML = `
-          <p>${step.instructions}</p>
-          ${qHtml}
-          <div id="msg-${step.id}" style="margin:0.5rem 0; font-weight:600;"></div>
-          <button type="button" class="btn" id="btn-${step.id}">Submit Assessment 1</button>
-        `;
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => {
-          const msg = body.querySelector(`#msg-${step.id}`);
-          let score = 0;
-          let missing = false;
-          step.items.forEach((item, qIdx) => {
-            const sel = body.querySelector(`input[name="qz-${step.id}-${qIdx}"]:checked`);
-            if (!sel) missing = true;
-            else if (Number(sel.value) === item.correct) score++;
-          });
-          if (missing) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = "Please answer all 6 questions before submitting.";
-          } else if (score < step.minCorrect) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = `Score: ${score}/6. You need at least ${step.minCorrect}/6 (≥85%) to unlock Lesson 2. Review and retry!`;
-          } else {
-            msg.style.color = "var(--success)";
-            msg.textContent = `Score: ${score}/6! ${step.successMsg}`;
-            markComplete(step.id);
-          }
-        });
       } else if (step.kind === "performance") {
-        body.innerHTML = `
+        bodyHtml = `
           <p>${step.instructions}</p>
+          <div class="grid-2">
+            <div class="media-box" style="margin:0;">
+              <strong>Vocal Demonstration Track:</strong>
+              <audio controls preload="none"><source src="./assets/audio/audio3-vocal-model.mp3" type="audio/mpeg" /></audio>
+              <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio3-vocal-model.mp3" download>Download MP3</a></div>
+            </div>
+            <div class="media-box" style="margin:0;">
+              <strong>Piano Accompaniment Track:</strong>
+              <audio controls preload="none"><source src="./assets/audio/audio4-piano-track.mp3" type="audio/mpeg" /></audio>
+              <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio4-piano-track.mp3" download>Download MP3</a></div>
+            </div>
+          </div>
           <table class="rubric-table">
             <thead>
               <tr><th>Criterion</th><th>4 — Exemplary</th><th>3 — Proficient</th><th>2 — Developing</th><th>1 — Beginning</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Vowel Purity</strong></td><td>Consistent monophthongs; zero glides</td><td>Mostly pure; rare glide</td><td>Noticeable English glides</td><td>Frequent distortion/glides</td></tr>
-              <tr><td><strong>Consonants</strong></td><td>Crisp, agile, tension-free</td><td>Clear with minor tension</td><td>Choppy or sluggish</td><td>Unclear or jaw-locked</td></tr>
-              <tr><td><strong>Legato Line</strong></td><td>Unbroken airflow &amp; phrasing</td><td>Mostly connected line</td><td>Breaks mid-phrase</td><td>Disconnected syllables</td></tr>
-              <tr><td><strong>Intonation</strong></td><td>Accurate pitch &amp; rhythm</td><td>Minor pitch slips</td><td>Inconsistent pitch</td><td>Unsteady pitch/rhythm</td></tr>
+              <tr><td><strong>Vowel Purity</strong></td><td>Steady monophthongs; no glides</td><td>Mostly pure; rare glide</td><td>Noticeable English glides</td><td>Frequent distortion</td></tr>
+              <tr><td><strong>Consonants</strong></td><td>Crisp, agile, tension-free</td><td>Clear; minor tension</td><td>Choppy or hard onsets</td><td>Unclear or jaw-locked</td></tr>
+              <tr><td><strong>Legato Line</strong></td><td>Unbroken airflow &amp; breaths</td><td>Mostly connected line</td><td>Mid-phrase breaks</td><td>Disconnected syllables</td></tr>
+              <tr><td><strong>Pitch &amp; Rhythm</strong></td><td>Accurate pitch &amp; pulse</td><td>Minor slips</td><td>Inconsistent pitch</td><td>Unsteady throughout</td></tr>
             </tbody>
           </table>
-          <div class="activity-item">
-            <label><input type="checkbox" id="chk1-${step.id}" /> I practiced speaking the IPA in rhythm before singing.</label><br/>
-            <label><input type="checkbox" id="chk2-${step.id}" /> I recorded/prepared my 4–8 measure Italian excerpt with accompaniment.</label>
-            <input type="text" id="link-${step.id}" placeholder="Paste recording link or type 'In-Class Performance'..." />
+          <div class="activity-box">
+            <label style="display:block; margin-bottom:0.35rem;"><input type="checkbox" id="perf-c1" /> I spoke the phrase in rhythm with pure vowels before singing.</label>
+            <label style="display:block; margin-bottom:0.5rem;"><input type="checkbox" id="perf-c2" /> I rehearsed and recorded/prepared my 4–8 measure excerpt of <em>Caro mio ben</em>.</label>
+            <input type="text" id="perf-link" placeholder="Paste your recording link or type 'In-Class Performance'..." />
           </div>
-          <div id="msg-${step.id}" style="margin:0.5rem 0; font-weight:600;"></div>
-          <button type="button" class="btn" id="btn-${step.id}">Log Performance Submission &amp; Continue</button>
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-perf-btn" style="margin-top:0.75rem;">Log Performance &amp; Unlock Day 3</button>
         `;
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => {
-          const msg = body.querySelector(`#msg-${step.id}`);
-          const c1 = body.querySelector(`#chk1-${step.id}`).checked;
-          const c2 = body.querySelector(`#chk2-${step.id}`).checked;
-          const link = body.querySelector(`#link-${step.id}`).value.trim();
-          if (!c1 || !c2 || !link) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = "Check both preparation boxes and enter your recording link or 'In-Class Performance'.";
+      } else if (step.kind === "ipaBuilder") {
+        bodyHtml = `
+          <p>${step.instructions}</p>
+          <div class="ipa-keys" id="builder-keys">
+            ${["[i]", "[e]", "[ɛ]", "[a]", "[ɔ]", "[o]", "[u]"]
+              .map((sym) => `<button type="button" class="ipa-key" data-sym="${sym}">${sym}</button>`)
+              .join("")}
+          </div>
+          <div class="grid-2">
+            ${step.prompts
+              .map(
+                (p, i) => `
+              <div class="activity-box">
+                <label for="b-inp-${i}"><strong>${p.label}</strong></label>
+                <input type="text" id="b-inp-${i}" placeholder="Click box, then click IPA key..." readonly />
+              </div>`
+              )
+              .join("")}
+          </div>
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-builder-btn" style="margin-top:0.75rem;">Verify All 6 Transcriptions</button>
+        `;
+      } else if (step.kind === "runThrough") {
+        bodyHtml = `
+          <p>${step.instructions}</p>
+          <div class="song-banner">
+            <strong>Anchor Phrase:</strong> <em>Caro mio ben, credimi almen, senza di te languisce il cor.</em><br />
+            <span class="ipa">[ˈka.ro ˈmi.o ˈbɛn | ˈkre.di.mi al.ˈmɛn | ˈsɛn.tsa di ˈte lan.ˈɡwiʃ.ʃe il ˈkɔr]</span>
+          </div>
+          <div class="timer-pill">
+            <span>Practice Timer: <strong id="timer-display">01:00</strong></span>
+            <button type="button" class="btn btn-gold btn-sm" id="timer-start-btn">Start 60s Run</button>
+          </div>
+          <div class="media-box">
+            <strong>Piano Accompaniment Track:</strong>
+            <audio controls preload="none"><source src="./assets/audio/audio4-piano-track.mp3" type="audio/mpeg" /></audio>
+            <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio4-piano-track.mp3" download>Download Piano Track</a></div>
+          </div>
+          <div class="activity-box">
+            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-1" /> <strong>Round 1 (Speak):</strong> Spoke the IPA line in rhythm with agile consonants.</label>
+            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-2" /> <strong>Round 2 (Vowels Only):</strong> Sang the melody on pure vowels only to lock in legato.</label>
+            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-3" /> <strong>Round 3 (Full Phrase):</strong> Sang with full Italian text, planned breaths, and accompaniment.</label>
+          </div>
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-rt-btn" style="margin-top:0.75rem;">Complete Rehearsal Run-Through</button>
+        `;
+      } else if (step.kind === "markup") {
+        bodyHtml = `
+          <p>${step.instructions}</p>
+          <div class="activity-box">
+            <label for="mk-ipa"><strong>1. Your IPA Transcription (<em>Caro mio ben, credimi almen</em>):</strong></label>
+            <input type="text" id="mk-ipa" placeholder="e.g., [ˈka.ro ˈmi.o ˈbɛn | ˈkre.di.mi al.ˈmɛn]" />
+            <label for="mk-notes" style="display:block; margin-top:0.75rem;"><strong>2. Breath, Phrasing &amp; Diction Annotations (Use Vocal Pedagogy Terms):</strong></label>
+            <textarea id="mk-notes" rows="4" placeholder="Note where you place comma breaths, how you keep legato connected, and which syllables use open [ɛ]/[ɔ] vs. closed [e]/[o]..."></textarea>
+          </div>
+          <div id="mk-summary-wrap" style="display:none; margin-top:0.85rem;" class="song-banner">
+            <strong>Ready for Submission (Copy &amp; Paste or Print):</strong>
+            <pre id="mk-summary-text" style="white-space:pre-wrap; font-family:inherit; margin:0.5rem 0;"></pre>
+            <button type="button" class="btn btn-outline btn-sm" id="copy-summary-btn">Copy Submission Text</button>
+          </div>
+          <div id="step-fb" class="feedback"></div>
+          <button type="button" class="btn" id="submit-mk-btn" style="margin-top:0.75rem;">Generate Summary &amp; Finish Module</button>
+        `;
+      }
+
+      stage.innerHTML = `
+        <span class="step-kicker">${step.kicker}</span>
+        <h2>${step.title}</h2>
+        ${bodyHtml}
+        ${renderFooterNav(step)}
+      `;
+
+      bindFooterNav();
+      bindStepLogic(step);
+    }
+
+    function bindStepLogic(step) {
+      const fb = document.getElementById("step-fb");
+
+      if (step.kind === "video") {
+        document.getElementById("complete-video-btn").addEventListener("click", () => {
+          completeCurrent(true);
+        });
+      } else if (step.kind === "earMirror") {
+        const earStatus = document.getElementById("ear-status");
+        document.querySelectorAll("#ear-keys .ipa-key").forEach((btn) => {
+          btn.addEventListener("click", () => playVowel(btn.getAttribute("data-sym"), earStatus));
+        });
+        document.getElementById("submit-ear-btn").addEventListener("click", () => {
+          const ans = document.getElementById("ear-q").value;
+          const chk = document.getElementById("mirror-chk").checked;
+          const note = document.getElementById("mirror-note").value.trim();
+          if (ans !== "pure") {
+            fb.className = "feedback warn";
+            fb.textContent = "Check the ear question: Italian vowels stay steady on one color with zero English off-glide.";
+          } else if (!chk || note.length < 4) {
+            fb.className = "feedback warn";
+            fb.textContent = "Check off the mirror practice box and jot down one brief habit you noticed.";
           } else {
-            msg.style.color = "var(--success)";
-            msg.textContent = step.successMsg;
-            markComplete(step.id);
+            fb.className = "feedback ok";
+            fb.textContent = "Great ear & mirror check! Click Next Step to continue.";
+            completeCurrent(false);
+          }
+        });
+      } else if (step.kind === "lyricTagger") {
+        let selectedIdx = 0;
+        const chosen = {};
+        const cards = document.querySelectorAll("#tagger-stage .tag-word");
+        const hintEl = document.getElementById("tagger-hint");
+
+        cards.forEach((card, i) => {
+          card.addEventListener("click", () => {
+            selectedIdx = i;
+            cards.forEach((c) => c.classList.remove("active-target"));
+            card.classList.add("active-target");
+            hintEl.innerHTML = `Selected: <strong>${step.targets[i].text}</strong> (${step.targets[i].hint})`;
+          });
+        });
+
+        document.querySelectorAll("#tagger-keys .ipa-key").forEach((keyBtn) => {
+          keyBtn.addEventListener("click", () => {
+            const sym = keyBtn.getAttribute("data-sym");
+            const t = step.targets[selectedIdx];
+            chosen[t.id] = sym;
+            document.getElementById(`badge-${t.id}`).textContent = sym;
+            playVowel(sym, null);
+            // Auto-move highlight to next untagged syllable
+            const nextEmpty = step.targets.findIndex((item) => !chosen[item.id]);
+            if (nextEmpty !== -1) {
+              selectedIdx = nextEmpty;
+              cards.forEach((c) => c.classList.remove("active-target"));
+              cards[nextEmpty].classList.add("active-target");
+              hintEl.innerHTML = `Selected: <strong>${step.targets[nextEmpty].text}</strong> (${step.targets[nextEmpty].hint})`;
+            }
+          });
+        });
+
+        document.getElementById("submit-tagger-btn").addEventListener("click", () => {
+          let missing = 0;
+          let wrong = 0;
+          step.targets.forEach((t) => {
+            if (!chosen[t.id]) missing++;
+            else if (chosen[t.id] !== t.expected) wrong++;
+          });
+          if (missing > 0) {
+            fb.className = "feedback warn";
+            fb.textContent = `Tag all 6 syllables first (${missing} left).`;
+          } else if (wrong > 0) {
+            fb.className = "feedback warn";
+            fb.textContent = `${wrong} syllable(s) need adjustment—remember open [ɛ] in 'ben', closed [e] in 'cre-', and open [ɔ] in 'cor'.`;
+          } else {
+            fb.className = "feedback ok";
+            fb.textContent = "6/6 vowels tagged accurately on Caro mio ben! Assessment 1 is now unlocked.";
+            completeCurrent(false);
+          }
+        });
+      } else if (step.kind === "quiz") {
+        document.getElementById("submit-quiz-btn").addEventListener("click", () => {
+          let missing = false;
+          let score = 0;
+          step.items.forEach((item, qIdx) => {
+            const sel = document.querySelector(`input[name="qz-${qIdx}"]:checked`);
+            if (!sel) missing = true;
+            else if (Number(sel.value) === item.correct) score++;
+          });
+          if (missing) {
+            fb.className = "feedback warn";
+            fb.textContent = "Please answer all 6 questions before submitting.";
+          } else if (score < step.minCorrect) {
+            fb.className = "feedback warn";
+            fb.textContent = `Score: ${score}/6. You need at least ${step.minCorrect}/6 (≥85%) to unlock Day 2. Review and retry!`;
+          } else {
+            fb.className = "feedback ok";
+            fb.textContent = `Score: ${score}/6 (${Math.round((score / 6) * 100)}%) — Assessment 1 passed! Day 2 is now unlocked.`;
+            completeCurrent(false);
+          }
+        });
+      } else if (step.kind === "vocalCoach") {
+        document.getElementById("submit-vc-btn").addEventListener("click", () => {
+          let missing = false;
+          let wrong = 0;
+          step.cases.forEach((c, i) => {
+            const val = document.getElementById(`vc-${i}`).value;
+            if (!val) missing = true;
+            else if (val !== c.expected) wrong++;
+          });
+          const cue = document.getElementById("vc-cue").value.trim();
+          if (missing || cue.length < 10) {
+            fb.className = "feedback warn";
+            fb.textContent = "Select a vocal fix for all 3 cases and write your 1-sentence rehearsal cue.";
+          } else if (wrong > 0) {
+            fb.className = "feedback warn";
+            fb.textContent = `${wrong} case fix(es) need another look—aim for breath coordination, agile tongue tip, and continuous vowel flow.`;
+          } else {
+            fb.className = "feedback ok";
+            fb.textContent = "Strong coaching diagnosis! Click Next Step to continue.";
+            completeCurrent(false);
+          }
+        });
+      } else if (step.kind === "breath") {
+        document.querySelectorAll(".breath-slot").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            btn.classList.toggle("selected");
+            btn.textContent = btn.classList.contains("selected") ? "," : "+";
+          });
+        });
+        document.getElementById("submit-breath-btn").addEventListener("click", () => {
+          const chosen = Array.from(document.querySelectorAll(".breath-slot.selected")).map((b) =>
+            Number(b.getAttribute("data-slot"))
+          );
+          const ok =
+            chosen.length === step.validSlots.length &&
+            step.validSlots.every((v) => chosen.includes(v));
+          if (ok) {
+            fb.className = "feedback ok";
+            fb.textContent = "Exact breath placement! Breathing after 'ben,' and 'almen,' protects Italian syntax and legato.";
+            completeCurrent(false);
+          } else {
+            fb.className = "feedback warn";
+            fb.textContent = "Place exactly 2 breath marks at the natural punctuation points (after 'ben,' and after 'almen,').";
+          }
+        });
+      } else if (step.kind === "performance") {
+        document.getElementById("submit-perf-btn").addEventListener("click", () => {
+          const c1 = document.getElementById("perf-c1").checked;
+          const c2 = document.getElementById("perf-c2").checked;
+          const link = document.getElementById("perf-link").value.trim();
+          if (!c1 || !c2 || link.length < 3) {
+            fb.className = "feedback warn";
+            fb.textContent = "Check both preparation boxes and enter your recording link or 'In-Class Performance'.";
+          } else {
+            fb.className = "feedback ok";
+            fb.textContent = "Performance logged! Day 3 is now unlocked.";
+            completeCurrent(false);
+          }
+        });
+      } else if (step.kind === "ipaBuilder") {
+        let activeInput = document.getElementById("b-inp-0");
+        document.querySelectorAll("input[id^='b-inp-']").forEach((inp) => {
+          inp.addEventListener("focus", () => (activeInput = inp));
+          inp.addEventListener("click", () => (activeInput = inp));
+        });
+        document.querySelectorAll("#builder-keys .ipa-key").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sym = btn.getAttribute("data-sym");
+            if (activeInput) {
+              activeInput.value = sym;
+              playVowel(sym, null);
+              // Advance focus to next empty box
+              const all = Array.from(document.querySelectorAll("input[id^='b-inp-']"));
+              const next = all.find((el) => !el.value);
+              if (next) {
+                activeInput = next;
+                next.focus();
+              }
+            }
+          });
+        });
+        document.getElementById("submit-builder-btn").addEventListener("click", () => {
+          let missing = 0;
+          let wrong = 0;
+          step.prompts.forEach((p, i) => {
+            const val = document.getElementById(`b-inp-${i}`).value.trim();
+            if (!val) missing++;
+            else if (val !== p.target) wrong++;
+          });
+          if (missing > 0) {
+            fb.className = "feedback warn";
+            fb.textContent = `Fill in all 6 IPA boxes (${missing} left).`;
+          } else if (wrong > 0) {
+            fb.className = "feedback warn";
+            fb.textContent = `${wrong} symbol(s) need adjustment—double-check closed [e] ('credimi', 'te') vs. open [ɛ] ('almen', 'senza').`;
+          } else {
+            fb.className = "feedback ok";
+            fb.textContent = "6/6 IPA transcriptions accurate! Click Next Step to continue.";
+            completeCurrent(false);
+          }
+        });
+      } else if (step.kind === "runThrough") {
+        const startBtn = document.getElementById("timer-start-btn");
+        const disp = document.getElementById("timer-display");
+        startBtn.addEventListener("click", () => {
+          if (timerInterval) clearInterval(timerInterval);
+          let secs = 60;
+          disp.textContent = "01:00";
+          timerInterval = setInterval(() => {
+            secs--;
+            const m = String(Math.floor(secs / 60)).padStart(2, "0");
+            const s = String(secs % 60).padStart(2, "0");
+            disp.textContent = `${m}:${s}`;
+            if (secs <= 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              disp.textContent = "Done!";
+            }
+          }, 1000);
+        });
+        document.getElementById("submit-rt-btn").addEventListener("click", () => {
+          const ok =
+            document.getElementById("rt-1").checked &&
+            document.getElementById("rt-2").checked &&
+            document.getElementById("rt-3").checked;
+          if (!ok) {
+            fb.className = "feedback warn";
+            fb.textContent = "Complete all three rehearsal rounds (Speak, Vowels Only, Full Phrase) before advancing.";
+          } else {
+            fb.className = "feedback ok";
+            fb.textContent = "Run-through complete! Assessment 3 is now unlocked.";
+            completeCurrent(false);
           }
         });
       } else if (step.kind === "markup") {
-        body.innerHTML = `
-          <p>${step.instructions}</p>
-          <div class="activity-item">
-            <label><strong>1. IPA Transcription ('Caro mio ben, credimi almen'):</strong></label>
-            <input type="text" id="mk-ipa-${step.id}" placeholder="e.g., [ˈka.ro ˈmi.o ˈbɛn | ˈkre.di.mi al.ˈmɛn]" />
-            <label style="display:block; margin-top:0.6rem;"><strong>2. Breath, Phrasing &amp; Diction Annotations (Vocal Pedagogy Terms):</strong></label>
-            <textarea id="mk-notes-${step.id}" rows="3" placeholder="Explain where you place breath marks, how you sustain legato, and which vowels need open [ɛ] vs. closed [e]/[o]..."></textarea>
-          </div>
-          <div id="msg-${step.id}" style="margin:0.5rem 0; font-weight:600;"></div>
-          <button type="button" class="btn" id="btn-${step.id}">Finalize Annotated Markup &amp; Complete Module</button>
-        `;
-        body.querySelector(`#btn-${step.id}`).addEventListener("click", () => {
-          const msg = body.querySelector(`#msg-${step.id}`);
-          const ipa = body.querySelector(`#mk-ipa-${step.id}`).value.trim();
-          const notes = body.querySelector(`#mk-notes-${step.id}`).value.trim();
+        document.getElementById("submit-mk-btn").addEventListener("click", () => {
+          const ipa = document.getElementById("mk-ipa").value.trim();
+          const notes = document.getElementById("mk-notes").value.trim();
           if (ipa.length < 8 || notes.length < 20) {
-            msg.style.color = "var(--gold)";
-            msg.textContent = "Please enter both your IPA transcription and at least a full sentence of pedagogical annotations.";
+            fb.className = "feedback warn";
+            fb.textContent = "Enter both your IPA transcription and at least one full sentence of pedagogical annotations.";
           } else {
-            msg.style.color = "var(--success)";
-            msg.textContent = step.successMsg;
-            markComplete(step.id);
+            const summary = `MUSC 552 — Assessment 3: Annotated Diction & IPA Score Markup\nAnchor Piece: Caro mio ben\n\nIPA Transcription:\n${ipa}\n\nBreath, Phrasing & Diction Annotations:\n${notes}`;
+            document.getElementById("mk-summary-text").textContent = summary;
+            document.getElementById("mk-summary-wrap").style.display = "block";
+            fb.className = "feedback ok";
+            fb.textContent = "Module Complete! You finished all 3 Days (15 sequential steps).";
+            completeCurrent(false);
           }
         });
+        const copyBtn = document.getElementById("copy-summary-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const txt = document.getElementById("mk-summary-text").textContent;
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(txt).then(() => {
+                copyBtn.textContent = "Copied ✓";
+              });
+            }
+          });
+        }
       }
+    }
 
-      mount.appendChild(box);
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    render();
-    const reset =
-      document.getElementById("reset-progress-btn") ||
-      document.getElementById("reset-sequence-btn");
-    if (reset) {
-      reset.addEventListener("click", () => {
+    const resetBtn = document.getElementById("reset-progress-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STATE_KEY);
+        doneSet = new Set();
+        currentIdx = 0;
         render();
       });
     }
+
+    render();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initSoundboard();
+    initAssessmentsPage();
+    initFocusMode();
   });
 })();

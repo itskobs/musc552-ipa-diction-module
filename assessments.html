@@ -10,12 +10,12 @@
   <header>
     <div class="container">
       <h1>Module Assessments &amp; Rubrics</h1>
-      <p>Three Assessments Across Two Modalities &bull; Unlocked Sequentially Through Lessons</p>
+      <p>Three Assessments Across Two Modalities &bull; Unlocked Sequentially</p>
       <nav aria-label="Primary Navigation">
         <a href="index.html">Final</a>
-        <a href="lessons.html">Linear Lessons (1–3)</a>
+        <a href="lessons.html">Lessons (Days 1–3)</a>
         <a href="assessments.html" class="active">Assessments</a>
-        <a href="resources.html">Resources &amp; Citations</a>
+        <a href="resources.html">Resources</a>
         <a href="about.html">About Me</a>
       </nav>
     </div>
@@ -23,31 +23,60 @@
 
   <main class="container">
     <section class="card">
-      <h2>Sequential Assessment Gate</h2>
-      <p id="assessment-gate-status">Complete each lesson's steps in <a href="lessons.html">Linear Lessons (1–3)</a> to unlock assessments in order.</p>
+      <h2>Your Assessment Status</h2>
+      <p id="assessment-gate-status" class="muted">Checking your progress...</p>
+      <div class="grid-3" id="assessment-cards"></div>
     </section>
 
     <section class="card">
-      <h3>Assessment 1 — IPA Symbol &amp; Vowel Discrimination Quiz (Knowledge Modality)</h3>
-      <p>Match Italian pure vowel IPA symbols to vowel qualities and spot diphthong glides (target: &ge;85% accuracy).</p>
-      <div class="media-placeholder">Placeholder Slot: Attach printable/interactive quiz PDF or LMS link here (<code>assets/docs/assessment1-quiz.pdf</code>).</div>
-    </section>
-
-    <section class="card">
-      <h3>Assessment 2 — Short Vocal Phrase Performance (Performance Modality)</h3>
-      <p>Perform a 4- to 8-measure Italian vocal phrase evaluated via a 4-level analytic rubric (vowel purity, intonation, consonant clarity, legato).</p>
-      <div class="media-placeholder">Placeholder Slot: Attach performance rubric &amp; recording instructions here (<code>assets/docs/assessment2-performance-rubric.pdf</code>).</div>
-    </section>
-
-    <section class="card">
-      <h3>Assessment 3 — Annotated Diction &amp; IPA Score Markup (Analytical Modality)</h3>
-      <p>Transcribe a short Italian vocal text into IPA (distinguishing <span class="ipa">[e]</span>/<span class="ipa">[ɛ]</span> and <span class="ipa">[o]</span>/<span class="ipa">[ɔ]</span>) and annotate breath, phrasing, and diction on the score.</p>
-      <div class="media-placeholder">Placeholder Slot: Attach score excerpt &amp; markup rubric here (<code>assets/docs/assessment3-markup-rubric.pdf</code>).</div>
+      <h2>Assessment 2: 4-Level Analytic Performance Rubric</h2>
+      <p class="muted">Used to evaluate your 4- to 8-measure performance of <em>Caro mio ben</em>.</p>
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>4 &mdash; Exemplary</th>
+            <th>3 &mdash; Proficient</th>
+            <th>2 &mdash; Developing</th>
+            <th>1 &mdash; Beginning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vowel Purity</strong></td>
+            <td>Consistent pure monophthongs; zero English glides</td>
+            <td>Mostly pure vowels; rare slight glide</td>
+            <td>Noticeable English off-glides on [e]/[o]</td>
+            <td>Frequent vowel distortion or diphthongs</td>
+          </tr>
+          <tr>
+            <td><strong>Consonant Agility</strong></td>
+            <td>Crisp, agile dental consonants; balanced onsets</td>
+            <td>Clear consonants with minor jaw tension</td>
+            <td>Choppy consonants or hard glottal attacks</td>
+            <td>Sluggish, unclear, or jaw-locked articulation</td>
+          </tr>
+          <tr>
+            <td><strong>Legato &amp; Breath</strong></td>
+            <td>Unbroken vowel line; intentional phrase breaths</td>
+            <td>Mostly connected line; well-placed breaths</td>
+            <td>Occasional mid-phrase breath breaks</td>
+            <td>Disconnected syllables; unplanned gasps</td>
+          </tr>
+          <tr>
+            <td><strong>Pitch &amp; Rhythm</strong></td>
+            <td>Secure intonation and steady rhythmic pulse</td>
+            <td>Minor pitch/rhythm slips that self-correct</td>
+            <td>Inconsistent intonation or rhythmic rush</td>
+            <td>Unsteady pitch and rhythm throughout</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </main>
 
   <footer>
-    <div class="container">Kobe B. Stephens &bull; Towson University MUSC 552 &bull; 2026</div>
+    <div class="container">Kobe B. Stephens &bull; Towson University MUSC 552 Final Project &bull; 2026</div>
   </footer>
 
   <script src="app.js"></script>

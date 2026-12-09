@@ -1,4 +1,3 @@
-<!-- resources.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,13 +9,13 @@
 <body>
   <header>
     <div class="container">
-      <h1>Resources, Graphics, Audio Slots &amp; Citations</h1>
-      <p>Rule-of-2 Media, Visual Assets, External Links &amp; Works Cited &bull; MUSC 552</p>
+      <h1>Resources, Soundboard &amp; Citations</h1>
+      <p>Interactive Vowel Audio, Custom Diagrams, Practice Tracks &amp; Works Cited</p>
       <nav aria-label="Primary Navigation">
         <a href="index.html">Final</a>
-        <a href="lessons.html">Linear Lessons (1–3)</a>
+        <a href="lessons.html">Lessons (Days 1–3)</a>
         <a href="assessments.html">Assessments</a>
-        <a href="resources.html" class="active">Resources &amp; Citations</a>
+        <a href="resources.html" class="active">Resources</a>
         <a href="about.html">About Me</a>
       </nav>
     </div>
@@ -24,70 +23,88 @@
 
   <main class="container">
     <section class="card">
-      <h2>Custom Graphics &amp; Score Excerpt Slots (4+ Required)</h2>
+      <h2>Quick-Reference Italian Vowel Soundboard</h2>
+      <p class="muted">Click any IPA symbol to hear an open-source phonetic model and see its cue in <em>Caro mio ben</em>.</p>
+      <div id="soundboard-keys" class="ipa-keys"></div>
+      <div id="soundboard-display" class="activity-box"></div>
+    </section>
+
+    <section class="card">
+      <h2>Custom Pedagogical Graphics (4+)</h2>
       <div class="grid-2">
         <div class="graphic-card">
-          <strong>Graphic 1: The 7 Italian Pure Vowels Chart</strong>
+          <strong>1. The 7 Italian Pure Vowels Trapezoid</strong>
           <img src="./assets/italian-vowel-trapezoid.jpeg" alt="The 7 Italian Pure Vowels singer guide chart" />
-          <a class="btn btn-outline" href="./assets/italian-vowel-trapezoid.jpeg" download>Download Image</a>
+          <a class="btn btn-outline btn-sm" href="./assets/italian-vowel-trapezoid.jpeg" download>Download Chart</a>
         </div>
         <div class="graphic-card">
-          <strong>Graphic 2: Vocal Tract Posture for Italian [a]</strong>
+          <strong>2. Vocal Tract Posture for Italian [a]</strong>
           <img src="./assets/vocal-tract-a.jpeg" alt="Vocal tract posture diagram comparing healthy and tense production" />
-          <a class="btn btn-outline" href="./assets/vocal-tract-a.jpeg" download>Download Image</a>
+          <a class="btn btn-outline btn-sm" href="./assets/vocal-tract-a.jpeg" download>Download Diagram</a>
         </div>
         <div class="graphic-card">
-          <strong>Graphic 3: MuseScore Excerpt (Clean Student Score Slot)</strong>
-          <div class="media-placeholder">Placeholder Slot: Insert <code>assets/graphics/musescore-clean.png</code></div>
+          <strong>3. MuseScore Excerpt: Clean Student Score</strong>
+          <div class="media-box">
+            <p class="muted" style="margin:0;">Export your clean 4&ndash;8 measure <em>Caro mio ben</em> excerpt from MuseScore and save as <code>assets/graphics/musescore-clean.png</code>.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="./assets/graphics/musescore-clean.png" download>Download Clean Score</a>
         </div>
         <div class="graphic-card">
-          <strong>Graphic 4: MuseScore Excerpt (Annotated Diction Key Slot)</strong>
-          <div class="media-placeholder">Placeholder Slot: Insert <code>assets/graphics/musescore-key.png</code></div>
+          <strong>4. MuseScore Excerpt: Annotated Diction Key</strong>
+          <div class="media-box">
+            <p class="muted" style="margin:0;">Export your IPA- and breath-marked <em>Caro mio ben</em> key from MuseScore and save as <code>assets/graphics/musescore-key.png</code>.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="./assets/graphics/musescore-key.png" download>Download Annotated Key</a>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Audio Practice &amp; Contrast Slots (Rule of 2: Embed + Download)</h2>
+      <h2>Rule-of-2 Audio Practice &amp; Contrast Files (4+)</h2>
+      <p class="muted">Each audio track is provided in an embedded player and as a direct download.</p>
       <div class="grid-2">
-        <div class="media-placeholder">
-          <strong>Audio 1: Pure Vowels vs. English Diphthongs</strong>
+        <div class="media-box">
+          <strong>Audio 1: Pure Italian Vowels vs. English Glides</strong>
           <audio controls preload="none"><source src="./assets/audio/audio1-contrast.mp3" type="audio/mpeg" /></audio>
-          <div class="rule-2-links"><a class="btn btn-outline" href="./assets/audio/audio1-contrast.mp3" download>Download MP3</a></div>
+          <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio1-contrast.mp3" download>Download MP3</a></div>
         </div>
-        <div class="media-placeholder">
+        <div class="media-box">
           <strong>Audio 2: Open vs. Closed Mid Vowels ([e]/[ɛ], [o]/[ɔ])</strong>
           <audio controls preload="none"><source src="./assets/audio/audio2-open-closed.mp3" type="audio/mpeg" /></audio>
-          <div class="rule-2-links"><a class="btn btn-outline" href="./assets/audio/audio2-open-closed.mp3" download>Download MP3</a></div>
+          <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio2-open-closed.mp3" download>Download MP3</a></div>
         </div>
-        <div class="media-placeholder">
-          <strong>Audio 3: Excerpt Vocal Demonstration</strong>
+        <div class="media-box">
+          <strong>Audio 3: <em>Caro mio ben</em> Vocal Demonstration</strong>
           <audio controls preload="none"><source src="./assets/audio/audio3-vocal-model.mp3" type="audio/mpeg" /></audio>
-          <div class="rule-2-links"><a class="btn btn-outline" href="./assets/audio/audio3-vocal-model.mp3" download>Download MP3</a></div>
+          <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio3-vocal-model.mp3" download>Download MP3</a></div>
         </div>
-        <div class="media-placeholder">
-          <strong>Audio 4: Piano Accompaniment Practice Track</strong>
+        <div class="media-box">
+          <strong>Audio 4: <em>Caro mio ben</em> Piano Accompaniment Track</strong>
           <audio controls preload="none"><source src="./assets/audio/audio4-piano-track.mp3" type="audio/mpeg" /></audio>
-          <div class="rule-2-links"><a class="btn btn-outline" href="./assets/audio/audio4-piano-track.mp3" download>Download MP3</a></div>
+          <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio4-piano-track.mp3" download>Download MP3</a></div>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Curated External Reference Links &amp; Works Cited</h2>
+      <h2>External Diction Links &amp; Works Cited</h2>
       <ul>
         <li>Cheek, Timothy, and Anna Toccafondi. <em>Perfect Italian Diction for Singers: An Authoritative Guide</em>. Rowman &amp; Littlefield, 2022.</li>
-        <li>Ewell, Terry B. "Unit 9: Final Comments on Online Instruction/Final Assignments." <em>MUSC 552</em>, Towson University, <a href="https://terryewell.com/m552/u9.html" target="_blank" rel="noopener">https://terryewell.com/m552/u9.html</a>. Accessed 2 Dec. 2026.</li>
-        <li>International Phonetic Association. "IPA Chart." <a href="https://www.internationalphoneticassociation.org/content/ipa-chart" target="_blank" rel="noopener">https://www.internationalphoneticassociation.org/content/ipa-chart</a>. Accessed 8 Dec. 2026.</li>
+        <li>Ewell, Terry B. &ldquo;Unit 9: Final Comments on Online Instruction/Final Assignments.&rdquo; <em>MUSC 552</em>, Towson University, <a href="https://terryewell.com/m552/u9.html" target="_blank" rel="noopener">https://terryewell.com/m552/u9.html</a>. Accessed 2 Dec. 2026.</li>
+        <li>International Phonetic Association. &ldquo;IPA Chart.&rdquo; <a href="https://www.internationalphoneticassociation.org/content/ipa-chart" target="_blank" rel="noopener">https://www.internationalphoneticassociation.org/content/ipa-chart</a>. Accessed 8 Dec. 2026.</li>
+        <li>IPASource. &ldquo;Italian Lyric Diction and Translations.&rdquo; <a href="https://www.ipasource.com/" target="_blank" rel="noopener">https://www.ipasource.com/</a>. Accessed 8 Dec. 2026.</li>
         <li>Scearce, Leda. <em>Diction in Context: Singing in English, Italian, German, and French</em>. Plural Publishing, 2020.</li>
-        <li>SingersBabel. "SingersBabel Library: Lyric Diction and IPA Guides." Berkshire Choral International, <a href="https://www.singersbabel.com/" target="_blank" rel="noopener">https://www.singersbabel.com/</a>. Accessed 2 Dec. 2026.</li>
-        <li>University of North Texas College of Music. "Diction Resources for Singers." <em>UNT Voice Area</em>, <a href="https://music.unt.edu/voice/handbook/diction/singers.html" target="_blank" rel="noopener">https://music.unt.edu/voice/handbook/diction/singers.html</a>. Accessed 2 Dec. 2026.</li>
+        <li>SingersBabel. &ldquo;SingersBabel Library: Lyric Diction and IPA Guides.&rdquo; Berkshire Choral International, <a href="https://www.singersbabel.com/" target="_blank" rel="noopener">https://www.singersbabel.com/</a>. Accessed 2 Dec. 2026.</li>
+        <li>University of North Texas College of Music. &ldquo;Diction Resources for Singers.&rdquo; <em>UNT Voice Area</em>, <a href="https://music.unt.edu/voice/handbook/diction/singers.html" target="_blank" rel="noopener">https://music.unt.edu/voice/handbook/diction/singers.html</a>. Accessed 2 Dec. 2026.</li>
+        <li>Wikimedia Commons. &ldquo;IPA Vowel Recordings (CC BY-SA / Public Domain).&rdquo; <a href="https://commons.wikimedia.org/wiki/Category:Audio_files_of_vowels" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/Category:Audio_files_of_vowels</a>. Accessed 8 Dec. 2026.</li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <div class="container">Kobe B. Stephens &bull; Towson University MUSC 552 &bull; 2026</div>
+    <div class="container">Kobe B. Stephens &bull; Towson University MUSC 552 Final Project &bull; 2026</div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

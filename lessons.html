@@ -3,43 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linear Lessons | IPA Lyric Diction Module</title>
+  <title>Lessons | IPA Lyric Diction Module</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header>
     <div class="container">
-      <h1>Sequential Lessons (Video &rarr; Assignment &rarr; Video &rarr; Assignment &rarr; Assessment)</h1>
-      <p>Complete each step in order to unlock the next part of the module.</p>
+      <h1>Guided Rehearsal Module (Days 1&ndash;3)</h1>
+      <p>One step at a time &bull; Complete each step to unlock the next</p>
       <nav aria-label="Primary Navigation">
         <a href="index.html">Final</a>
-        <a href="lessons.html" class="active">Linear Lessons (1–3)</a>
+        <a href="lessons.html" class="active">Lessons (Days 1–3)</a>
         <a href="assessments.html">Assessments</a>
-        <a href="resources.html">Resources &amp; Citations</a>
+        <a href="resources.html">Resources</a>
         <a href="about.html">About Me</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-        <strong id="progress-summary">Linear Progress: 0 of 15 steps completed (0%)</strong>
-        <button type="button" class="btn btn-outline" id="reset-progress-btn">Reset Progress</button>
+  <main class="container-narrow">
+    <div class="focus-topbar">
+      <div class="day-tabs" id="day-tabs"></div>
+      <div class="step-dots">
+        <div class="dots-row" id="step-dots"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="reset-progress-btn">Reset Progress</button>
       </div>
-      <div class="progress-bar-wrap">
-        <div class="progress-bar-fill" id="progress-fill"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
       </div>
-    </section>
+      <div class="muted" id="progress-summary" style="margin-top: 0.45rem; font-size: 0.82rem;"></div>
+    </div>
 
-    <section class="card">
-      <h2>Step-by-Step Module Sequence (Lessons 1–3)</h2>
-      <div id="linear-course-container"></div>
-    </section>
+    <section id="focus-stage" class="focus-card" aria-live="polite"></section>
   </main>
 
   <footer>
-    <div class="container">Kobe B. Stephens &bull; Towson University MUSC 552 &bull; 2026</div>
+    <div class="container">Kobe B. Stephens &bull; Towson University MUSC 552 Final Project &bull; 2026</div>
   </footer>
 
   <script src="app.js"></script>
