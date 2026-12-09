@@ -1,6 +1,7 @@
 (function () {
-  const STORAGE_KEY = "musc552_focus_caro_v7";
-  const STATE_KEY = "musc552_focus_view_v7";
+  const STORAGE_KEY = "musc552_focus_caro_v8";
+  const STATE_KEY = "musc552_focus_view_v8";
+  const PORTFOLIO_KEY = "musc552_portfolio_v8";
   const SEVEN_VOWELS = ["[i]", "[e]", "[ɛ]", "[a]", "[ɔ]", "[o]", "[u]"];
 
   const SCRIPTS = {
@@ -39,7 +40,7 @@
       inSong: "caro, almen, senza, languisce",
       tip: "Drop the jaw vertically without pulling the tongue root back into the throat.",
       localAudio: "./assets/audio/vowel-a.mp3",
-      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Open_front_unrounded_vowel.ogg/Open_front_unrounded_vowel.ogg.mp3"
+      fallbackAudio: "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Open_front_unrounded_vowel.ogg/Open-front_unrounded_vowel.ogg.mp3".replace("Open-front", "Open_front")
     },
     "[ɔ]": {
       name: "Open-Mid Back Rounded",
@@ -87,11 +88,11 @@
       id: "d1-s2",
       day: 1,
       shortLabel: "Ear & Mirror",
-      kicker: "Day 1 • Step 2 of 5 (~15 min) • Interactive + Teacher Submission",
+      kicker: "Day 1 • Step 2 of 5 (~15 min) • Immediate Check + Saved Written Audit",
       kind: "earMirror",
-      title: "Ear-Test & Mirror Self-Audit Lab (Submission 1)",
+      title: "Ear-Test & Mirror Self-Audit Lab",
       instructions:
-        "Train your ear on the 7 pure vowels, check your posture in a mirror against the vocal tract guide, and generate your Mirror Self-Audit to submit to your instructor."
+        "Train your ear on the 7 pure vowels, check your posture in a mirror against the vocal tract guide, and complete the Mirror Self-Audit. Your written reflection is automatically saved to your Final Grading Packet for your instructor."
     },
     {
       id: "d1-s3",
@@ -110,15 +111,17 @@
       id: "d1-s4",
       day: 1,
       shortLabel: "IPA Drill",
-      kicker: "Day 1 • Step 4 of 5 (~15 min) • 10-Word Drill",
+      kicker: "Day 1 • Step 4 of 5 (~15 min) • Auto-Graded 10-Word Drill",
       kind: "ipaDrill",
+      portfolioKey: "d1_drill",
       title: "7-Button IPA Vowel Drill: Spot the Pure Vowel (10 Words)",
       instructions:
-        "Look at each Italian word (from Caro mio ben plus 3 new transfer words) and pick the matching symbol from the 7 fixed IPA buttons below. You'll get immediate feedback after every question. Score at least 8/10 to unlock Assessment 1.",
+        "Look at each Italian word (from Caro mio ben plus 3 transfer words) and pick the matching symbol from the 7 fixed IPA buttons below. You'll receive immediate feedback after every question. Score at least 8/10 to unlock Assessment 1.",
       showChartToggle: true,
       minCorrect: 8,
       questions: [
         {
+          wordPlain: "caro (a)",
           wordHtml: `c<span class="hl">a</span>ro`,
           question: "Which pure Italian IPA symbol matches the highlighted open vowel in 'caro' (dear)?",
           expected: "[a]",
@@ -126,6 +129,7 @@
           wrongFeedback: "In 'caro', the highlighted vowel is pure low [a] (like 'ah' in father), with a released vertical jaw."
         },
         {
+          wordPlain: "mio (i)",
           wordHtml: `m<span class="hl">i</span>o`,
           question: "Which high front unrounded IPA symbol matches the highlighted vowel in 'mio' (my)?",
           expected: "[i]",
@@ -133,6 +137,7 @@
           wrongFeedback: "In 'mio', the stressed 'i' is high front unrounded [i] (like 'see')."
         },
         {
+          wordPlain: "ben (e)",
           wordHtml: `b<span class="hl">e</span>n`,
           question: "In 'Caro mio ben', is the stressed vowel in 'ben' open or closed? Pick its exact IPA symbol.",
           expected: "[ɛ]",
@@ -140,6 +145,7 @@
           wrongFeedback: "In 'ben', the stressed vowel is open-mid front unrounded [ɛ] (like 'eh' in 'bet'), not closed [e]."
         },
         {
+          wordPlain: "credimi (e)",
           wordHtml: `cr<span class="hl">e</span>dimi`,
           question: "Which closed-mid vowel symbol belongs on the stressed syllable of 'credimi' (believe me)?",
           expected: "[e]",
@@ -147,6 +153,7 @@
           wrongFeedback: "In 'credimi', the stressed 'e' is close-mid [e]—a pure steady vowel with no English off-glide."
         },
         {
+          wordPlain: "cor (o)",
           wordHtml: `c<span class="hl">o</span>r`,
           question: "Which rounded open-mid vowel symbol matches 'cor' (heart) at the end of the phrase?",
           expected: "[ɔ]",
@@ -154,6 +161,7 @@
           wrongFeedback: "In 'cor', the vowel is open-mid back rounded [ɔ] (open 'aw'), not closed [o]."
         },
         {
+          wordPlain: "caro (final o)",
           wordHtml: `car<span class="hl">o</span>`,
           question: "Unstressed final 'o' in Italian is always closed. Which IPA symbol matches the final vowel of 'caro'?",
           expected: "[o]",
@@ -161,6 +169,7 @@
           wrongFeedback: "Unstressed final 'o' in Italian is always pure close-mid [o] (rounded lips, no glide)."
         },
         {
+          wordPlain: "luce (u)",
           wordHtml: `l<span class="hl">u</span>ce`,
           question: "Transfer word: Which high back rounded IPA symbol matches the highlighted vowel in 'luce' (light)?",
           expected: "[u]",
@@ -168,6 +177,7 @@
           wrongFeedback: "In 'luce', the 'u' is high back rounded [u] (like 'too')."
         },
         {
+          wordPlain: "sera (e)",
           wordHtml: `s<span class="hl">e</span>ra`,
           question: "Transfer word: 'sera' (evening) uses a pure closed 'e'. Which IPA symbol matches it?",
           expected: "[e]",
@@ -175,6 +185,7 @@
           wrongFeedback: "'sera' uses close-mid [e], not open [ɛ]."
         },
         {
+          wordPlain: "bello (e)",
           wordHtml: `b<span class="hl">e</span>llo`,
           question: "Transfer word: 'bello' (beautiful) uses an open 'e' before the double 'l'. Which IPA symbol matches?",
           expected: "[ɛ]",
@@ -182,6 +193,7 @@
           wrongFeedback: "In 'bello', the stressed 'e' is open-mid [ɛ] (like 'bet')."
         },
         {
+          wordPlain: "tu (u)",
           wordHtml: `t<span class="hl">u</span>`,
           question: "Transfer word: Which pure high back rounded symbol matches 'tu' (you), avoiding English [ju]?",
           expected: "[u]",
@@ -194,11 +206,11 @@
       id: "d1-s5",
       day: 1,
       shortLabel: "Assessment 1",
-      kicker: "Day 1 • Step 5 of 5 (~20 min) • Assessment 1 (2 Parts)",
+      kicker: "Day 1 • Step 5 of 5 (~20 min) • Assessment 1 (Auto-Graded + Instructor-Graded)",
       kind: "audioMatch",
       title: "Assessment 1: 7-Part Audio-to-IPA Matching & Diphthong-Fix Transfer",
       instructions:
-        "Part A: Listen to all 7 shuffled pure vowel sound clips and match each one to its IPA symbol (≥6/7 required). Part B: Write concise diphthong-fix explanations for 3 Italian words to submit to your instructor.",
+        "Part A (Auto-Graded with immediate feedback): Match all 7 shuffled pure vowel sound clips to their IPA symbols (≥6/7 required). Part B (Instructor-Graded): Write concise diphthong-fix explanations for 3 Italian words—saved automatically to your Final Grading Packet.",
       minCorrect: 6
     },
 
@@ -218,11 +230,11 @@
       id: "d2-s2",
       day: 2,
       shortLabel: "Vocal Coach",
-      kicker: "Day 2 • Step 2 of 5 (~15 min) • Diagnostics + Audio Submission",
+      kicker: "Day 2 • Step 2 of 5 (~15 min) • Auto-Graded Cases + Saved Audio Log",
       kind: "vocalCoach",
-      title: "Be the Vocal Coach & 30-Second Spoken-Rhythm Submission",
+      title: "Be the Vocal Coach & 30-Second Spoken-Rhythm Check",
       instructions:
-        "Part A: Diagnose 4 real rehearsal habits on 'Caro mio ben'. Part B: Record a 30-second spoken-rhythm audio clip of mm. 5–13 (crisp dental consonants, zero glottal slams) and log your submission using the rubric below.",
+        "Part A (Immediate feedback): Diagnose 4 real rehearsal habits on 'Caro mio ben'. Part B (Instructor-Graded): Write your coaching cue and log your 30-second spoken-rhythm audio link—saved automatically to your Final Grading Packet.",
       cases: [
         {
           id: "c1",
@@ -285,7 +297,7 @@
       id: "d2-s4",
       day: 2,
       shortLabel: "Breath & Elision",
-      kicker: "Day 2 • Step 4 of 5 (~15 min) • Interactive Score Lab",
+      kicker: "Day 2 • Step 4 of 5 (~15 min) • Auto-Graded Interactive Score Lab",
       kind: "breath",
       title: "Breath-Mark & Italian Elision Mapper: Caro mio ben",
       instructions:
@@ -297,11 +309,11 @@
       id: "d2-s5",
       day: 2,
       shortLabel: "Assessment 2",
-      kicker: "Day 2 • Step 5 of 5 (~25 min) • Assessment 2 (Performance + Self-Evaluation)",
+      kicker: "Day 2 • Step 5 of 5 (~25 min) • Assessment 2 (Instructor-Graded Performance)",
       kind: "performance",
       title: "Assessment 2: Short Vocal Phrase Performance & Self-Assessment Scorecard",
       instructions:
-        "Rehearse and record (or prepare for class) measures 5–13 of 'Caro mio ben' using the clean score and practice tracks below. Rate your own performance on the 4-level rubric, write one concrete revision goal, and submit your recording link or in-class date to unlock Day 3."
+        "Rehearse and record (or prepare for class) measures 5–13 of 'Caro mio ben'. Rate yourself on the 4-level rubric, write one concrete revision goal, and log your recording link—everything is saved automatically to your Final Grading Packet."
     },
 
     // ================= DAY 3 =================
@@ -320,15 +332,17 @@
       id: "d3-s2",
       day: 3,
       shortLabel: "IPA Drill 2",
-      kicker: "Day 3 • Step 2 of 5 (~15 min) • 8-Question Rule & Transfer Drill",
+      kicker: "Day 3 • Step 2 of 5 (~15 min) • Auto-Graded 8-Question Rule Drill",
       kind: "ipaDrill",
+      portfolioKey: "d3_drill",
       title: "Open vs. Closed Mid Vowels & The Unstressed Rule (8 Questions)",
       instructions:
-        "Before revealing the annotated score key, apply both the open/closed mid-vowel distinctions and the Italian Unstressed Rule (unstressed e/o are ALWAYS closed!) across Caro mio ben and 3 new repertoire words. Score ≥6/8 to continue.",
+        "Before revealing the annotated score key, apply both open/closed mid-vowel distinctions and the Italian Unstressed Rule across Caro mio ben and 3 transfer words. Score ≥6/8 to continue.",
       showChartToggle: false,
       minCorrect: 6,
       questions: [
         {
+          wordPlain: "credimi (stressed e)",
           wordHtml: `cr<span class="hl">e</span>dimi`,
           question: "Which IPA symbol belongs on the stressed vowel of 'credimi'?",
           expected: "[e]",
@@ -336,6 +350,7 @@
           wrongFeedback: "In 'credimi', the stressed vowel is close-mid [e] (closed, not open [ɛ])."
         },
         {
+          wordPlain: "almen (stressed e)",
           wordHtml: `alm<span class="hl">e</span>n`,
           question: "In 'almen' (short for 'almeno'), which IPA symbol matches the stressed 'e'?",
           expected: "[ɛ]",
@@ -343,6 +358,7 @@
           wrongFeedback: "In 'almen', the stressed 'e' is open-mid [ɛ] (like 'ben')."
         },
         {
+          wordPlain: "senza (stressed e)",
           wordHtml: `s<span class="hl">e</span>nza`,
           question: "Which IPA symbol matches the stressed vowel in 'senza' (without)?",
           expected: "[ɛ]",
@@ -350,6 +366,7 @@
           wrongFeedback: "'senza' uses open-mid [ɛ] (like 'eh' in 'bet')."
         },
         {
+          wordPlain: "te (stressed e)",
           wordHtml: `t<span class="hl">e</span>`,
           question: "Is the stressed pronoun 'te' (you) open or closed? Pick its exact IPA symbol.",
           expected: "[e]",
@@ -357,6 +374,7 @@
           wrongFeedback: "Italian 'te' is always pure close-mid [e] (closed, not open [ɛ])."
         },
         {
+          wordPlain: "languisce (unstressed e)",
           wordHtml: `languisc<span class="hl">e</span>`,
           question: "Unstressed Rule check: The final 'e' in 'languisce' is UNSTRESSED. Which IPA symbol must it be?",
           expected: "[e]",
@@ -364,6 +382,7 @@
           wrongFeedback: "Remember the Unstressed Rule from Video 3A: unstressed 'e' in Italian is ALWAYS closed [e]."
         },
         {
+          wordPlain: "amore (stressed o)",
           wordHtml: `am<span class="hl">o</span>re`,
           question: "Transfer word: In 'amore' (love), the stressed 'o' is pure and closed. Which IPA symbol matches?",
           expected: "[o]",
@@ -371,6 +390,7 @@
           wrongFeedback: "In 'amore', the stressed 'o' is close-mid [o] (closed, not open [ɔ])."
         },
         {
+          wordPlain: "notte (stressed o)",
           wordHtml: `n<span class="hl">o</span>tte`,
           question: "Transfer word: In 'notte' (night), the stressed 'o' is open before the double 't'. Pick its symbol.",
           expected: "[ɔ]",
@@ -378,6 +398,7 @@
           wrongFeedback: "In 'notte', the stressed 'o' is open-mid back rounded [ɔ]."
         },
         {
+          wordPlain: "cielo (unstressed o)",
           wordHtml: `ciel<span class="hl">o</span>`,
           question: "Unstressed Rule check: The final 'o' in 'cielo' (sky) is UNSTRESSED. Which IPA symbol must it be?",
           expected: "[o]",
@@ -401,21 +422,21 @@
       id: "d3-s4",
       day: 3,
       shortLabel: "Run-Through",
-      kicker: "Day 3 • Step 4 of 5 (~15 min) • Annotated Key + 3-Stage Lab",
+      kicker: "Day 3 • Step 4 of 5 (~15 min) • Annotated Key + Saved Reflection",
       kind: "runThrough",
       title: "Guided 3-Stage Speak-to-Sing Rehearsal Lab (Annotated Key)",
       instructions:
-        "Compare your earlier work against the official annotated IPA & legato score key below. Use the 60-second timer and piano track to complete all three stages, then log which measure improved the most."
+        "Compare your earlier work against the official annotated IPA & legato score key below. Complete all three rehearsal stages with the timer and piano track, then log which measure improved the most."
     },
     {
       id: "d3-s5",
       day: 3,
       shortLabel: "Assessment 3",
-      kicker: "Day 3 • Step 5 of 5 (~25 min) • Assessment 3 (Analytical Submission)",
+      kicker: "Day 3 • Step 5 of 5 (~25 min) • Final Markup & Master Grading Packet",
       kind: "markup",
-      title: "Assessment 3: Annotated Diction & IPA Score Markup Submission",
+      title: "Assessment 3: Annotated Score Markup & Module Completion Certificate",
       instructions:
-        "Complete your final IPA transcription and vocal pedagogy score annotations for 'Caro mio ben' (mm. 5–13). Review the 4-level rubric, generate your formatted submission sheet, and copy or download the .txt file to submit to your instructor."
+        "Complete your final IPA transcription and vocal pedagogy annotations for 'Caro mio ben' (mm. 5–13). Once submitted, your Master Completion Certificate & Instructor Grading Packet—compiling every score and written response across all 3 days—will unlock below for download."
     }
   ];
 
@@ -434,6 +455,432 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
     } catch {}
+  }
+
+  function loadPortfolio() {
+    try {
+      return JSON.parse(localStorage.getItem(PORTFOLIO_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function savePortfolioPatch(patch) {
+    const p = loadPortfolio();
+    Object.assign(p, patch);
+    try {
+      localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(p));
+    } catch {}
+    return p;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function makeVerificationCode(name, completedCount, autoScore) {
+    const raw = `${(name || "STUDENT").toUpperCase()}|${completedCount}|${autoScore}|MUSC552`;
+    let hash = 5381;
+    for (let i = 0; i < raw.length; i++) {
+      hash = ((hash << 5) + hash + raw.charCodeAt(i)) >>> 0;
+    }
+    return `MUSC552-${hash.toString(16).toUpperCase().slice(0, 6)}-${completedCount}OF${STEPS.length}`;
+  }
+
+  function computeAutoSummary(portfolio) {
+    const items = [
+      {
+        label: "Day 1, Step 2A — Ear Discrimination Check",
+        score: portfolio.d1_earCheck ? portfolio.d1_earCheck.score : 0,
+        max: 2,
+        missed: []
+      },
+      {
+        label: "Day 1, Step 4 — 10-Word 7-Button IPA Vowel Drill",
+        score: portfolio.d1_drill ? portfolio.d1_drill.score : 0,
+        max: 10,
+        missed: portfolio.d1_drill ? portfolio.d1_drill.missed || [] : []
+      },
+      {
+        label: "Day 1, Step 5A — Assessment 1: 7-Part Audio-to-IPA Match",
+        score: portfolio.d1_audioMatch ? portfolio.d1_audioMatch.score : 0,
+        max: 7,
+        missed: portfolio.d1_audioMatch ? portfolio.d1_audioMatch.missed || [] : []
+      },
+      {
+        label: "Day 2, Step 2A — 4 Studio Rehearsal Diagnostics",
+        score: portfolio.d2_coachDiag ? portfolio.d2_coachDiag.score : 0,
+        max: 4,
+        missed: []
+      },
+      {
+        label: "Day 2, Step 4 — Breath-Mark & Italian Elision Mapper",
+        score: portfolio.d2_breathElision ? portfolio.d2_breathElision.score : 0,
+        max: 4,
+        missed: []
+      },
+      {
+        label: "Day 3, Step 2 — 8-Question Open/Closed & Unstressed Drill",
+        score: portfolio.d3_drill ? portfolio.d3_drill.score : 0,
+        max: 8,
+        missed: portfolio.d3_drill ? portfolio.d3_drill.missed || [] : []
+      }
+    ];
+    const earned = items.reduce((acc, it) => acc + it.score, 0);
+    const possible = items.reduce((acc, it) => acc + it.max, 0);
+    const pct = possible > 0 ? Math.round((earned / possible) * 100) : 0;
+    return { items, earned, possible, pct };
+  }
+
+  function buildPlainTextPacket() {
+    const p = loadPortfolio();
+    const doneSet = loadDone();
+    const completedCount = STEPS.filter((s) => doneSet.has(s.id)).length;
+    const studentName = (p.studentName || "").trim() || "Student Name Not Entered";
+    const dateStr = p.completedAt || new Date().toLocaleString();
+    const auto = computeAutoSummary(p);
+    const code = makeVerificationCode(studentName, completedCount, auto.earned);
+
+    const lines = [
+      "======================================================================",
+      "  CERTIFICATE OF COMPLETION & INSTRUCTOR GRADING PACKET",
+      "  MUSC 552: IPA Lyric Diction & Pure Vowels (Anchor: Caro mio ben)",
+      "======================================================================",
+      `Student Name:      ${studentName}`,
+      `Date Certified:    ${dateStr}`,
+      `Steps Completed:   ${completedCount} / ${STEPS.length} (${Math.round((completedCount / STEPS.length) * 100)}%)`,
+      `Verification Code: ${code}`,
+      "",
+      "----------------------------------------------------------------------",
+      `SECTION 1: AUTO-GRADED SCORES (IMMEDIATE-FEEDBACK ACTIVITIES)`,
+      `TOTAL AUTO-GRADED: ${auto.earned} / ${auto.possible} pts (${auto.pct}%)`,
+      "----------------------------------------------------------------------"
+    ];
+
+    auto.items.forEach((it) => {
+      const missStr = it.missed.length ? `  [Missed: ${it.missed.join(", ")}]` : "  [No misses]";
+      lines.push(`• ${it.label}: ${it.score} / ${it.max}${it.max >= 7 ? missStr : ""}`);
+    });
+
+    lines.push(
+      "",
+      "----------------------------------------------------------------------",
+      "SECTION 2: INSTRUCTOR-GRADED WRITTEN & AUDIO SUBMISSIONS (53 PTS)",
+      "----------------------------------------------------------------------",
+      "",
+      "1) DAY 1, STEP 2B — MIRROR SELF-AUDIT REFLECTION  [Instructor Score: ___ / 9]",
+      `   Trickiest Vowel: ${p.d1_mirrorAudit ? p.d1_mirrorAudit.vowel : "(not recorded)"}`,
+      `   Physical Habit & Fix: ${p.d1_mirrorAudit ? p.d1_mirrorAudit.note : "(not recorded)"}`,
+      "",
+      "2) DAY 1, STEP 5B — ASSESSMENT 1: 3-WORD DIPHTHONG-FIX TRANSFER  [Instructor Score: ___ / 3]",
+      `   a) caro (final 'o'):       ${p.d1_diphthongFix ? p.d1_diphthongFix.caro : "(not recorded)"}`,
+      `   b) credimi (stressed 'e'): ${p.d1_diphthongFix ? p.d1_diphthongFix.credimi : "(not recorded)"}`,
+      `   c) tu ('u'):               ${p.d1_diphthongFix ? p.d1_diphthongFix.tu : "(not recorded)"}`,
+      "",
+      "3) DAY 2, STEP 2B — VOCAL COACH CUE & 30s SPOKEN-RHYTHM AUDIO  [Instructor Score: ___ / 9]",
+      `   Choir Coaching Cue:   ${p.d2_spokenRhythm ? p.d2_spokenRhythm.cue : "(not recorded)"}`,
+      `   Audio Link / Format:  ${p.d2_spokenRhythm ? p.d2_spokenRhythm.link : "(not recorded)"}`,
+      "",
+      "4) DAY 2, STEP 5 — ASSESSMENT 2: PERFORMANCE & SELF-SCORECARD  [Instructor Score: ___ / 16]",
+      `   Recording Link / Format: ${p.d2_performance ? p.d2_performance.link : "(not recorded)"}`,
+      p.d2_performance
+        ? `   Student Self-Ratings: Vowel Purity ${p.d2_performance.s1}/4 | Consonants ${p.d2_performance.s2}/4 | Legato & Breath ${p.d2_performance.s3}/4 | Pitch & Rhythm ${p.d2_performance.s4}/4 (Self-Total: ${p.d2_performance.total}/16)`
+        : "   Student Self-Ratings: (not recorded)",
+      `   Revision Goal:           ${p.d2_performance ? p.d2_performance.goal : "(not recorded)"}`,
+      "",
+      "5) DAY 3, STEP 4 — 3-STAGE SPEAK-TO-SING REFLECTION  [Completion Check]",
+      `   Most Improved Measure/Syllable: ${p.d3_runThroughNote || "(not recorded)"}`,
+      "",
+      "6) DAY 3, STEP 5 — ASSESSMENT 3: ANNOTATED IPA & SCORE MARKUP  [Instructor Score: ___ / 16]",
+      `   Phrase 1 IPA (Caro mio ben, credimi almen):`,
+      `     ${p.d3_markup ? p.d3_markup.ipa1 : "(not recorded)"}`,
+      `   Phrase 2 IPA (senza di te languisce il cor):`,
+      `     ${p.d3_markup ? p.d3_markup.ipa2 : "(not recorded)"}`,
+      `   Breath Marks & Elision Decisions:`,
+      `     ${p.d3_markup ? p.d3_markup.breaths : "(not recorded)"}`,
+      `   Vocal Pedagogy Annotations:`,
+      `     ${p.d3_markup ? p.d3_markup.notes : "(not recorded)"}`,
+      "",
+      "======================================================================",
+      `INSTRUCTOR FINAL TALLY:`,
+      `  Auto-Graded Section:        ${auto.earned} / ${auto.possible}`,
+      `  Instructor-Graded Rubrics:  ___ / 53`,
+      `  FINAL MODULE GRADE:         ___ / ${auto.possible + 53}`,
+      "======================================================================"
+    );
+
+    return { text: lines.join("\n"), code, studentName, auto, completedCount };
+  }
+
+  function buildPrintableHtmlPacket() {
+    const p = loadPortfolio();
+    const doneSet = loadDone();
+    const completedCount = STEPS.filter((s) => doneSet.has(s.id)).length;
+    const studentName = (p.studentName || "").trim() || "Student Name Not Entered";
+    const dateStr = p.completedAt || new Date().toLocaleString();
+    const auto = computeAutoSummary(p);
+    const code = makeVerificationCode(studentName, completedCount, auto.earned);
+
+    const autoRows = auto.items
+      .map((it) => {
+        const missText = it.missed.length ? escapeHtml(it.missed.join(", ")) : "None";
+        return `<tr>
+          <td>${escapeHtml(it.label)}</td>
+          <td><strong>${it.score} / ${it.max}</strong></td>
+          <td>${it.max >= 7 ? missText : "—"}</td>
+        </tr>`;
+      })
+      .join("");
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grading Packet — ${escapeHtml(studentName)}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1e293b; max-width: 860px; margin: 24px auto; padding: 0 20px; line-height: 1.5; }
+    .cert { border: 3px solid #142c4c; border-radius: 12px; padding: 20px 24px; background: #f8fafc; margin-bottom: 24px; }
+    .cert h1 { margin: 0 0 4px; color: #142c4c; font-size: 1.45rem; }
+    .cert .sub { color: #b45309; font-weight: 700; font-size: 0.92rem; margin-bottom: 12px; }
+    .meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.92rem; }
+    h2 { color: #142c4c; border-bottom: 2px solid #b45309; padding-bottom: 4px; margin-top: 24px; font-size: 1.15rem; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 0.9rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #eef2f7; color: #142c4c; }
+    .item { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; }
+    .item-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .item-head strong { color: #142c4c; }
+    .grade-box { font-family: monospace; font-weight: 700; background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 6px; border: 1px solid #b45309; white-space: nowrap; }
+    .ans { background: #f8fafc; border-left: 3px solid #244b7d; padding: 6px 10px; margin: 4px 0; font-size: 0.92rem; white-space: pre-wrap; }
+    .print-bar { text-align: right; margin-bottom: 14px; }
+    .print-btn { background: #142c4c; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    @media print { .print-bar { display: none; } body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <div class="cert">
+    <h1>Certificate of Completion &amp; Instructor Grading Packet</h1>
+    <div class="sub">MUSC 552: IPA Lyric Diction &amp; Pure Vowels &bull; Anchor Piece: Caro mio ben (mm. 5&ndash;13)</div>
+    <div class="meta">
+      <div><strong>Student Name:</strong> ${escapeHtml(studentName)}</div>
+      <div><strong>Date Certified:</strong> ${escapeHtml(dateStr)}</div>
+      <div><strong>Module Progress:</strong> ${completedCount} / ${STEPS.length} Steps Completed</div>
+      <div><strong>Verification Code:</strong> <code>${escapeHtml(code)}</code></div>
+    </div>
+  </div>
+
+  <h2>Section 1: Auto-Graded Scores (${auto.earned} / ${auto.possible} pts &mdash; ${auto.pct}%)</h2>
+  <table>
+    <thead><tr><th>Activity / Quiz</th><th>Score</th><th>Missed Items (For Review)</th></tr></thead>
+    <tbody>${autoRows}</tbody>
+  </table>
+
+  <h2>Section 2: Instructor-Graded Written &amp; Audio Submissions (53 Rubric Pts)</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <strong>1. Day 1, Step 2B &mdash; Mirror Self-Audit Reflection</strong>
+      <span class="grade-box">Score: ___ / 9</span>
+    </div>
+    <div><strong>Trickiest Vowel:</strong> ${escapeHtml(p.d1_mirrorAudit ? p.d1_mirrorAudit.vowel : "Not recorded")}</div>
+    <div class="ans">${escapeHtml(p.d1_mirrorAudit ? p.d1_mirrorAudit.note : "Not recorded")}</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <strong>2. Day 1, Step 5B &mdash; Assessment 1: 3-Word Diphthong-Fix Transfer</strong>
+      <span class="grade-box">Score: ___ / 3</span>
+    </div>
+    <div class="ans"><strong>caro (final 'o'):</strong> ${escapeHtml(p.d1_diphthongFix ? p.d1_diphthongFix.caro : "Not recorded")}
+<strong>credimi (stressed 'e'):</strong> ${escapeHtml(p.d1_diphthongFix ? p.d1_diphthongFix.credimi : "Not recorded")}
+<strong>tu ('u'):</strong> ${escapeHtml(p.d1_diphthongFix ? p.d1_diphthongFix.tu : "Not recorded")}</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <strong>3. Day 2, Step 2B &mdash; Vocal Coach Cue &amp; 30s Spoken-Rhythm Audio</strong>
+      <span class="grade-box">Score: ___ / 9</span>
+    </div>
+    <div><strong>Audio Link / Format:</strong> ${escapeHtml(p.d2_spokenRhythm ? p.d2_spokenRhythm.link : "Not recorded")}</div>
+    <div class="ans"><strong>Choir Coaching Cue:</strong> ${escapeHtml(p.d2_spokenRhythm ? p.d2_spokenRhythm.cue : "Not recorded")}</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <strong>4. Day 2, Step 5 &mdash; Assessment 2: Short Vocal Phrase Performance &amp; Self-Scorecard</strong>
+      <span class="grade-box">Score: ___ / 16</span>
+    </div>
+    <div><strong>Recording Link / Format:</strong> ${escapeHtml(p.d2_performance ? p.d2_performance.link : "Not recorded")}</div>
+    <div><strong>Student Self-Ratings:</strong> ${
+      p.d2_performance
+        ? `Vowel Purity ${p.d2_performance.s1}/4 &bull; Consonants ${p.d2_performance.s2}/4 &bull; Legato &amp; Breath ${p.d2_performance.s3}/4 &bull; Pitch &amp; Rhythm ${p.d2_performance.s4}/4 (Self-Total: ${p.d2_performance.total}/16)`
+        : "Not recorded"
+    }</div>
+    <div class="ans"><strong>Concrete Revision Goal:</strong> ${escapeHtml(p.d2_performance ? p.d2_performance.goal : "Not recorded")}</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <strong>5. Day 3, Step 4 &mdash; 3-Stage Speak-to-Sing Rehearsal Reflection</strong>
+      <span class="grade-box">Check: [ &nbsp; ]</span>
+    </div>
+    <div class="ans">${escapeHtml(p.d3_runThroughNote || "Not recorded")}</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <strong>6. Day 3, Step 5 &mdash; Assessment 3: Annotated IPA &amp; Score Markup</strong>
+      <span class="grade-box">Score: ___ / 16</span>
+    </div>
+    <div class="ans"><strong>Phrase 1 IPA (Caro mio ben, credimi almen):</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.ipa1 : "Not recorded")}
+<strong>Phrase 2 IPA (senza di te languisce il cor):</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.ipa2 : "Not recorded")}
+<strong>Breath Marks &amp; Elisions:</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.breaths : "Not recorded")}
+<strong>Vocal Pedagogy Annotations:</strong> ${escapeHtml(p.d3_markup ? p.d3_markup.notes : "Not recorded")}</div>
+  </div>
+
+  <h2>Final Instructor Grade Summary</h2>
+  <table>
+    <tbody>
+      <tr><td><strong>Auto-Graded Activities &amp; Quizzes</strong></td><td><strong>${auto.earned} / ${auto.possible}</strong></td></tr>
+      <tr><td><strong>Instructor-Graded Written &amp; Performance Rubrics</strong></td><td><strong>_____ / 53</strong></td></tr>
+      <tr><td><strong>FINAL MODULE SCORE</strong></td><td><strong>_____ / ${auto.possible + 53}</strong></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>`;
+  }
+
+  function downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function safeFileSlug(name) {
+    return (name || "Student").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "Student";
+  }
+
+  function renderCertificateWidget(containerEl) {
+    if (!containerEl) return;
+    const p = loadPortfolio();
+    const doneSet = loadDone();
+    const completedCount = STEPS.filter((s) => doneSet.has(s.id)).length;
+    const auto = computeAutoSummary(p);
+    const studentName = (p.studentName || "").trim();
+    const code = makeVerificationCode(studentName || "STUDENT", completedCount, auto.earned);
+
+    const writtenItemsCount = [
+      p.d1_mirrorAudit,
+      p.d1_diphthongFix,
+      p.d2_spokenRhythm,
+      p.d2_performance,
+      p.d3_runThroughNote,
+      p.d3_markup
+    ].filter(Boolean).length;
+
+    containerEl.innerHTML = `
+      <div class="cert-box">
+        <div class="cert-header">
+          <div>
+            <span class="part-badge" style="background:var(--success);">Module Certified Complete ✓</span>
+            <h3 style="margin:0.35rem 0 0;">Completion Certificate &amp; Instructor Grading Packet</h3>
+            <p class="muted" style="margin:0.2rem 0 0; font-size:0.86rem;">Calculates all auto-graded scores and bundles every written &amp; audio response for your instructor to grade.</p>
+          </div>
+          <span class="cert-code">${code}</span>
+        </div>
+
+        <div class="activity-box" style="background:#ffffff; margin-bottom:0.85rem;">
+          <label for="cert-name-input"><strong>Student Full Name (printed on your certificate &amp; grading packet):</strong></label>
+          <input type="text" id="cert-name-input" value="${escapeHtml(studentName)}" placeholder="Enter your full name..." />
+        </div>
+
+        <div class="cert-stats">
+          <div class="cert-stat">
+            <span class="muted" style="font-size:0.8rem;">Progress Verified</span>
+            <strong>${completedCount} / ${STEPS.length} Steps</strong>
+          </div>
+          <div class="cert-stat">
+            <span class="muted" style="font-size:0.8rem;">Auto-Graded Total</span>
+            <strong>${auto.earned} / ${auto.possible} (${auto.pct}%)</strong>
+          </div>
+          <div class="cert-stat">
+            <span class="muted" style="font-size:0.8rem;">Written &amp; Audio Items</span>
+            <strong>${writtenItemsCount} / 6 Ready</strong>
+          </div>
+        </div>
+
+        <div class="rule2-row" style="margin-top:0.85rem;">
+          <button type="button" class="btn btn-gold" id="dl-packet-html-btn">&#128196; Download Printable Grading Packet (.html)</button>
+          <button type="button" class="btn" id="dl-packet-txt-btn">Download Text Report (.txt)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-packet-btn">Copy Full Report</button>
+        </div>
+        <div id="cert-fb" class="feedback"></div>
+      </div>
+    `;
+
+    const nameInp = containerEl.querySelector("#cert-name-input");
+    const syncName = () => {
+      const val = nameInp.value.trim();
+      savePortfolioPatch({ studentName: val });
+      const topInp = document.getElementById("student-name-input");
+      if (topInp && topInp.value !== val) topInp.value = val;
+    };
+    nameInp.addEventListener("input", syncName);
+
+    const checkName = () => {
+      syncName();
+      const val = nameInp.value.trim();
+      const fb = containerEl.querySelector("#cert-fb");
+      if (val.length < 2) {
+        fb.className = "feedback warn";
+        fb.textContent = "Please enter your full name above before downloading your grading packet.";
+        nameInp.focus();
+        return null;
+      }
+      fb.className = "feedback ok";
+      fb.textContent = "Grading packet ready! Turn in this file to your instructor.";
+      return val;
+    };
+
+    containerEl.querySelector("#dl-packet-html-btn").addEventListener("click", () => {
+      const name = checkName();
+      if (!name) return;
+      const html = buildPrintableHtmlPacket();
+      downloadFile(`MUSC552_Grading_Packet_${safeFileSlug(name)}.html`, html, "text/html;charset=utf-8");
+    });
+
+    containerEl.querySelector("#dl-packet-txt-btn").addEventListener("click", () => {
+      const name = checkName();
+      if (!name) return;
+      const { text } = buildPlainTextPacket();
+      downloadFile(`MUSC552_Grading_Packet_${safeFileSlug(name)}.txt`, text, "text/plain;charset=utf-8");
+    });
+
+    containerEl.querySelector("#copy-packet-btn").addEventListener("click", () => {
+      const name = checkName();
+      if (!name) return;
+      const { text } = buildPlainTextPacket();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          const btn = containerEl.querySelector("#copy-packet-btn");
+          btn.textContent = "Copied ✓";
+          setTimeout(() => (btn.textContent = "Copy Full Report"), 2500);
+        });
+      }
+    });
   }
 
   function loadCurrentIndex(doneSet) {
@@ -478,37 +925,6 @@
         if (statusEl) statusEl.textContent = customLabel ? "Tap Play again if audio was blocked." : `Audio ready for ${sym} — tap again to play.`;
       });
     });
-  }
-
-  function downloadTextFile(filename, content) {
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function wireReceiptButtons(copyId, dlId, textId, filename) {
-    const copyBtn = document.getElementById(copyId);
-    const dlBtn = document.getElementById(dlId);
-    const txtEl = document.getElementById(textId);
-    if (copyBtn && txtEl) {
-      copyBtn.onclick = () => {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(txtEl.textContent).then(() => {
-            copyBtn.textContent = "Copied ✓";
-            setTimeout(() => (copyBtn.textContent = "Copy for Submission"), 2500);
-          });
-        }
-      };
-    }
-    if (dlBtn && txtEl) {
-      dlBtn.onclick = () => downloadTextFile(filename, txtEl.textContent);
-    }
   }
 
   // ==================== RESOURCES SOUNDBOARD ====================
@@ -562,27 +978,41 @@
   function initAssessmentsPage() {
     const statusEl = document.getElementById("assessment-gate-status");
     const cardsEl = document.getElementById("assessment-cards");
+    const certStatusEl = document.getElementById("assessments-cert-status");
+    const certActionsEl = document.getElementById("assessments-cert-actions");
     if (!statusEl || !cardsEl) return;
 
     const doneSet = loadDone();
+    const completedCount = STEPS.filter((s) => doneSet.has(s.id)).length;
+
+    if (certStatusEl && certActionsEl) {
+      if (completedCount === STEPS.length) {
+        certStatusEl.textContent = "All 15 steps completed! Download your unified Certificate & Instructor Grading Packet below.";
+        renderCertificateWidget(certActionsEl);
+      } else {
+        certStatusEl.textContent = `Complete all ${STEPS.length} sequential steps in Lessons to unlock your Master Completion Certificate & Instructor Grading Packet (${completedCount} of ${STEPS.length} done so far).`;
+        certActionsEl.innerHTML = `<a class="btn btn-gold btn-sm" href="lessons.html">Continue Lessons &rarr;</a>`;
+      }
+    }
+
     const list = [
       {
         stepId: "d1-s5",
         title: "Assessment 1: 7-Part Audio Matching & Diphthong-Fix",
         modality: "Knowledge Modality • Day 1",
-        desc: "Match 7 shuffled pure vowel sound clips to their IPA symbols (≥85%) + submit 3 diphthong-fix explanations."
+        desc: "Auto-graded 7-part audio-to-IPA match (≥85%) + instructor-graded 3-word diphthong-fix explanations."
       },
       {
         stepId: "d2-s5",
         title: "Assessment 2: Short Vocal Phrase Performance",
         modality: "Performance Modality • Day 2",
-        desc: "Perform or record mm. 5–13 of Caro mio ben with a 4-level analytic rubric + student self-assessment scorecard."
+        desc: "Perform or record mm. 5–13 of Caro mio ben with a 4-level analytic rubric + self-assessment scorecard."
       },
       {
         stepId: "d3-s5",
         title: "Assessment 3: Annotated Diction & IPA Score Markup",
         modality: "Analytical Modality • Day 3",
-        desc: "Submit complete IPA transcription, open/closed cues, breath/elision notes, and pedagogy commentary."
+        desc: "Submit complete IPA transcription, breath/elision notes, and pedagogy commentary to unlock your final grading packet."
       }
     ];
 
@@ -616,7 +1046,7 @@
       })
       .join("");
 
-    statusEl.textContent = `Unlocked Assessments: ${unlockedCount} of 3 (complete each day's 3-minute videos and practice labs in order).`;
+    statusEl.textContent = `Unlocked Assessments: ${unlockedCount} of 3 (complete each day's videos and practice labs in order).`;
   }
 
   // ==================== FOCUS MODE (LESSONS PAGE) ====================
@@ -626,10 +1056,19 @@
     const dotsEl = document.getElementById("step-dots");
     const fillEl = document.getElementById("progress-fill");
     const summaryEl = document.getElementById("progress-summary");
+    const nameInputEl = document.getElementById("student-name-input");
     if (!stage || !dayTabsEl || !dotsEl) return;
 
     let doneSet = loadDone();
     let currentIdx = loadCurrentIndex(doneSet);
+
+    if (nameInputEl) {
+      const p = loadPortfolio();
+      nameInputEl.value = p.studentName || "";
+      nameInputEl.addEventListener("input", () => {
+        savePortfolioPatch({ studentName: nameInputEl.value.trim() });
+      });
+    }
 
     function goTo(idx) {
       if (idx < 0 || idx >= STEPS.length) return;
@@ -647,6 +1086,9 @@
     function completeCurrent(autoAdvance) {
       doneSet.add(STEPS[currentIdx].id);
       saveDone(doneSet);
+      if (STEPS.every((s) => doneSet.has(s.id))) {
+        savePortfolioPatch({ completedAt: new Date().toLocaleString() });
+      }
       if (autoAdvance && currentIdx < STEPS.length - 1) {
         goTo(currentIdx + 1);
       } else {
@@ -666,7 +1108,7 @@
 
       if (fillEl) fillEl.style.width = `${pct}%`;
       if (summaryEl) {
-        summaryEl.textContent = `Overall Progress: ${doneCount} of ${total} steps completed (${pct}%) • Currently on Day ${step.day}`;
+        summaryEl.textContent = `Overall Progress: ${doneCount} of ${total} steps (${pct}%) • Day ${step.day}`;
       }
 
       dayTabsEl.innerHTML = DAYS.map((d) => {
@@ -722,7 +1164,7 @@
               ? `<button type="button" class="btn btn-gold" id="nav-next" ${
                   nextUnlocked ? "" : "disabled"
                 }>Next Step &rarr;</button>`
-              : `<a class="btn btn-gold" href="assessments.html">View All Assessments &rarr;</a>`
+              : `<a class="btn btn-outline" href="assessments.html">View Rubrics &amp; Status &rarr;</a>`
           }
         </div>
       `;
@@ -739,6 +1181,7 @@
       renderTopBar();
       const step = STEPS[currentIdx];
       const isDone = doneSet.has(step.id);
+      const p = loadPortfolio();
 
       let bodyHtml = "";
 
@@ -778,6 +1221,7 @@
           </div>
         `;
       } else if (step.kind === "earMirror") {
+        const saved = p.d1_mirrorAudit || {};
         bodyHtml = `
           <p>${step.instructions}</p>
           <div class="media-box">
@@ -802,13 +1246,13 @@
             </div>
           </div>
           <div class="part-section">
-            <span class="part-badge">Part A — Quick Ear Discrimination Check</span>
+            <span class="part-badge">Part A — Auto-Graded Ear Check (Immediate Feedback)</span>
             <div class="grid-2">
               <div class="activity-box">
                 <strong>Q1. Sustaining Italian [o] in <em>caro</em>:</strong>
                 <select id="ear-q1">
                   <option value="">-- Choose your answer --</option>
-                  <option value="pure">Hold one steady rounded vowel shape with zero [ʊ] off-glide</option>
+                  <option value="pure" ${p.d1_earCheck ? "selected" : ""}>Hold one steady rounded vowel shape with zero [ʊ] off-glide</option>
                   <option value="glide">Gradually close into 'oo' [oʊ] at the end of the note</option>
                 </select>
               </div>
@@ -816,14 +1260,14 @@
                 <strong>Q2. Avoiding Throat Tension on [a]:</strong>
                 <select id="ear-q2">
                   <option value="">-- Choose your answer --</option>
-                  <option value="drop">Easy vertical jaw drop with tongue tip resting behind lower teeth</option>
+                  <option value="drop" ${p.d1_earCheck ? "selected" : ""}>Easy vertical jaw drop with tongue tip resting behind lower teeth</option>
                   <option value="pull">Pull the tongue root back toward the throat for a darker sound</option>
                 </select>
               </div>
             </div>
           </div>
           <div class="part-section">
-            <span class="part-badge">Part B — Teacher Submission: Mirror Self-Audit Reflection</span>
+            <span class="part-badge">Part B — Instructor-Graded: Mirror Self-Audit Reflection</span>
             <details class="rubric-drawer">
               <summary>View Grading Rubric (Mirror Self-Audit — 9 Points)</summary>
               <table class="rubric-table">
@@ -837,27 +1281,20 @@
             </details>
             <div class="activity-box">
               <label style="display:block; margin-bottom:0.45rem; font-size:0.92rem;">
-                <input type="checkbox" id="mirror-chk" /> I chanted all 7 vowels ([i]–[e]–[ɛ]–[a]–[ɔ]–[o]–[u]) in front of a mirror for at least 3 minutes.
+                <input type="checkbox" id="mirror-chk" ${saved.note ? "checked" : ""} /> I chanted all 7 vowels ([i]–[e]–[ɛ]–[a]–[ɔ]–[o]–[u]) in front of a mirror for at least 3 minutes.
               </label>
               <label for="mirror-vowel"><strong>Which vowel felt trickiest in the mirror?</strong></label>
               <select id="mirror-vowel">
                 <option value="">-- Select a vowel --</option>
-                ${SEVEN_VOWELS.map((s) => `<option value="${s}">${s} — ${VOWELS[s].name}</option>`).join("")}
+                ${SEVEN_VOWELS.map((s) => `<option value="${s}" ${saved.vowel === s ? "selected" : ""}>${s} — ${VOWELS[s].name}</option>`).join("")}
               </select>
               <label for="mirror-note" style="display:block; margin-top:0.6rem;"><strong>What physical habit did you notice (jaw, tongue, or lips), and how did you fix it?</strong></label>
-              <textarea id="mirror-note" rows="3" placeholder="e.g., On [a], I noticed my jaw stayed half-closed and my tongue pulled back. When I dropped my jaw vertically and kept my tongue tip behind my bottom teeth, the tone sounded much freer..."></textarea>
+              <textarea id="mirror-note" rows="3" placeholder="e.g., On [a], I noticed my jaw stayed half-closed and my tongue pulled back. When I dropped my jaw vertically and kept my tongue tip behind my bottom teeth, the tone sounded much freer...">${escapeHtml(saved.note || "")}</textarea>
             </div>
-            <div id="ear-receipt-wrap" class="submission-receipt" style="display:none;">
-              <strong>Ready to Submit to Your Instructor (Mirror Self-Audit):</strong>
-              <pre id="ear-receipt-text"></pre>
-              <div class="rule2-row">
-                <button type="button" class="btn btn-outline btn-sm" id="ear-copy-btn">Copy for Submission</button>
-                <button type="button" class="btn btn-outline btn-sm" id="ear-dl-btn">Download .txt</button>
-              </div>
-            </div>
+            ${saved.note ? `<div class="saved-tag">Saved to your Final Grading Packet ✓</div>` : ""}
           </div>
           <div id="step-fb" class="feedback"></div>
-          <button type="button" class="btn btn-gold" id="submit-ear-btn" style="margin-top:0.75rem;">Generate Mirror Audit &amp; Complete Lab</button>
+          <button type="button" class="btn btn-gold" id="submit-ear-btn" style="margin-top:0.75rem;">Save to Grading Packet &amp; Complete Lab</button>
         `;
       } else if (step.kind === "ipaDrill") {
         const refToggle = step.showChartToggle
@@ -888,9 +1325,10 @@
           </div>
         `;
       } else if (step.kind === "audioMatch") {
+        const savedDf = p.d1_diphthongFix || {};
         bodyHtml = `
           <p>${step.instructions}</p>
-          <span class="part-badge">Part A — 7-Part Audio-to-IPA Matching Quiz (≥6/7 Required)</span>
+          <span class="part-badge">Part A — Auto-Graded: 7-Part Audio-to-IPA Matching Quiz (≥6/7 Required)</span>
           <div class="drill-header" style="margin-top:0.5rem;">
             <span class="drill-pill" id="match-progress">Matched: 0 / 7</span>
             <span class="drill-pill" id="match-status">Select a Sound Clip below to listen</span>
@@ -913,7 +1351,7 @@
           </div>
 
           <div class="part-section">
-            <span class="part-badge">Part B — Teacher Submission: Diphthong-Fix Short Explanations</span>
+            <span class="part-badge">Part B — Instructor-Graded: Diphthong-Fix Short Explanations</span>
             <details class="rubric-drawer">
               <summary>View Assessment 1 Grading Rubric</summary>
               <table class="rubric-table">
@@ -925,30 +1363,24 @@
               </table>
             </details>
             <div class="activity-box">
-              <p style="margin:0 0 0.6rem; font-size:0.9rem;">For each word below, explain in 1 sentence what English glide trap to avoid and how to keep the Italian vowel pure:</p>
+              <p style="margin:0 0 0.6rem; font-size:0.9rem;">For each word below, explain in 1 sentence what English glide trap to avoid and how to keep the Italian vowel pure (saved for your instructor):</p>
               <label for="df-1"><strong>1. <em>caro</em> (final 'o'):</strong></label>
-              <input type="text" id="df-1" placeholder="e.g., Avoid gliding into English [oʊ]; keep lips pre-rounded on pure [o]..." />
+              <input type="text" id="df-1" value="${escapeHtml(savedDf.caro || "")}" placeholder="e.g., Avoid gliding into English [oʊ]; keep lips pre-rounded on pure [o]..." />
               <label for="df-2" style="display:block; margin-top:0.55rem;"><strong>2. <em>credimi</em> (stressed 'e'):</strong></label>
-              <input type="text" id="df-2" placeholder="e.g., Avoid sliding upward into [eɪ]; hold pure close-mid [e] steady..." />
+              <input type="text" id="df-2" value="${escapeHtml(savedDf.credimi || "")}" placeholder="e.g., Avoid sliding upward into [eɪ]; hold pure close-mid [e] steady..." />
               <label for="df-3" style="display:block; margin-top:0.55rem;"><strong>3. <em>tu</em> (vowel 'u'):</strong></label>
-              <input type="text" id="df-3" placeholder="e.g., Avoid English [ju] ('tyoo'); round lips forward immediately into pure [u]..." />
+              <input type="text" id="df-3" value="${escapeHtml(savedDf.tu || "")}" placeholder="e.g., Avoid English [ju] ('tyoo'); round lips forward immediately into pure [u]..." />
             </div>
-            <div id="a1-receipt-wrap" class="submission-receipt" style="display:none;">
-              <strong>Assessment 1 Complete — Ready to Submit to Your Instructor:</strong>
-              <pre id="a1-receipt-text"></pre>
-              <div class="rule2-row">
-                <button type="button" class="btn btn-outline btn-sm" id="a1-copy-btn">Copy for Submission</button>
-                <button type="button" class="btn btn-outline btn-sm" id="a1-dl-btn">Download .txt</button>
-              </div>
-            </div>
+            ${savedDf.caro ? `<div class="saved-tag">Part B saved to your Final Grading Packet ✓</div>` : ""}
             <div id="a1-fb" class="feedback"></div>
-            <button type="button" class="btn btn-gold" id="finalize-a1-btn" style="margin-top:0.75rem;">Finalize Assessment 1 &amp; Unlock Day 2</button>
+            <button type="button" class="btn btn-gold" id="finalize-a1-btn" style="margin-top:0.75rem;">Save Assessment 1 &amp; Unlock Day 2</button>
           </div>
         `;
       } else if (step.kind === "vocalCoach") {
+        const savedVc = p.d2_spokenRhythm || {};
         bodyHtml = `
           <p>${step.instructions}</p>
-          <span class="part-badge">Part A — 4 Studio Rehearsal Diagnostics</span>
+          <span class="part-badge">Part A — Auto-Graded: 4 Studio Rehearsal Diagnostics (Immediate Feedback)</span>
           <div class="grid-2" style="margin-top:0.65rem;">
             ${step.cases
               .map(
@@ -958,14 +1390,21 @@
                 <p style="font-size:0.87rem; margin:0 0 0.4rem;">${c.desc}</p>
                 <select id="vc-${i}">
                   <option value="">-- Choose Vocal Fix --</option>
-                  ${c.options.map((o) => `<option value="${o.value}">${o.label}</option>`).join("")}
+                  ${c.options
+                    .map(
+                      (o) =>
+                        `<option value="${o.value}" ${
+                          p.d2_coachDiag && o.value === c.expected ? "selected" : ""
+                        }>${o.label}</option>`
+                    )
+                    .join("")}
                 </select>
               </div>`
               )
               .join("")}
           </div>
           <div class="part-section">
-            <span class="part-badge">Part B — Teacher Submission: 30-Second Spoken-Rhythm Audio Check</span>
+            <span class="part-badge">Part B — Instructor-Graded: Choir Cue &amp; 30-Second Spoken-Rhythm Audio</span>
             <details class="rubric-drawer">
               <summary>View Spoken-Rhythm Audio Rubric (9 Points)</summary>
               <table class="rubric-table">
@@ -979,23 +1418,25 @@
             </details>
             <div class="activity-box">
               <label for="vc-cue"><strong>1. Your 1-Sentence Choir Coaching Cue:</strong></label>
-              <input type="text" id="vc-cue" placeholder="e.g., Let your tongue tip tap lightly behind your top teeth on 'credimi' while your jaw stays completely loose..." />
+              <input type="text" id="vc-cue" value="${escapeHtml(savedVc.cue || "")}" placeholder="e.g., Let your tongue tip tap lightly behind your top teeth on 'credimi' while your jaw stays completely loose..." />
               <label style="display:block; margin-top:0.65rem; font-size:0.92rem;">
-                <input type="checkbox" id="vc-audio-chk" /> I recorded a 30-second spoken-rhythm clip of <em>Caro mio ben</em> (mm. 5–13) checking for crisp dentals and balanced onsets.
+                <input type="checkbox" id="vc-audio-chk" ${savedVc.link ? "checked" : ""} /> I recorded a 30-second spoken-rhythm clip of <em>Caro mio ben</em> (mm. 5–13) checking for crisp dentals and balanced onsets.
               </label>
               <label for="vc-audio-link" style="display:block; margin-top:0.45rem;"><strong>2. Recording Link (or type 'Submitted via LMS / In-Class'):</strong></label>
-              <input type="text" id="vc-audio-link" placeholder="Paste Google Drive / Voice Memo link or type 'Submitted via LMS'..." />
+              <input type="text" id="vc-audio-link" value="${escapeHtml(savedVc.link || "")}" placeholder="Paste Google Drive / Voice Memo link or type 'Submitted via LMS'..." />
             </div>
+            ${savedVc.link ? `<div class="saved-tag">Saved to your Final Grading Packet ✓</div>` : ""}
           </div>
           <div id="step-fb" class="feedback"></div>
-          <button type="button" class="btn btn-gold" id="submit-vc-btn" style="margin-top:0.75rem;">Submit Coaching Fixes &amp; Spoken-Rhythm Log</button>
+          <button type="button" class="btn btn-gold" id="submit-vc-btn" style="margin-top:0.75rem;">Save Coaching Fixes &amp; Audio Log</button>
         `;
       } else if (step.kind === "breath") {
         const barHtml = step.words
           .map((w, i) => {
+            const preSel = p.d2_breathElision && step.validSlots.includes(i);
             const slot =
               i < step.words.length - 1
-                ? `<button type="button" class="breath-slot" data-slot="${i}" title="Toggle breath mark">+</button>`
+                ? `<button type="button" class="breath-slot ${preSel ? "selected" : ""}" data-slot="${i}" title="Toggle breath mark">${preSel ? "," : "+"}</button>`
                 : "";
             return `<span>${w}</span>${slot}`;
           })
@@ -1016,7 +1457,7 @@
                 <p style="font-size:0.86rem; margin:0.25rem 0 0.35rem;">How should the tied syllables <em>mi_al</em> be sung on one eighth note?</p>
                 <select id="el-1">
                   <option value="">-- Select --</option>
-                  <option value="mjal">Glide smoothly as one syllable [mjal] with zero glottal stop</option>
+                  <option value="mjal" ${p.d2_breathElision ? "selected" : ""}>Glide smoothly as one syllable [mjal] with zero glottal stop</option>
                   <option value="break">Stop the airflow and insert a hard glottal before 'al'</option>
                 </select>
               </div>
@@ -1025,7 +1466,7 @@
                 <p style="font-size:0.86rem; margin:0.25rem 0 0.35rem;">How should <em>sce_il</em> connect across the eighth note?</p>
                 <select id="el-2">
                   <option value="">-- Select --</option>
-                  <option value="elide">Blend closed [e] smoothly into [i] as [ʃːe͜il] on one connected breath</option>
+                  <option value="elide" ${p.d2_breathElision ? "selected" : ""}>Blend closed [e] smoothly into [i] as [ʃːe͜il] on one connected breath</option>
                   <option value="breathe">Take a quick catch-breath between 'languisce' and 'il'</option>
                 </select>
               </div>
@@ -1040,6 +1481,16 @@
           <button type="button" class="btn btn-gold" id="submit-breath-btn" style="margin-top:0.75rem;">Check Breaths &amp; Elisions</button>
         `;
       } else if (step.kind === "performance") {
+        const sp = p.d2_performance || {};
+        const optHtml = (val) =>
+          `<option value="">-- Rate --</option>` +
+          ["4 — Exemplary", "3 — Proficient", "2 — Developing", "1 — Beginning"]
+            .map((lbl, idx) => {
+              const num = String(4 - idx);
+              return `<option value="${num}" ${String(val) === num ? "selected" : ""}>${lbl}</option>`;
+            })
+            .join("");
+
         bodyHtml = `
           <p>${step.instructions}</p>
           <div class="lesson-figure">
@@ -1063,7 +1514,7 @@
             </div>
           </div>
           <details class="rubric-drawer" open>
-            <summary>Assessment 2 — 4-Level Analytic Performance Rubric</summary>
+            <summary>Assessment 2 — 4-Level Analytic Performance Rubric (Instructor Graded)</summary>
             <table class="rubric-table">
               <thead>
                 <tr><th>Criterion</th><th>4 — Exemplary</th><th>3 — Proficient</th><th>2 — Developing</th><th>1 — Beginning</th></tr>
@@ -1078,45 +1529,27 @@
           </details>
           <div class="part-section">
             <span class="part-badge">Student Self-Assessment Scorecard &amp; Submission Log</span>
-            <p class="muted" style="margin:0.25rem 0 0.5rem;">Listen back to your recording and rate yourself (1–4) on each rubric criterion:</p>
+            <p class="muted" style="margin:0.25rem 0 0.5rem;">Listen back to your recording and rate yourself (1–4) on each rubric criterion (saved for your instructor):</p>
             <div class="self-rate-grid">
-              <div class="activity-box">
-                <label for="sr-1"><strong>Vowel Purity (1–4)</strong></label>
-                <select id="sr-1"><option value="">-- Rate --</option><option value="4">4 — Exemplary</option><option value="3">3 — Proficient</option><option value="2">2 — Developing</option><option value="1">1 — Beginning</option></select>
-              </div>
-              <div class="activity-box">
-                <label for="sr-2"><strong>Consonants (1–4)</strong></label>
-                <select id="sr-2"><option value="">-- Rate --</option><option value="4">4 — Exemplary</option><option value="3">3 — Proficient</option><option value="2">2 — Developing</option><option value="1">1 — Beginning</option></select>
-              </div>
-              <div class="activity-box">
-                <label for="sr-3"><strong>Legato &amp; Breath (1–4)</strong></label>
-                <select id="sr-3"><option value="">-- Rate --</option><option value="4">4 — Exemplary</option><option value="3">3 — Proficient</option><option value="2">2 — Developing</option><option value="1">1 — Beginning</option></select>
-              </div>
-              <div class="activity-box">
-                <label for="sr-4"><strong>Pitch &amp; Rhythm (1–4)</strong></label>
-                <select id="sr-4"><option value="">-- Rate --</option><option value="4">4 — Exemplary</option><option value="3">3 — Proficient</option><option value="2">2 — Developing</option><option value="1">1 — Beginning</option></select>
-              </div>
+              <div class="activity-box"><label for="sr-1"><strong>Vowel Purity (1–4)</strong></label><select id="sr-1">${optHtml(sp.s1)}</select></div>
+              <div class="activity-box"><label for="sr-2"><strong>Consonants (1–4)</strong></label><select id="sr-2">${optHtml(sp.s2)}</select></div>
+              <div class="activity-box"><label for="sr-3"><strong>Legato &amp; Breath (1–4)</strong></label><select id="sr-3">${optHtml(sp.s3)}</select></div>
+              <div class="activity-box"><label for="sr-4"><strong>Pitch &amp; Rhythm (1–4)</strong></label><select id="sr-4">${optHtml(sp.s4)}</select></div>
             </div>
             <div class="activity-box">
               <label for="perf-goal"><strong>One Specific Revision Goal for Next Time:</strong></label>
-              <input type="text" id="perf-goal" placeholder="e.g., Keep my [o] steady in m. 5 without gliding and stay calmer on the breath after 'almen,'..." />
-              <label style="display:block; margin:0.65rem 0 0.35rem;"><input type="checkbox" id="perf-c1" /> I spoke the phrase in rhythm and checked pure vowels before recording.</label>
-              <label style="display:block; margin-bottom:0.5rem;"><input type="checkbox" id="perf-c2" /> I recorded/prepared mm. 5–13 of <em>Caro mio ben</em> with accompaniment.</label>
-              <input type="text" id="perf-link" placeholder="Paste your recording link or type 'In-Class Performance'..." />
+              <input type="text" id="perf-goal" value="${escapeHtml(sp.goal || "")}" placeholder="e.g., Keep my [o] steady in m. 5 without gliding and stay calmer on the breath after 'almen,'..." />
+              <label style="display:block; margin:0.65rem 0 0.35rem;"><input type="checkbox" id="perf-c1" ${sp.link ? "checked" : ""} /> I spoke the phrase in rhythm and checked pure vowels before recording.</label>
+              <label style="display:block; margin-bottom:0.5rem;"><input type="checkbox" id="perf-c2" ${sp.link ? "checked" : ""} /> I recorded/prepared mm. 5–13 of <em>Caro mio ben</em> with accompaniment.</label>
+              <input type="text" id="perf-link" value="${escapeHtml(sp.link || "")}" placeholder="Paste your recording link or type 'In-Class Performance'..." />
             </div>
-            <div id="perf-receipt-wrap" class="submission-receipt" style="display:none;">
-              <strong>Assessment 2 Scorecard — Ready to Submit to Your Instructor:</strong>
-              <pre id="perf-receipt-text"></pre>
-              <div class="rule2-row">
-                <button type="button" class="btn btn-outline btn-sm" id="perf-copy-btn">Copy for Submission</button>
-                <button type="button" class="btn btn-outline btn-sm" id="perf-dl-btn">Download .txt</button>
-              </div>
-            </div>
+            ${sp.link ? `<div class="saved-tag">Saved to your Final Grading Packet ✓</div>` : ""}
           </div>
           <div id="step-fb" class="feedback"></div>
-          <button type="button" class="btn btn-gold" id="submit-perf-btn" style="margin-top:0.75rem;">Generate Scorecard &amp; Unlock Day 3</button>
+          <button type="button" class="btn btn-gold" id="submit-perf-btn" style="margin-top:0.75rem;">Save Performance Scorecard &amp; Unlock Day 3</button>
         `;
       } else if (step.kind === "runThrough") {
+        const rtNote = p.d3_runThroughNote || "";
         bodyHtml = `
           <p>${step.instructions}</p>
           <div class="lesson-figure">
@@ -1136,20 +1569,22 @@
             <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio4-piano-track.mp3" download>Download Piano Track</a></div>
           </div>
           <div class="activity-box">
-            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-1" /> <strong>Stage 1 (Speak IPA):</strong> Spoke mm. 5–13 in rhythm with agile dental consonants and elisions.</label>
-            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-2" /> <strong>Stage 2 (Vowels Only):</strong> Sang the melody on pure vowels only to lock in jaw release and legato.</label>
-            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-3" /> <strong>Stage 3 (Full Text + Piano):</strong> Sang with full Italian text, planned comma breaths, and accompaniment.</label>
+            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-1" ${rtNote ? "checked" : ""} /> <strong>Stage 1 (Speak IPA):</strong> Spoke mm. 5–13 in rhythm with agile dental consonants and elisions.</label>
+            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-2" ${rtNote ? "checked" : ""} /> <strong>Stage 2 (Vowels Only):</strong> Sang the melody on pure vowels only to lock in jaw release and legato.</label>
+            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-3" ${rtNote ? "checked" : ""} /> <strong>Stage 3 (Full Text + Piano):</strong> Sang with full Italian text, planned comma breaths, and accompaniment.</label>
             <label for="rt-note" style="display:block; margin-top:0.65rem;"><strong>Which specific measure or syllable improved the most after Stage 2 (Vowels-Only)?</strong></label>
-            <input type="text" id="rt-note" placeholder="e.g., Measure 8 ('languisce il') felt much smoother once I connected the vowels first..." />
+            <input type="text" id="rt-note" value="${escapeHtml(rtNote)}" placeholder="e.g., Measure 8 ('languisce il') felt much smoother once I connected the vowels first..." />
           </div>
+          ${rtNote ? `<div class="saved-tag">Saved to your Final Grading Packet ✓</div>` : ""}
           <div id="step-fb" class="feedback"></div>
-          <button type="button" class="btn btn-gold" id="submit-rt-btn" style="margin-top:0.75rem;">Complete 3-Stage Rehearsal Lab</button>
+          <button type="button" class="btn btn-gold" id="submit-rt-btn" style="margin-top:0.75rem;">Save Reflection &amp; Unlock Assessment 3</button>
         `;
       } else if (step.kind === "markup") {
+        const mk = p.d3_markup || {};
         bodyHtml = `
           <p>${step.instructions}</p>
           <details class="rubric-drawer" open>
-            <summary>Assessment 3 — 4-Level Annotated Diction &amp; Score Markup Rubric</summary>
+            <summary>Assessment 3 — 4-Level Annotated Diction &amp; Score Markup Rubric (Instructor Graded)</summary>
             <table class="rubric-table">
               <thead>
                 <tr><th>Criterion</th><th>4 — Exemplary</th><th>3 — Proficient</th><th>2 — Developing</th><th>1 — Beginning</th></tr>
@@ -1164,24 +1599,17 @@
           </details>
           <div class="activity-box">
             <label for="mk-ipa1"><strong>1. IPA Transcription — Phrase 1 (<em>Caro mio ben, credimi almen</em>):</strong></label>
-            <input type="text" id="mk-ipa1" placeholder="e.g., [ˈka.ro ˈmi.o ˈbɛn | ˈkre.di.mjal.ˈmɛn]" />
+            <input type="text" id="mk-ipa1" value="${escapeHtml(mk.ipa1 || "")}" placeholder="e.g., [ˈka.ro ˈmi.o ˈbɛn | ˈkre.di.mjal.ˈmɛn]" />
             <label for="mk-ipa2" style="display:block; margin-top:0.65rem;"><strong>2. IPA Transcription — Phrase 2 (<em>senza di te languisce il cor</em>):</strong></label>
-            <input type="text" id="mk-ipa2" placeholder="e.g., [ˈsɛn.tsa di ˈte lan.ˈɡwiʃ.ʃe͜il ˈkɔr]" />
+            <input type="text" id="mk-ipa2" value="${escapeHtml(mk.ipa2 || "")}" placeholder="e.g., [ˈsɛn.tsa di ˈte lan.ˈɡwiʃ.ʃe͜il ˈkɔr]" />
             <label for="mk-breaths" style="display:block; margin-top:0.65rem;"><strong>3. Breath Marks &amp; Elision Decisions (Where do you breathe, and where do vowels elide?):</strong></label>
-            <input type="text" id="mk-breaths" placeholder="e.g., Comma breaths after 'ben,' and 'almen,'; smooth elisions on 'mi_al' [mjal] and 'sce_il' [ʃːe͜il]..." />
+            <input type="text" id="mk-breaths" value="${escapeHtml(mk.breaths || "")}" placeholder="e.g., Comma breaths after 'ben,' and 'almen,'; smooth elisions on 'mi_al' [mjal] and 'sce_il' [ʃːe͜il]..." />
             <label for="mk-notes" style="display:block; margin-top:0.65rem;"><strong>4. Vocal Pedagogy Annotations (Jaw release, open/closed vowels, consonant agility, legato):</strong></label>
-            <textarea id="mk-notes" rows="4" placeholder="Explain your diction and vocal technique cues using standard vocal pedagogy terminology..."></textarea>
-          </div>
-          <div id="mk-summary-wrap" class="submission-receipt" style="display:none;">
-            <strong>Assessment 3 Final Submission Sheet (Copy or Download .txt to Turn In):</strong>
-            <pre id="mk-summary-text"></pre>
-            <div class="rule2-row">
-              <button type="button" class="btn btn-outline btn-sm" id="copy-summary-btn">Copy for Submission</button>
-              <button type="button" class="btn btn-outline btn-sm" id="dl-summary-btn">Download .txt</button>
-            </div>
+            <textarea id="mk-notes" rows="4" placeholder="Explain your diction and vocal technique cues using standard vocal pedagogy terminology...">${escapeHtml(mk.notes || "")}</textarea>
           </div>
           <div id="step-fb" class="feedback"></div>
-          <button type="button" class="btn btn-gold" id="submit-mk-btn" style="margin-top:0.75rem;">Generate Submission Sheet &amp; Finish Module</button>
+          <button type="button" class="btn btn-gold" id="submit-mk-btn" style="margin-top:0.75rem;">Submit Final Markup &amp; Unlock Completion Certificate</button>
+          <div id="final-certificate-mount"></div>
         `;
       }
 
@@ -1217,23 +1645,24 @@
 
           if (q1 !== "pure" || q2 !== "drop") {
             fb.className = "feedback warn";
-            fb.textContent = "Double-check Part A: Italian [o] holds steady with zero glide, and [a] uses a vertical jaw drop with a forward tongue.";
+            fb.textContent = "Part A Immediate Feedback: Italian [o] holds steady with zero glide, and [a] uses a vertical jaw drop with a forward tongue.";
           } else if (!chk || !vowel || note.length < 15) {
             fb.className = "feedback warn";
             fb.textContent = "Complete Part B: check the mirror practice box, pick your trickiest vowel, and write at least one full sentence describing your physical fix.";
           } else {
-            const receipt = `MUSC 552 — Day 1 Submission: Mirror Self-Audit Reflection\nPart A Ear Discrimination Check: 2/2 Correct\nTrickiest Vowel in Mirror: ${vowel} (${VOWELS[vowel].name})\nPhysical Habit & Vocal Fix:\n${note}`;
-            document.getElementById("ear-receipt-text").textContent = receipt;
-            document.getElementById("ear-receipt-wrap").style.display = "block";
-            wireReceiptButtons("ear-copy-btn", "ear-dl-btn", "ear-receipt-text", "Day1_Mirror_Self_Audit.txt");
+            savePortfolioPatch({
+              d1_earCheck: { score: 2, max: 2 },
+              d1_mirrorAudit: { vowel, note }
+            });
             fb.className = "feedback ok";
-            fb.textContent = "Mirror Self-Audit generated! Copy or download your receipt to submit, then click Next Step.";
+            fb.textContent = "Part A: 2/2 Correct! Part B Mirror Self-Audit saved to your Final Grading Packet. Click Next Step to continue.";
             completeCurrent(false);
           }
         });
       } else if (step.kind === "ipaDrill") {
         let qIdx = 0;
         let score = 0;
+        let missed = [];
         const total = step.questions.length;
 
         const counterEl = document.getElementById("drill-counter");
@@ -1268,7 +1697,7 @@
             <div class="drill-word" style="font-size:1.5rem;">${passed ? "Drill Complete ✓" : "Keep Practicing"}</div>
             <p class="drill-question">You scored <strong>${score} / ${total} (${pct}%)</strong>. ${
             passed
-              ? "Great work—the next step is now unlocked!"
+              ? "Score saved to your Final Grading Packet—the next step is now unlocked!"
               : `You need at least ${step.minCorrect}/${total} to unlock the next step.`
           }</p>
           `;
@@ -1282,9 +1711,13 @@
           document.getElementById("drill-retry-btn").addEventListener("click", () => {
             qIdx = 0;
             score = 0;
+            missed = [];
             loadDrillQuestion();
           });
           if (passed) {
+            const patch = {};
+            patch[step.portfolioKey] = { score, max: total, missed };
+            savePortfolioPatch(patch);
             completeCurrent(false);
           }
         }
@@ -1308,6 +1741,7 @@
               fbBox.className = "feedback-banner ok";
               fbBox.innerHTML = `<strong>✓ Right on!</strong> ${q.okFeedback}`;
             } else {
+              missed.push(`${q.wordPlain} (picked ${picked}, ans ${q.expected})`);
               btn.classList.add("is-wrong");
               fbBox.className = "feedback-banner wrong";
               fbBox.innerHTML = `<strong>Not quite (you picked ${picked}).</strong> ${q.wrongFeedback}`;
@@ -1343,12 +1777,14 @@
           return copy;
         }
 
+        const existingMatch = loadPortfolio().d1_audioMatch;
         let clips = shuffle(SEVEN_VOWELS);
         let assignments = new Array(7).fill(null);
         let selectedClipIdx = 0;
         let graded = false;
-        let partAPassed = false;
-        let partAScore = 0;
+        let partAPassed = Boolean(existingMatch && existingMatch.score >= step.minCorrect);
+        let partAScore = existingMatch ? existingMatch.score : 0;
+        let partAMissed = existingMatch ? existingMatch.missed || [] : [];
 
         const progEl = document.getElementById("match-progress");
         const statusEl = document.getElementById("match-status");
@@ -1357,6 +1793,12 @@
         const summaryEl = document.getElementById("match-summary");
         const submitBtn = document.getElementById("submit-match-btn");
         const clearBtn = document.getElementById("clear-match-btn");
+
+        if (partAPassed) {
+          summaryEl.style.display = "block";
+          summaryEl.className = "feedback-banner ok";
+          summaryEl.innerHTML = `<strong>Part A Already Passed ✓ (${partAScore}/7 saved).</strong> You can retake Part A above or edit Part B below.`;
+        }
 
         function renderMatchUI() {
           const filledCount = assignments.filter(Boolean).length;
@@ -1456,20 +1898,29 @@
           }
 
           graded = true;
-          partAScore = clips.filter((sym, i) => assignments[i] === sym).length;
+          partAMissed = [];
+          partAScore = 0;
+          clips.forEach((sym, i) => {
+            if (assignments[i] === sym) partAScore++;
+            else partAMissed.push(`Clip ${sym} (picked ${assignments[i]})`);
+          });
           const pct = Math.round((partAScore / 7) * 100);
           partAPassed = partAScore >= step.minCorrect;
 
           summaryEl.style.display = "block";
           summaryEl.className = partAPassed ? "feedback-banner ok" : "feedback-banner wrong";
           summaryEl.innerHTML = partAPassed
-            ? `<strong>Part A Passed ✓ — Score: ${partAScore} / 7 (${pct}%)!</strong> Now complete Part B below to finalize Assessment 1 and unlock Day 2.`
+            ? `<strong>Part A Passed ✓ — Score: ${partAScore} / 7 (${pct}%)!</strong> Score saved. Now complete Part B below to unlock Day 2.`
             : `<strong>Part A Score: ${partAScore} / 7 (${pct}%).</strong> You need at least ${step.minCorrect} / 7 (≥85%). Replay missed clips and click <strong>Retake Audio Match</strong>.`;
 
           submitBtn.textContent = "Retake Audio Match (Reshuffle)";
           clearBtn.style.display = "none";
           statusEl.textContent = "Tap Play on any clip to review its pure vowel sound";
           renderMatchUI();
+
+          if (partAPassed) {
+            savePortfolioPatch({ d1_audioMatch: { score: partAScore, max: 7, missed: partAMissed } });
+          }
         });
 
         clearBtn.addEventListener("click", () => {
@@ -1494,12 +1945,12 @@
             a1fb.className = "feedback warn";
             a1fb.textContent = "Write a clear 1-sentence diphthong-fix explanation for all 3 words in Part B.";
           } else {
-            const receipt = `MUSC 552 — Assessment 1: Audio-to-IPA Matching & Diphthong-Fix Transfer\nPart A Audio Matching Score: ${partAScore} / 7 (${Math.round((partAScore / 7) * 100)}%)\n\nPart B Diphthong-Fix Explanations:\n1. caro (final 'o'): ${d1}\n2. credimi (stressed 'e'): ${d2}\n3. tu ('u'): ${d3}`;
-            document.getElementById("a1-receipt-text").textContent = receipt;
-            document.getElementById("a1-receipt-wrap").style.display = "block";
-            wireReceiptButtons("a1-copy-btn", "a1-dl-btn", "a1-receipt-text", "Assessment1_IPA_Transfer.txt");
+            savePortfolioPatch({
+              d1_audioMatch: { score: partAScore, max: 7, missed: partAMissed },
+              d1_diphthongFix: { caro: d1, credimi: d2, tu: d3 }
+            });
             a1fb.className = "feedback ok";
-            a1fb.textContent = "Assessment 1 finalized! Copy or download your sheet to submit, and click Next Step to begin Day 2.";
+            a1fb.textContent = "Assessment 1 saved to your Final Grading Packet ✓ — Day 2 is now unlocked! Click Next Step.";
             completeCurrent(false);
           }
         });
@@ -1522,13 +1973,17 @@
             fb.textContent = "Select a vocal fix for all 4 rehearsal cases in Part A.";
           } else if (wrong > 0) {
             fb.className = "feedback warn";
-            fb.textContent = `${wrong} case fix(es) need another look—aim for balanced onsets, agile tongue tip, lingered double [ʃː], and continuous airflow.`;
+            fb.textContent = `Part A Immediate Feedback: ${wrong} case fix(es) need another look—aim for balanced onsets, agile tongue tip, lingered double [ʃː], and continuous airflow.`;
           } else if (cue.length < 10 || !chk || link.length < 3) {
             fb.className = "feedback warn";
             fb.textContent = "Complete Part B: write your coaching cue, check the 30s spoken-rhythm box, and log your audio link or LMS submission.";
           } else {
+            savePortfolioPatch({
+              d2_coachDiag: { score: 4, max: 4 },
+              d2_spokenRhythm: { cue, link }
+            });
             fb.className = "feedback ok";
-            fb.textContent = "All 4 coaching cases solved and Spoken-Rhythm submission logged! Click Next Step to continue.";
+            fb.textContent = "Part A: 4/4 Correct! Part B coaching cue & audio log saved to your Final Grading Packet ✓.";
             completeCurrent(false);
           }
         });
@@ -1551,13 +2006,14 @@
 
           if (!breathOk) {
             fb.className = "feedback warn";
-            fb.textContent = "Part A: Place exactly 2 breath marks at the natural punctuation points (after 'ben,' and after 'almen,').";
+            fb.textContent = "Part A Immediate Feedback: Place exactly 2 breath marks at the natural punctuation points (after 'ben,' and after 'almen,').";
           } else if (el1 !== "mjal" || el2 !== "elide") {
             fb.className = "feedback warn";
-            fb.textContent = "Part B: Italian elisions glide smoothly across the word boundary on one note with zero glottal break or mid-word breath.";
+            fb.textContent = "Part B Immediate Feedback: Italian elisions glide smoothly across the word boundary on one note with zero glottal break or mid-word breath.";
           } else {
+            savePortfolioPatch({ d2_breathElision: { score: 4, max: 4 } });
             fb.className = "feedback ok";
-            fb.textContent = "Exact breath placement and elision analysis! Assessment 2 is now unlocked.";
+            fb.textContent = "4/4 Accurate — exact breath placement and elision analysis saved! Assessment 2 is now unlocked.";
             completeCurrent(false);
           }
         });
@@ -1580,12 +2036,11 @@
             fb.textContent = "Check both preparation boxes and enter your recording link or 'In-Class Performance'.";
           } else {
             const total = Number(s1) + Number(s2) + Number(s3) + Number(s4);
-            const receipt = `MUSC 552 — Assessment 2: Short Vocal Phrase Performance Scorecard\nAnchor Piece: Caro mio ben (mm. 5–13)\nSubmission Link / Format: ${link}\n\nStudent Self-Assessment (Total: ${total}/16):\n- Vowel Purity: ${s1}/4\n- Consonant Agility: ${s2}/4\n- Legato & Breath: ${s3}/4\n- Pitch & Rhythm: ${s4}/4\n\nConcrete Revision Goal:\n${goal}`;
-            document.getElementById("perf-receipt-text").textContent = receipt;
-            document.getElementById("perf-receipt-wrap").style.display = "block";
-            wireReceiptButtons("perf-copy-btn", "perf-dl-btn", "perf-receipt-text", "Assessment2_Performance_Scorecard.txt");
+            savePortfolioPatch({
+              d2_performance: { s1, s2, s3, s4, total, goal, link }
+            });
             fb.className = "feedback ok";
-            fb.textContent = "Performance & Self-Assessment logged! Day 3 is now unlocked.";
+            fb.textContent = "Performance & Self-Scorecard saved to your Final Grading Packet ✓ — Day 3 is now unlocked!";
             completeCurrent(false);
           }
         });
@@ -1618,12 +2073,17 @@
             fb.className = "feedback warn";
             fb.textContent = "Complete all 3 rehearsal stages and log which measure or syllable improved the most.";
           } else {
+            savePortfolioPatch({ d3_runThroughNote: note });
             fb.className = "feedback ok";
-            fb.textContent = "3-Stage Rehearsal Lab complete! Assessment 3 is now unlocked.";
+            fb.textContent = "Reflection saved to your Final Grading Packet ✓ — Assessment 3 is now unlocked!";
             completeCurrent(false);
           }
         });
       } else if (step.kind === "markup") {
+        const certMount = document.getElementById("final-certificate-mount");
+        if (doneSet.has(step.id)) {
+          renderCertificateWidget(certMount);
+        }
         document.getElementById("submit-mk-btn").addEventListener("click", () => {
           const ipa1 = document.getElementById("mk-ipa1").value.trim();
           const ipa2 = document.getElementById("mk-ipa2").value.trim();
@@ -1633,13 +2093,15 @@
             fb.className = "feedback warn";
             fb.textContent = "Fill in both IPA transcription lines, your breath/elision decisions, and your vocal pedagogy annotations.";
           } else {
-            const summary = `MUSC 552 — Assessment 3: Annotated Diction & IPA Score Markup\nAnchor Piece: Caro mio ben (Giuseppe Giordani, Key of C, mm. 5–13)\n\n1. Phrase 1 IPA (Caro mio ben, credimi almen):\n${ipa1}\n\n2. Phrase 2 IPA (senza di te languisce il cor):\n${ipa2}\n\n3. Breath Marks & Elision Decisions:\n${breaths}\n\n4. Vocal Pedagogy Annotations:\n${notes}`;
-            document.getElementById("mk-summary-text").textContent = summary;
-            document.getElementById("mk-summary-wrap").style.display = "block";
-            wireReceiptButtons("copy-summary-btn", "dl-summary-btn", "mk-summary-text", "Assessment3_Annotated_IPA_Markup.txt");
-            fb.className = "feedback ok";
-            fb.textContent = "Module Complete! Copy or download your Assessment 3 sheet to submit to your instructor.";
+            savePortfolioPatch({
+              d3_markup: { ipa1, ipa2, breaths, notes },
+              completedAt: new Date().toLocaleString()
+            });
             completeCurrent(false);
+            fb.className = "feedback ok";
+            fb.textContent = "All 15 steps complete! Your Master Completion Certificate & Instructor Grading Packet is ready below.";
+            renderCertificateWidget(certMount);
+            certMount.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         });
       }
@@ -1650,8 +2112,10 @@
       resetBtn.addEventListener("click", () => {
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(STATE_KEY);
+        localStorage.removeItem(PORTFOLIO_KEY);
         doneSet = new Set();
         currentIdx = 0;
+        if (nameInputEl) nameInputEl.value = "";
         render();
       });
     }
