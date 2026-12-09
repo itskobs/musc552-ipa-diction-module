@@ -1,5 +1,14 @@
-Video 3A: Transcribing Italian Text & Marking the Score (~65 seconds)
-Anchor Piece: "Caro mio ben" (Giuseppe Giordani (Giordanello))
+Video 3A: Transcribing Open vs. Closed Vowels & Annotating a Score (~3:00)
+Anchor Piece: "Caro mio ben" — Giuseppe Giordani (Giordanello), Key of C, mm. 5–13
 
-Transcript:
-"Before you sing a new Italian piece in rehearsal or an audition, write the IPA directly above the lyrics and mark your score. Pay special attention to open versus closed mid vowels—like open [ɛ] in 'ben' and 'almen' versus closed [e] in 'credimi,' or open [ɔ] in 'cor' versus closed [o] in 'caro' and 'mio.' Next, add comma breath marks and legato phrase arcs using clear vocal pedagogy terms. That five-minute prep turns guesswork into confident singing."
+[0:00–0:45 | Why Singers Mark Their Scores Before Rehearsal]
+Welcome to Day 3—putting everything together into independent musicianship! Whether you're preparing for an all-state choir audition, solo and ensemble festival, or college voice jury, you won't always have a teacher standing next to you telling you every vowel. Professional singers spend five minutes marking their score with IPA and phrasing cues before they ever sing full-voice. Today, you're going to master that exact workflow on "Caro mio ben."
+
+[0:45–1:45 | The Unstressed Rule & Open vs. Closed Mid Vowels]
+The trickiest part of Italian IPA transcription is knowing when the letter "e" is closed [e] versus open [ɛ], and when "o" is closed [o] versus open [ɔ]. Here is a golden rule that immediately solves half of Italian for you: UNSTRESSED "e" and "o" in Italian are ALWAYS closed—[e] and [o]! That's why the unstressed final "o" in "caro" and "mio" is automatically closed [o], and the unstressed "e" at the end of "languisce" is automatically closed [e]. You only have to check open versus closed on STRESSED syllables! In "Caro mio ben," our stressed open vowels are [ɛ] in "ben," "almen," and "senza," plus [ɔ] in "cor." Our stressed closed mid vowels are [e] in "credimi" and "te."
+
+[1:45–2:35 | How to Annotate a Score Clearly]
+When you mark up a score, keep it clean and readable at a glance. First, write the IPA directly above the vocal line, aligning each syllable with its notehead—and underline or highlight open [ɛ]/[ɔ] vs. closed [e]/[o] so your eye catches them early. Second, write a clear comma (,) above the staff wherever you plan to breathe. Third, jot down brief vocal pedagogy reminders—like "vertical jaw drop on [a]," "no glide on [o]," or "elide [mjal] smoothly"—so every rehearsal reinforces healthy technique.
+
+[2:35–3:00 | Next Step]
+Before we reveal the fully annotated score key, let's test your transcription instincts on open vs. closed mid vowels and the unstressed rule in our 8-question 7-Button IPA Drill.

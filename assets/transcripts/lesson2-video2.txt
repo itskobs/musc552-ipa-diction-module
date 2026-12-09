@@ -1,5 +1,14 @@
-Video 2B: Connecting Vowels Through Legato Phrasing (~60 seconds)
-Anchor Piece: "Caro mio ben" (Giuseppe Giordani (Giordanello))
+Video 2B: Vowel-to-Vowel Legato, Elision & Breath Architecture (~3:00)
+Anchor Piece: "Caro mio ben" — Giuseppe Giordani (Giordanello), Key of C, mm. 5–13
 
-Transcript:
-"Legato singing means spinning a continuous stream of vowel resonance from note to note while consonants stay nimble on the surface. Don't drop your breath energy or collapse your vowel shape between syllables. Instead, plan intentional breaths at natural Italian punctuation points—like after 'ben,' and after 'almen,'—so you never have to gasp mid-phrase. Speak the full line on one smooth breath, then sing it with an unbroken legato arc."
+[0:00–0:45 | What Legato Actually Feels Like]
+Now that your consonants are agile and tension-free, let's connect the whole musical line. "Legato" literally means "bound together." In Italian singing, legato means spinning one continuous stream of vowel resonance and steady airflow from note to note, letting your consonants ride lightly on top of the breath rather than stopping the sound. If you drop your breath support between syllables—singing "Ca... ro... mi... o..."—the phrase dies before it even reaches the cadence.
+
+[0:45–1:40 | Italian Elision Right Inside Your Score]
+Look closely at measures 6 and 8 of our "Caro mio ben" score. Do you see those little curved tie marks connecting two words underneath the lyrics—on "cre-di-mi_al-men" and "lan-gui-sce_il"? That's Italian elision (or synalepha), where two vowels meet across a word boundary and share a single musical note! On "cre-di-mi_al-men," the "i" glides quickly into the "a" as [mjal]—never break them apart with a glottal stop. On "lan-gui-sce_il," the closed [e] and [i] blend smoothly on one eighth note as [ʃːe͜il]. Handling elisions smoothly is one of the fastest ways to sound like an experienced classical singer.
+
+[1:40–2:30 | Breath Architecture: Planning Intentional Breaths]
+Legato also depends on smart breath planning. Never wait until you're completely out of air and gasp in the middle of a phrase—like breathing between "senza" and "di te." Instead, look at the Italian punctuation and musical phrasing: "Caro mio ben," (comma!) "credimi almen," (comma!) "senza di te languisce il cor." Placing two planned, calm breaths—right after "ben," and right after "almen,"—gives you plenty of supported air to carry the entire third clause smoothly to "cor."
+
+[2:30–3:00 | Connect & Sing Demo + Next Step]
+Listen to the difference when we sing measures 5 through 9 with those exact planned breaths and smooth elisions—keeping every vowel spun forward right up to the comma. Next, you'll map the breaths and elisions directly onto "Caro mio ben," and then prepare your Day 2 Performance Assessment.
