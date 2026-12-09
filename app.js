@@ -1,15 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const revealButton = document.querySelector('#reveal-glide');
-  const answer = document.querySelector('#glide-answer');
-  revealButton.addEventListener('click', () => {
-    const opening = answer.hidden;
-    answer.hidden = !opening;
-    revealButton.setAttribute('aria-expanded', String(opening));
-    revealButton.textContent = opening ? 'Hide the practice answer' : 'Reveal the practice answer';
-  });
-
   const quiz = document.querySelector('#quiz-form');
   const result = document.querySelector('#quiz-result');
+  if (!quiz || !result) return;
+
   quiz.addEventListener('submit', (event) => {
     event.preventDefault();
     const answers = new FormData(quiz);
