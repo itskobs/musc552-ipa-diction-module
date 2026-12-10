@@ -406,7 +406,7 @@
       kind: "runThrough",
       title: "Guided 3-Stage Speak-to-Sing Rehearsal Lab (Annotated Key)",
       instructions:
-        "Compare your earlier work against the official annotated IPA & legato score key below. Complete all three rehearsal stages with the timer and piano track, then log which measure improved the most."
+        "Compare your earlier work against the official annotated IPA & legato score key below. Complete all three rehearsal stages using the 60-second timer, then log which measure improved the most."
     },
     {
       id: "d3-s5",
@@ -1447,11 +1447,6 @@
               </div>
             </div>
           </div>
-          <div class="media-box">
-            <strong>Listen &amp; Speak Along (Vocal Model):</strong>
-            <audio controls preload="none"><source src="./assets/audio/audio3-vocal-model.mp3" type="audio/mpeg" /></audio>
-            <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio3-vocal-model.mp3" download>Download Vocal Model</a></div>
-          </div>
           <div id="step-fb" class="feedback"></div>
           <button type="button" class="btn btn-gold" id="submit-breath-btn" style="margin-top:0.75rem;">Check Breaths &amp; Elisions</button>
         `;
@@ -1474,18 +1469,6 @@
             <div class="rule2-row">
               <a class="btn btn-outline btn-sm" href="./assets/caro-mio-ben-clean.png" download>Download Excerpt (PNG)</a>
               <a class="btn btn-outline btn-sm" href="./assets/docs/Caro-mio-ben-C.pdf" download>Download Full Score (PDF)</a>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="media-box" style="margin:0;">
-              <strong>Vocal Demonstration Track:</strong>
-              <audio controls preload="none"><source src="./assets/audio/audio3-vocal-model.mp3" type="audio/mpeg" /></audio>
-              <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio3-vocal-model.mp3" download>Download MP3</a></div>
-            </div>
-            <div class="media-box" style="margin:0;">
-              <strong>Piano Accompaniment Track:</strong>
-              <audio controls preload="none"><source src="./assets/audio/audio4-piano-track.mp3" type="audio/mpeg" /></audio>
-              <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio4-piano-track.mp3" download>Download MP3</a></div>
             </div>
           </div>
           <details class="rubric-drawer" open>
@@ -1515,7 +1498,7 @@
               <label for="perf-goal"><strong>One Specific Revision Goal for Next Time:</strong></label>
               <input type="text" id="perf-goal" value="${escapeHtml(sp.goal || "")}" placeholder="e.g., Keep my [o] steady in m. 5 without gliding and stay calmer on the breath after 'almen,'..." />
               <label style="display:block; margin:0.65rem 0 0.35rem;"><input type="checkbox" id="perf-c1" ${sp.link ? "checked" : ""} /> I spoke the phrase in rhythm and checked pure vowels before recording.</label>
-              <label style="display:block; margin-bottom:0.5rem;"><input type="checkbox" id="perf-c2" ${sp.link ? "checked" : ""} /> I recorded/prepared mm. 5–13 of <em>Caro mio ben</em> with accompaniment.</label>
+              <label style="display:block; margin-bottom:0.5rem;"><input type="checkbox" id="perf-c2" ${sp.link ? "checked" : ""} /> I recorded/prepared mm. 5–13 of <em>Caro mio ben</em> (unaccompanied/a cappella is completely fine).</label>
               <input type="text" id="perf-link" value="${escapeHtml(sp.link || "")}" placeholder="Paste your recording link or type 'In-Class Performance'..." />
             </div>
             ${sp.link ? `<div class="saved-tag">Saved to your Final Grading Packet ✓</div>` : ""}
@@ -1538,15 +1521,10 @@
             <span>Practice Timer: <strong id="timer-display">01:00</strong></span>
             <button type="button" class="btn btn-gold btn-sm" id="timer-start-btn">Start 60s Run</button>
           </div>
-          <div class="media-box">
-            <strong>Piano Accompaniment Track:</strong>
-            <audio controls preload="none"><source src="./assets/audio/audio4-piano-track.mp3" type="audio/mpeg" /></audio>
-            <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio4-piano-track.mp3" download>Download Piano Track</a></div>
-          </div>
           <div class="activity-box">
             <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-1" ${rtNote ? "checked" : ""} /> <strong>Stage 1 (Speak IPA):</strong> Spoke mm. 5–13 in rhythm with agile dental consonants and elisions.</label>
             <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-2" ${rtNote ? "checked" : ""} /> <strong>Stage 2 (Vowels Only):</strong> Sang the melody on pure vowels only to lock in jaw release and legato.</label>
-            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-3" ${rtNote ? "checked" : ""} /> <strong>Stage 3 (Full Text + Piano):</strong> Sang with full Italian text, planned comma breaths, and accompaniment.</label>
+            <label style="display:block; margin:0.35rem 0;"><input type="checkbox" id="rt-3" ${rtNote ? "checked" : ""} /> <strong>Stage 3 (Full Text):</strong> Sang or spoke-sang with full Italian text, pure vowels, and planned comma breaths.</label>
             <details class="rubric-drawer" open style="margin-top:0.75rem;">
               <summary>Grading Rubric: Rehearsal Reflection (3 Points)</summary>
               <table class="rubric-table">
