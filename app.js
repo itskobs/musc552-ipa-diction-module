@@ -69,7 +69,7 @@
       id: "d1-s1",
       day: 1,
       shortLabel: "Video 1",
-      kicker: "Day 1 • Step 1 of 5 (~3 min video)",
+      kicker: "Day 1 • Step 1 of 5 • Video",
       kind: "video",
       title: "Why IPA Beats English Spelling & Breaking the Diphthong Habit",
       videoFile: "assets/video/lesson1-video1.mp4"
@@ -88,7 +88,7 @@
       id: "d1-s3",
       day: 1,
       shortLabel: "Video 2",
-      kicker: "Day 1 • Step 3 of 5 (~3 min video)",
+      kicker: "Day 1 • Step 3 of 5 • Video",
       kind: "video",
       title: "Vocal Tract Mechanics & The 7 Italian Pure Vowels",
       videoFile: "assets/video/lesson1-video2.mp4",
@@ -207,7 +207,7 @@
       id: "d2-s1",
       day: 2,
       shortLabel: "Video 1",
-      kicker: "Day 2 • Step 1 of 5 (~3 min video)",
+      kicker: "Day 2 • Step 1 of 5 • Video",
       kind: "video",
       title: "Clean Onsets, Dental Consonants & Double Consonants",
       videoFile: "assets/video/lesson2-video1.mp4"
@@ -272,7 +272,7 @@
       id: "d2-s3",
       day: 2,
       shortLabel: "Video 2",
-      kicker: "Day 2 • Step 3 of 5 (~3 min video)",
+      kicker: "Day 2 • Step 3 of 5 • Video",
       kind: "video",
       title: "Vowel-to-Vowel Legato, Elision & Breath Architecture",
       videoFile: "assets/video/lesson2-video2.mp4"
@@ -305,7 +305,7 @@
       id: "d3-s1",
       day: 3,
       shortLabel: "Video 1",
-      kicker: "Day 3 • Step 1 of 5 (~3 min video)",
+      kicker: "Day 3 • Step 1 of 5 • Video",
       kind: "video",
       title: "Transcribing Open vs. Closed Vowels & Annotating a Score",
       videoFile: "assets/video/lesson3-video1.mp4"
@@ -393,7 +393,7 @@
       id: "d3-s3",
       day: 3,
       shortLabel: "Video 2",
-      kicker: "Day 3 • Step 3 of 5 (~3 min video)",
+      kicker: "Day 3 • Step 3 of 5 • Video",
       kind: "video",
       title: "The 3-Stage Rehearsal Method: Speak, Vowels-Only, Perform",
       videoFile: "assets/video/lesson3-video2.mp4"
@@ -1179,7 +1179,7 @@
 
         bodyHtml = `
           <div class="media-box">
-            <strong>3-Minute Instructional Video</strong> <span class="muted">(On-screen captions included)</span>
+            <strong>Instructional Video</strong> <span class="muted">(On-screen captions included)</span>
             <video controls preload="none">
               <source src="./${step.videoFile}" type="video/mp4" />
             </video>
