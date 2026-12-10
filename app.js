@@ -1206,11 +1206,6 @@
                 .join("")}
             </div>
             <div id="ear-status" class="muted" style="font-size:0.85rem;">Tap any IPA button above to hear the pure vowel model.</div>
-            <div style="margin-top:0.75rem;">
-              <strong>Instructor Contrast Track (Pure vs. English Glide):</strong>
-              <audio controls preload="none"><source src="./assets/audio/audio1-contrast.mp3" type="audio/mpeg" /></audio>
-              <div class="rule2-row"><a class="btn btn-outline btn-sm" href="./assets/audio/audio1-contrast.mp3" download>Download Contrast Audio</a></div>
-            </div>
           </div>
           <div class="lesson-figure">
             <strong>2. Mirror Posture Reference: Healthy Jaw &amp; Tongue Release</strong>
